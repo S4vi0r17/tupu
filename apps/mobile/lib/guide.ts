@@ -24,6 +24,8 @@ type RideProgress = {
   /** El giro que viene: sigue siendo este hasta pasarlo, aunque la voz ya lo haya dicho. */
   turn: Maneuver
   turnInM: number
+  /** Hasta el próximo lugar donde no se sigue derecho; `null` si no queda ninguno. */
+  junctionInM: number | null
   remainingM: number
   /** De 0 a 1. */
   fraction: number
@@ -137,10 +139,12 @@ export function createGuide(
     const next = turns.find(({ atM }) => atM > alongM) ?? turns.at(-1)
     if (!next) return null
 
+    const junction = turns.find(({ atM, maneuver }) => atM > alongM && maneuver.sign !== 'straight')
     const remainingM = total - alongM
     return {
       turn: next.maneuver,
       turnInM: Math.max(0, next.atM - alongM),
+      junctionInM: junction ? junction.atM - alongM : null,
       remainingM,
       fraction: total === 0 ? 1 : alongM / total,
       hasArrived: remainingM <= TURN_M,

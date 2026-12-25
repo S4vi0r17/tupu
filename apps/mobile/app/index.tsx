@@ -35,6 +35,7 @@ import { SpeedBadge } from '../components/speed-badge.tsx'
 import { useBaseMap } from '../lib/base-map.ts'
 import { useFollowCamera } from '../lib/camera.ts'
 import { useCycleways } from '../lib/cycleways.ts'
+import { useFollowZoom } from '../lib/follow-zoom.ts'
 import { useHeading } from '../lib/heading.ts'
 import { useCurrentLocation } from '../lib/location.ts'
 import { LIMA_CENTER } from '../lib/map.ts'
@@ -63,12 +64,6 @@ export default function MapScreen() {
 
   const mapRef = useRef<MapRef>(null)
   const cameraRef = useRef<CameraRef>(null)
-  const { mode, cycleMode, releaseOnGesture, changeMode } = useFollowCamera({
-    cameraRef,
-    point,
-    headingDegrees: degrees,
-  })
-
   const { start, destination, setStart, startFromGps, setDestination, clear } = useRouteEndpoints()
   const plan = useRoutePlan(point)
 
@@ -81,6 +76,13 @@ export default function MapScreen() {
     planned: plan.status === 'ready' ? plan : null,
     destination,
     fix,
+  })
+
+  const { mode, cycleMode, releaseOnGesture, changeMode } = useFollowCamera({
+    cameraRef,
+    point,
+    headingDegrees: degrees,
+    headingZoom: useFollowZoom(step),
   })
 
   // Antes que la llegada: el último punto se guarda y después se cierra el recorrido

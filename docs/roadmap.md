@@ -30,6 +30,7 @@ Próximo paso, en este orden:
    - la voz se oye, avisa a tiempo (80 y 25 m) y dice completo «Ha llegado a su destino»;
    - el mapa y la flecha vacía se leen al sol, y el mapa que gira no marea;
    - con el teléfono en el manubrio se leen la calle, la pendiente y el tipo de vía (0052);
+   - en un cruce con muchos caminos, el mapa se acerca a tiempo (100 m, a ojo) y se ve por cuál entrar;
    - las rayas y los puntos coinciden con la calle de verdad;
    - la velocidad y la pendiente se parecen a la realidad;
    - salirse una cuadra a propósito: otra ruta en unos 8 segundos (40 m y 8 s, a ojo);

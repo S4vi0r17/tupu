@@ -18,6 +18,9 @@ En el inicio, un botón cicla tres modos (0039). Al pedalear, el mapa siempre gi
 | El nombre accesible del botón dice lo que hará el toque, no el modo actual | | Calle, 2026-09-10 |
 | Siguiendo, una posición nueva mueve la cámara en 300 ms | | Calle, 2026-09-10 |
 | En `follow-heading`, un giro de 2,9° no la mueve; uno de 3° sí | Serían veinte animaciones por segundo | Calle, 2026-09-10 |
+| Pedaleando, a 100 m de un giro, un óvalo o la llegada, el mapa se acerca de zoom 17 a 18, y al pasarlo se aleja. Un «Continúe» no cuenta: se mira el cruce que le sigue | Con muchos caminos juntos hay que ver por cuál entrar sin usar los dedos | El cuándo, prueba; la pantalla, emulador, 2026-12-25 |
+| Con dos cruces a menos de 100 m se queda cerca hasta pasar el último | | Sin verificar |
+| Ya cerca, se aleja recién a 120 m | Parado a 100 m, el GPS salta y el mapa iría y vendría | Prueba |
 | Un gesto con el dedo pasa a `free`; las animaciones propias, no | | Calle, 2026-09-10 |
 | Pedaleando no está el botón que cicla. Con el mapa en `free` aparece «Volver a mí», que pasa a `follow-heading` | Se mira un segundo: no hay que recordar un modo | Emulador, 2026-12-25; el giro, sin verificar |
 | La vista previa y marcar un punto pasan a `free`; «Empezar» pasa a `follow-heading` | | Emulador, 2026-12-24 |

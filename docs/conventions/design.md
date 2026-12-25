@@ -55,6 +55,7 @@ Pedaleando, el teléfono está en el manubrio, a unos 70 cm: nada menor a 20 y n
 ## Al pedalear
 
 - Un número manda: la distancia al giro. El avance del viaje va abajo.
+- El mapa se acerca solo en cada cruce ([camera.md](../features/camera.md)).
 - El texto no repite la flecha: solo la calle.
 - Los avisos que no se resuelven pedaleando no salen.
 - La flecha se llena en los últimos 200 m, siempre los mismos: a medias son 100 m.

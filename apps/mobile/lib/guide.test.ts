@@ -191,3 +191,11 @@ it('un tramo de menos de 100 m entre autos no se dice', () => {
   const guide = createGuide(PATH, [START, LEFT, ARRIVAL], [road(50, 149)])
   expect(ride(guide, every5m(0, 110))).toEqual(['Vaya hacia el norte.'])
 })
+
+it('el próximo cruce se salta los «seguir derecho»', () => {
+  const guide = createGuide(PATH, [START, { ...LEFT, sign: 'straight' }, ARRIVAL])
+  expect(guide.next(north(150)).progress).toMatchObject({
+    turnInM: expect.closeTo(50, 0),
+    junctionInM: expect.closeTo(250, 0),
+  })
+})
