@@ -1,16 +1,14 @@
+import { toRadians } from './bearing.ts'
 import { distanceMeters } from './distance.ts'
 import type { Point } from './point.ts'
 
 const METERS_PER_DEGREE = distanceMeters({ lat: 0, lng: 0 }, { lat: 1, lng: 0 })
 
-export type PathPosition = {
-  /** Lo recorrido desde el inicio. */
+type PathPosition = {
   alongM: number
-  /** Lo lejos que está del trazado. */
   offsetM: number
 }
 
-/** Lo recorrido al llegar a cada punto. */
 export function cumulativeMeters(path: readonly Point[]): number[] {
   let total = 0
   return path.map((point, i) => {
@@ -28,7 +26,7 @@ export function locateOnPath(
   fromM: number,
   toM: number,
 ): PathPosition | null {
-  const metersPerLng = METERS_PER_DEGREE * Math.cos((point.lat * Math.PI) / 180)
+  const metersPerLng = METERS_PER_DEGREE * Math.cos(toRadians(point.lat))
   let best: PathPosition | null = null
 
   for (let i = 1; i < path.length; i++) {

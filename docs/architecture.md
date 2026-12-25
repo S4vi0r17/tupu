@@ -85,7 +85,7 @@ magnetómetro + acelerómetro
         ▼
 watchHeadingAsync  →  rumbo crudo
         ▼
-cada 50 ms: smoothHeadingDegrees(anterior, crudo, 0.2)
+cada 50 ms: smoothHeadingDegrees(anterior, crudo)
         ▼
 icon-rotate del cono
 ```

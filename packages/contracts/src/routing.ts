@@ -6,7 +6,7 @@ export const routePlanRequestSchema = z.object({
   to: pointSchema,
 })
 
-export const maneuverSchema = z.object({
+const maneuverSchema = z.object({
   // Posición en `shape` ya decodificado
   shapeIndex: z.number().int().nonnegative(),
   // Para avisar antes de llegar; la salida no tiene

@@ -1,13 +1,13 @@
 import { z } from 'zod'
 
-export const cyclewayKindSchema = z.enum(['track', 'lane', 'shared'])
+const cyclewayKindSchema = z.enum(['track', 'lane', 'shared'])
 
 const lineStringSchema = z.object({
   type: z.literal('LineString'),
   coordinates: z.array(z.tuple([z.number(), z.number()])),
 })
 
-export const cyclewayFeatureSchema = z.object({
+const cyclewayFeatureSchema = z.object({
   type: z.literal('Feature'),
   geometry: lineStringSchema,
   properties: z.object({

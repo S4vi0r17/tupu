@@ -1,11 +1,11 @@
 import type { Point } from './point.ts'
 
 // No la 5 de Google: decodificar con 5 da coordenadas diez veces fuera de sitio
-export const VALHALLA_POLYLINE_PRECISION = 6
+const VALHALLA_POLYLINE_PRECISION = 6
 
 /** @throws {SyntaxError} Si la cadena termina a mitad de un valor. */
-export function decodePolyline(encoded: string, precision = VALHALLA_POLYLINE_PRECISION): Point[] {
-  const factor = 10 ** precision
+export function decodePolyline(encoded: string): Point[] {
+  const factor = 10 ** VALHALLA_POLYLINE_PRECISION
   const points: Point[] = []
   let index = 0
   let lat = 0

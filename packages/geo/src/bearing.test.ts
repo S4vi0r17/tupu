@@ -1,18 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import { angleDeltaDegrees, bearingDegrees, smoothHeadingDegrees } from './bearing.ts'
-
-const MIRAFLORES = { lat: -12.12, lng: -77.03 }
-
-describe('bearingDegrees', () => {
-  it.each([
-    ['norte', { lat: -12.11, lng: -77.03 }, 0],
-    ['este', { lat: -12.12, lng: -77.02 }, 90],
-    ['sur', { lat: -12.13, lng: -77.03 }, 180],
-    ['oeste', { lat: -12.12, lng: -77.04 }, 270],
-  ])('hacia el %s', (_, to, expected) => {
-    expect(bearingDegrees(MIRAFLORES, to)).toBeCloseTo(expected, 1)
-  })
-})
+import { angleDeltaDegrees, smoothHeadingDegrees } from './bearing.ts'
 
 describe('angleDeltaDegrees', () => {
   it.each([
