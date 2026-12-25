@@ -1,8 +1,10 @@
 import { sql } from 'drizzle-orm'
+import { z } from 'zod'
+import { config } from '../../shared/config.ts'
 import { closeDb, db } from '../../shared/db.ts'
 import { osmImports } from './schema.ts'
 
-const PBF_PATH = process.env.OSM_PBF ?? '/repo/infra/data/peru-latest.osm.pbf'
+const PBF_PATH = config.OSM_PBF
 const FILTERED_PATH = '/tmp/tupu-cycleways.osm.pbf'
 const RAW_TABLE = 'osm_cycleways_raw'
 
@@ -46,7 +48,7 @@ async function loadRawTable(): Promise<void> {
     'ogr2ogr',
     '-f',
     'PostgreSQL',
-    `PG:${process.env.DATABASE_URL}`,
+    `PG:${config.DATABASE_URL}`,
     FILTERED_PATH,
     'lines',
     '-nln',
@@ -74,7 +76,7 @@ async function readExtractDate(): Promise<string> {
 
   // Sin ese encabezado la mejor fecha disponible es la del archivo
   if (!timestamp) return new Date(Bun.file(PBF_PATH).lastModified).toISOString().slice(0, 10)
-  return timestamp.slice(0, 10)
+  return z.iso.date().parse(timestamp.slice(0, 10))
 }
 
 async function replaceCycleways(extractDate: string): Promise<number> {

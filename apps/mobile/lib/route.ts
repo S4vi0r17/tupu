@@ -1,5 +1,6 @@
 import type { LngLatBounds } from '@maplibre/maplibre-react-native'
 import { useQuery } from '@tanstack/react-query'
+import { routePlanResponseSchema } from '@tupu/contracts'
 import { decodePolyline, type Point } from '@tupu/geo'
 import { useEffect } from 'react'
 import { create } from 'zustand'
@@ -94,7 +95,13 @@ export function useRoutePlan(currentPoint: Point | null): RoutePlan {
       if (response.status === 422) throw new RoutePlanError('no-route')
       if (!response.ok) throw new RoutePlanError('unavailable')
 
-      const { shape, distanceM, durationS } = await response.json()
+      const plan = routePlanResponseSchema.safeParse(await response.json().catch(() => null))
+      if (!plan.success) {
+        console.error('El API respondió algo fuera del contrato', plan.error)
+        throw new RoutePlanError('unavailable')
+      }
+
+      const { shape, distanceM, durationS } = plan.data
       const coordinates = decodePolyline(shape).map(({ lat, lng }): [number, number] => [lng, lat])
 
       return {

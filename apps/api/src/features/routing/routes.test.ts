@@ -106,14 +106,30 @@ describe('POST /v1/routing/plan', () => {
 
   it.each([
     ['sin maniobras', { ...LEG, maneuvers: [] }],
+    [
+      'con una frase vacía',
+      { ...LEG, maneuvers: [{ ...ARRIVAL, verbal_pre_transition_instruction: '' }] },
+    ],
+    [
+      'con una maniobra sin ubicar',
+      { ...LEG, maneuvers: [{ ...ARRIVAL, begin_shape_index: undefined }] },
+    ],
     ['sin trazado', { ...LEG, shape: undefined }],
   ])('una ruta %s es «no disponible»', async (_, leg) => {
     respond = () => Response.json({ trip: { ...TRIP, legs: [leg] } })
     expect(await errorOf(await plan(ROUTE))).toEqual(UNAVAILABLE)
   })
 
-  it('una petición sin destino se rechaza', async () => {
-    expect((await plan({ from: MIRAFLORES })).status).toBe(400)
+  it('una respuesta que no es JSON es «no disponible»', async () => {
+    respond = () => new Response('<html>')
+    expect(await errorOf(await plan(ROUTE))).toEqual(UNAVAILABLE)
+  })
+
+  it.each([
+    ['sin destino', { from: MIRAFLORES }],
+    ['con una latitud imposible', { from: MIRAFLORES, to: { lat: -120, lng: -77 } }],
+  ])('una petición %s se rechaza con «bad_request»', async (_, body) => {
+    expect(await errorOf(await plan(body))).toEqual({ status: 400, code: 'bad_request' })
   })
 
   // La última: deja a Valhalla apagado

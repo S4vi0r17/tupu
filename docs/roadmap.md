@@ -19,7 +19,8 @@ Actualizado el 2026-12-24.
 
 ## En curso
 
-- Voz: el API ya devuelve las frases. Próximo paso: probarlo contra el Valhalla de tupu, y que la
+- Voz: el API ya devuelve las frases. Próximo paso: desplegarlo antes de
+  compilar una app nueva (0046), probarlo contra el Valhalla de tupu, y que la
   app las diga con `expo-speech` en primer plano. Falta decidir si calla los «Continúe.» a secas.
 
 ## Pendientes sin decisión

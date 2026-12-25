@@ -5,6 +5,8 @@ const envSchema = z.object({
   PORT: z.coerce.number().int().positive().default(3000),
   DATABASE_URL: z.url({ protocol: /^postgres(ql)?$/ }),
   VALHALLA_URL: z.url(),
+  // Solo lo usa la ingesta
+  OSM_PBF: z.string().min(1).default('/repo/infra/data/peru-latest.osm.pbf'),
 })
 
 function loadConfig() {

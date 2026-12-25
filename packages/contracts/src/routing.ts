@@ -8,19 +8,19 @@ export const routePlanRequestSchema = z.object({
 
 export const maneuverSchema = z.object({
   // Posición en `shape` ya decodificado
-  shapeIndex: z.number().int(),
+  shapeIndex: z.number().int().nonnegative(),
   // Para avisar antes de llegar; la salida no tiene
-  alert: z.string().nullable(),
+  alert: z.string().min(1).nullable(),
   // Para el momento del giro
-  instruction: z.string(),
+  instruction: z.string().min(1),
 })
 
 export const routePlanResponseSchema = z.object({
-  distanceM: z.number(),
-  durationS: z.number(),
+  distanceM: z.number().nonnegative(),
+  durationS: z.number().nonnegative(),
   // Polilínea de Valhalla, con precisión 6
-  shape: z.string(),
-  maneuvers: z.array(maneuverSchema),
+  shape: z.string().min(1),
+  maneuvers: z.array(maneuverSchema).min(1),
 })
 
 export type Maneuver = z.infer<typeof maneuverSchema>

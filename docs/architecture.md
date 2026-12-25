@@ -180,12 +180,13 @@ el momento del giro ([`features/voice.md`](features/voice.md)). `shapeIndex` la 
 |---|---|---|
 | `bad_request` | 400 | Zod rechazó la petición |
 | `no_route` | 422 | Valhalla no encontró camino: sin calle cerca o a más de 500 km |
-| `upstream_unavailable` | 503 | Valhalla o PostGIS no respondieron |
+| `upstream_unavailable` | 503 | Valhalla no respondió, o respondió algo que no cumple su esquema |
 | `internal` | 500 | Cualquier otra cosa |
 
 ## Contratos
 
-`packages/contracts` son esquemas de Zod: dan la validación y el tipo a la vez (0032). El móvil
+`packages/contracts` son esquemas de Zod: dan la validación y el tipo a la vez (0032). El API valida
+lo que recibe y lo que responde, y la app lo que le llega (0046). El móvil
 usa el cliente RPC de Hono tipado con `AppType`, así que renombrar un campo en el API rompe la
 compilación del móvil (0004).
 

@@ -6,7 +6,7 @@
 | API | Hono | Express, NestJS | 0004 |
 | Base de datos | PostgreSQL + PostGIS | `jsonb` para geometrías | 0011 |
 | Acceso a datos | Drizzle, también en el teléfono | Prisma, SQL suelto | 0007, 0033 |
-| Contratos | Zod | tipos escritos a mano | 0032 |
+| Contratos y validación | Zod en cada borde | tipos escritos a mano, `as` sobre datos de fuera | 0032, 0046 |
 | Lint y formato | Biome | ESLint, Prettier | 0031 |
 | Móvil | Expo, Expo Router, Zustand, TanStack Query | Redux, Context para estado compartido | 0005, 0014 |
 | Estilos | NativeWind 5 con Tailwind 4 | `StyleSheet` a secas | 0036 |

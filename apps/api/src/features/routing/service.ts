@@ -1,4 +1,5 @@
 import type { Maneuver, RoutePlanRequest, RoutePlanResponse } from '@tupu/contracts'
+import { z } from 'zod'
 import { config } from '../../shared/config.ts'
 import { NoRouteError, UpstreamError } from '../../shared/errors.ts'
 
@@ -14,29 +15,31 @@ const BICYCLE_COSTING_OPTIONS = {
 // Más de 500 km (154), sin calle cerca (170-172), sin camino (442, 443); otro código es bug nuestro
 const NO_ROUTE_ERROR_CODES = new Set([154, 170, 171, 172, 442, 443])
 
-function isNoRoute(valhallaErrorBody: string): boolean {
-  try {
-    const code = (JSON.parse(valhallaErrorBody) as { error_code?: unknown }).error_code
-    return typeof code === 'number' && NO_ROUTE_ERROR_CODES.has(code)
-  } catch {
-    return false
-  }
+const valhallaErrorSchema = z.object({ error_code: z.number() })
+
+const valhallaManeuverSchema = z.object({
+  begin_shape_index: z.number(),
+  verbal_transition_alert_instruction: z.string().min(1).optional(),
+  verbal_pre_transition_instruction: z.string().min(1),
+})
+
+const valhallaRouteSchema = z.object({
+  trip: z.object({
+    // En km y segundos
+    summary: z.object({ length: z.number(), time: z.number() }),
+    // Entre dos puntos hay un solo tramo
+    legs: z.tuple([
+      z.object({ shape: z.string().min(1), maneuvers: z.array(valhallaManeuverSchema).min(1) }),
+    ]),
+  }),
+})
+
+function isNoRoute(body: unknown): boolean {
+  const failure = valhallaErrorSchema.safeParse(body)
+  return failure.success && NO_ROUTE_ERROR_CODES.has(failure.data.error_code)
 }
 
-type ValhallaManeuver = {
-  begin_shape_index: number
-  verbal_transition_alert_instruction?: string
-  verbal_pre_transition_instruction: string
-}
-
-type ValhallaRouteResponse = {
-  trip?: {
-    summary?: { length?: number; time?: number }
-    legs?: { shape?: string; maneuvers?: ValhallaManeuver[] }[]
-  }
-}
-
-function toManeuver(maneuver: ValhallaManeuver): Maneuver {
+function toManeuver(maneuver: z.infer<typeof valhallaManeuverSchema>): Maneuver {
   return {
     shapeIndex: maneuver.begin_shape_index,
     alert: maneuver.verbal_transition_alert_instruction ?? null,
@@ -46,7 +49,7 @@ function toManeuver(maneuver: ValhallaManeuver): Maneuver {
 
 /**
  * @throws {NoRouteError} Si no hay camino en bici entre los dos puntos.
- * @throws {UpstreamError} Si Valhalla no responde o responde sin trazado o sin maniobras.
+ * @throws {UpstreamError} Si Valhalla no responde o su respuesta no cumple el esquema.
  */
 export async function planRoute(request: RoutePlanRequest): Promise<RoutePlanResponse> {
   const response = await fetch(`${config.VALHALLA_URL}/route`, {
@@ -65,23 +68,22 @@ export async function planRoute(request: RoutePlanRequest): Promise<RoutePlanRes
     throw new UpstreamError('Valhalla', cause)
   })
 
+  const body: unknown = await response.json().catch(() => null)
+
   if (!response.ok) {
-    const body = await response.text()
     if (isNoRoute(body)) throw new NoRouteError(body)
-    throw new UpstreamError('Valhalla', body)
+    throw new UpstreamError('Valhalla', body ?? `HTTP ${response.status}`)
   }
 
-  const trip = ((await response.json()) as ValhallaRouteResponse).trip
-  const leg = trip?.legs?.[0]
+  const route = valhallaRouteSchema.safeParse(body)
+  if (!route.success) throw new UpstreamError('Valhalla', route.error)
 
-  if (!trip?.summary || leg?.shape === undefined || !leg.maneuvers?.length) {
-    throw new UpstreamError('Valhalla', trip)
-  }
+  const { summary, legs } = route.data.trip
+  const [leg] = legs
 
   return {
-    // Valhalla da la distancia en km
-    distanceM: Math.round((trip.summary.length ?? 0) * 1000),
-    durationS: Math.round(trip.summary.time ?? 0),
+    distanceM: Math.round(summary.length * 1000),
+    durationS: Math.round(summary.time),
     shape: leg.shape,
     maneuvers: leg.maneuvers.map(toManeuver),
   }

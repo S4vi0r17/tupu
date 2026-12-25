@@ -1,13 +1,13 @@
-import { zValidator } from '@hono/zod-validator'
-import { routePlanRequestSchema } from '@tupu/contracts'
+import { routePlanRequestSchema, routePlanResponseSchema } from '@tupu/contracts'
 import { Hono } from 'hono'
+import { validateJson } from '../../shared/validate.ts'
 import { planRoute } from './service.ts'
 
 export const routingRoutes = new Hono().post(
   '/plan',
-  zValidator('json', routePlanRequestSchema),
+  validateJson(routePlanRequestSchema),
   async (c) => {
     const route = await planRoute(c.req.valid('json'))
-    return c.json(route)
+    return c.json(routePlanResponseSchema.parse(route))
   },
 )

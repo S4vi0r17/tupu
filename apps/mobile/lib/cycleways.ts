@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
-import type { CyclewayCollection } from '@tupu/contracts'
+import { type CyclewayCollection, cyclewayCollectionSchema } from '@tupu/contracts'
 import { api } from './api.ts'
 
 const EMPTY: CyclewayCollection = { type: 'FeatureCollection', features: [] }
@@ -12,7 +12,7 @@ export function useCycleways() {
     queryFn: async (): Promise<CyclewayCollection> => {
       const response = await api.v1.cycleways.$get()
       if (!response.ok) throw new Error('No se pudieron traer las ciclovías')
-      return (await response.json()) as CyclewayCollection
+      return cyclewayCollectionSchema.parse(await response.json())
     },
   })
 

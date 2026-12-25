@@ -36,7 +36,7 @@ Una por archivo. El formato y cuándo escribir una, en
 | [0029](0029-valhalla-cycling-profile.md) | Perfil ciclista: prioriza ciclovía y evita subidas |  |
 | [0030](0030-no-api-rate-limit.md) | Sin límite de uso en el API, con disparador |  |
 | [0031](0031-biome-for-lint-and-format.md) | Biome para lint y formato |  |
-| [0032](0032-zod-for-contracts.md) | Zod para validar y definir los contratos |  |
+| [0032](0032-zod-for-contracts.md) | Zod para validar y definir los contratos | Ampliada por 0046 |
 | [0033](0033-drizzle-on-the-phone.md) | Drizzle también en el teléfono |  |
 | [0034](0034-project-named-tupu.md) | El proyecto se llama `tupu` |  |
 | [0035](0035-bun-hoisted-linker.md) | Bun instala con enlazador plano | Reemplazada por 0037 |
@@ -50,3 +50,4 @@ Una por archivo. El formato y cuándo escribir una, en
 | [0043](0043-specs-before-code.md) | Las reglas se escriben antes que el código, y se verifican a mano hasta que haya tests | Reemplazada por 0045 |
 | [0044](0044-tests-where-errors-are-silent.md) | Pruebas con `bun test` donde los errores no avisan | Reemplaza a 0024 |
 | [0045](0045-rules-with-tests-replace-specs.md) | Las reglas viven con su funcionalidad y las comprueba una prueba | Reemplaza a 0043 |
+| [0046](0046-validate-every-boundary-with-zod.md) | Todo lo que cruza un borde se valida con Zod | Amplía a 0032 |

@@ -31,7 +31,8 @@ Se elige un destino en el mapa o pegando coordenadas, y la app dibuja la ruta (0
 | Los errores 154, 170, 171, 172, 442 y 443 de Valhalla dan 422 `no_route` | No hay camino: reintentar da lo mismo | Prueba |
 | Un destino en el mar (`-14, -80`) o a más de 500 km (Iquitos) da 422 | Valhalla responde 171 y 154 | `curl`, 2026-10-16 |
 | Otro error de Valhalla, o que no responda, da 503 `upstream_unavailable` | Puede volver: vale la pena reintentar | Prueba |
-| Una petición fuera del contrato da 400 | | Prueba |
+| Una respuesta de Valhalla que no cumple su esquema da 503 | Mejor un aviso que una ruta a medias | Prueba |
+| Una petición fuera del contrato da 400 `bad_request` y dice qué campo | | Prueba |
 
 ## Lo que ve el usuario
 
@@ -40,5 +41,5 @@ Se elige un destino en el mapa o pegando coordenadas, y la app dibuja la ruta (0
 | Con ruta: el trazado en violeta, `3,4 km · 13 min` y «Quitar ruta» | | Los textos, prueba; el resto, sin verificar |
 | Al llegar la ruta, la cámara pasa a `free` y la encuadra | Para verla entera antes de salir | Sin verificar |
 | Con 422: «No hay ruta en bici hasta ahí», sin reintentar | | Sin verificar |
-| Con 503 o sin señal: tres reintentos, y después el aviso con «Reintentar» | | Sin verificar |
+| Con 503, sin señal o con una respuesta fuera del contrato: tres reintentos, y después el aviso con «Reintentar» | | Sin verificar |
 | «Quitar ruta» borra el inicio, el destino y el trazado | | Sin verificar |

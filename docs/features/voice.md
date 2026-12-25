@@ -19,4 +19,4 @@ devuelve las frases; falta que la app las diga.
 | Cada maniobra trae dos frases: «Llegará a su destino.» antes y «Ha llegado a su destino.» en el momento | Avisar y confirmar no se dicen igual | Prueba |
 | La salida tiene `alert` `null` | No hay nada antes de salir | Prueba |
 | Con dos giros pegados, la `instruction` del primero trae los dos: «Gire a la derecha hacia el carril bici. Después Gire a la izquierda…» | No da tiempo a decir el segundo aparte | Servidor público de Valhalla, 2026-12-24 |
-| Una ruta sin maniobras da 503 | Sin ellas la voz callaría sin avisar | Prueba |
+| Una ruta sin maniobras, o con una frase vacía, da 503 | Sin ellas la voz callaría sin avisar | Prueba |

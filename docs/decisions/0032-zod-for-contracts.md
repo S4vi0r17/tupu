@@ -1,6 +1,6 @@
 # 0032 — Zod para validar y definir los contratos
 
-Aceptada · 2026-09-08
+Aceptada · 2026-09-08 · Ampliada por 0046
 
 ## Contexto
 

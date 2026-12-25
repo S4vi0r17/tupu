@@ -39,6 +39,7 @@ Breve: qué se hizo, qué se verificó y cómo, y qué no se pudo comprobar.
 - `bun run check` en verde.
 - Nada en `docs/` que contradiga el código.
 - Ningún archivo nuevo fuera de la estructura de [docs.md](docs.md).
+- Si el contrato sumó un campo obligatorio, el API se despliega antes de repartir el APK (0046).
 - Si el contrato cambió (commit con `!`), el APK instalado deja de funcionar con el API nuevo:
   hay que compilar y reinstalar uno nuevo.
 - Las cifras nuevas (tamaños, tiempos), medidas y con fecha.
