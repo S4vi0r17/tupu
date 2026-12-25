@@ -3,24 +3,36 @@
 ## Un cambio, de punta a punta
 
 1. En `develop`. Una rama aparte, `feat/…` o `fix/…`, solo si puede quedar a medias días (0042).
-2. La regla antes que el código, en `docs/specs/` ([proceso](../specs/README.md), 0043).
-3. El código, con los [comentarios](comments.md) justos.
-4. Los docs que describen lo que cambió, en el mismo commit que el código:
+2. Un plan corto, que la persona aprueba. Un arreglo chico no lo necesita.
+3. La regla antes que el código, en [`docs/features/`](../features/README.md) (0045), y su
+   [prueba](testing.md), que se ve fallar.
+4. El código, con los [comentarios](comments.md) justos.
+5. Los docs que describen lo que cambió, en el mismo commit que el código:
 
    | Si cambia… | Se actualiza |
    |---|---|
-   | Lo que la app garantiza | Su spec en `specs/` |
-   | Una pieza del MVP | `roadmap.md` |
+   | Lo que la app garantiza | Su regla en `features/` |
+   | Una pieza del MVP, o algo quedó a medias | `roadmap.md` |
    | Cómo funciona algo | `architecture.md` |
    | Un comando o un script | `commands.md` |
    | Una tabla o un contrato | `data-model.md` |
    | El despliegue o la infra | `infra/README.md` |
    | Algo decidido | Una decisión nueva ([docs.md](docs.md)) |
 
-5. `bun run check`. El hook de pre-push lo corre igual; no hay CI (0023).
-6. [Commits](commits.md) en inglés, sin trailers.
-7. Push a `develop`: despliega desarrollo. Cuando anduvo en la calle, PR de `develop` a `main`:
+6. `bun run check`. El hook de pre-push lo corre igual; no hay CI (0023).
+7. [Commits](commits.md) en inglés, sin trailers.
+8. Push a `develop`: despliega desarrollo. Cuando anduvo en la calle, PR de `develop` a `main`:
    despliega producción. Después, `git pull origin main` en `develop`.
+
+Se hace lo que se pidió. Lo demás que parezca útil se propone en una línea.
+
+## Cómo se reporta
+
+Breve: qué se hizo, qué se verificó y cómo, y qué no se pudo comprobar.
+
+- Primero la respuesta a lo que se preguntó. Después, el porqué.
+- De dónde sale cada cosa: visto en el código, probado o supuesto.
+- Si algo dicho antes estaba mal, se dice al empezar.
 
 ## Antes del PR a `main`
 
@@ -41,7 +53,8 @@
 | Commits y ramas | Inglés |
 
 Las excepciones son las que impone una herramienta: `README.md`, `AGENTS.md`, `_layout.tsx` de
-Expo Router y las migraciones que genera Drizzle.
+Expo Router y las migraciones que genera Drizzle. También las
+skills `forma-de-trabajo`, `escribir-*` y `cerrar-tarea`, que se llaman igual en todos los repos.
 
 ## Lo que no entra al repo
 

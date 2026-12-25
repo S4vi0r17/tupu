@@ -1,0 +1,25 @@
+# Funcionalidades
+
+Lo que la app garantiza, un archivo por área (0045). Cómo funciona por dentro, en
+[`architecture.md`](../architecture.md).
+
+| Archivo | De qué trata |
+|---|---|
+| [`route.md`](route.md) | Inicio y destino, el API de ruteo y lo que ve el usuario |
+| [`cycleways.md`](cycleways.md) | Las clases de la red, la ingesta y cómo viaja |
+| [`compass.md`](compass.md) | El cono y los avisos de la brújula |
+| [`camera.md`](camera.md) | Los tres modos y cuándo se mueve |
+
+Las que vienen (0040): grabación, velocímetro y pantalla encendida.
+
+## Una regla
+
+Una fila: qué garantiza, por qué y cómo se comprueba.
+
+- Concreta: «2,9° no mueve la cámara, 3° sí», no «la cámara es estable».
+- Con el texto real que ve el usuario, si lo hay.
+- La columna «Se comprueba» dice «prueba», «teléfono» o «calle» con su fecha, o «sin verificar».
+- Se escribe antes que el código. Si contradice otra regla o una decisión, se pregunta.
+- Una regla que ya no vale se borra: queda en git.
+
+Qué lleva prueba, en [`testing.md`](../conventions/testing.md).

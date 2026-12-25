@@ -1,0 +1,21 @@
+# La cámara que te sigue
+
+Un botón cicla tres modos (0039).
+
+| Modo | Centro | Rumbo del mapa |
+|---|---|---|
+| `free` | Quieto | Solo con dos dedos |
+| `follow` | El ciclista, a zoom 16 | Norte arriba |
+| `follow-heading` | El ciclista, a zoom 16 | El de la brújula |
+
+## Reglas
+
+| Regla | Por qué | Se comprueba |
+|---|---|---|
+| La app arranca en `follow` | El primer fix del GPS centra el mapa | Calle, 2026-09-10 |
+| El botón pasa de `free` a `follow`, a `follow-heading` y vuelve a `free` | | Calle, 2026-09-10 |
+| El nombre accesible del botón dice lo que hará el toque, no el modo actual | | Calle, 2026-09-10 |
+| Siguiendo, una posición nueva mueve la cámara en 300 ms | | Calle, 2026-09-10 |
+| En `follow-heading`, un giro de 2,9° no la mueve; uno de 3° sí | Serían veinte animaciones por segundo | Calle, 2026-09-10 |
+| Un gesto con el dedo pasa a `free`; las animaciones propias, no | | Calle, 2026-09-10 |
+| Llegar a una ruta pasa a `free` y encuadra el trazado | Para verla entera antes de salir | Sin verificar |

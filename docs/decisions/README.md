@@ -47,5 +47,6 @@ Una por archivo. El formato y cuándo escribir una, en
 | [0040](0040-voice-scope-requires-google.md) | El MVP suma voz, velocímetro y pantalla encendida, y requiere Google Play Services | Reemplaza en parte a 0010 |
 | [0041](0041-cycleways-in-one-request.md) | La red ciclista se pide entera, una vez | Reemplaza en parte a 0038 |
 | [0042](0042-two-branches-two-environments.md) | Dos ramas, dos entornos: `develop` despliega desarrollo, `main` producción | Reemplaza a 0018 y en parte a 0021 |
-| [0043](0043-specs-before-code.md) | Las reglas se escriben antes que el código, y se verifican a mano hasta que haya tests |  |
+| [0043](0043-specs-before-code.md) | Las reglas se escriben antes que el código, y se verifican a mano hasta que haya tests | Reemplazada por 0045 |
 | [0044](0044-tests-where-errors-are-silent.md) | Pruebas con `bun test` donde los errores no avisan | Reemplaza a 0024 |
+| [0045](0045-rules-with-tests-replace-specs.md) | Las reglas viven con su funcionalidad y las comprueba una prueba | Reemplaza a 0043 |

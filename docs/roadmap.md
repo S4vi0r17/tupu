@@ -17,12 +17,16 @@ Actualizado el 2026-10-16.
 | Pantalla que no se apaga sola | Por hacer (0040) |
 | Servidor | Producción desplegada en Dokploy. Falta crear el entorno de desarrollo (0042, [infra](../infra/README.md)) |
 
+## En curso
+
+Nada.
+
 ## Pendientes sin decisión
 
 - Licencia del repositorio.
 - Icono de la app. El nombre y el `package id` ya están (`pe.tupu.app`).
 - `opposite_track` cae en `shared` y no en `track`: falta en la clasificación de la ingesta
-  (SPEC-CYCLE-01). Arreglarlo pide correr `osm:update`.
+  ([cycleways.md](features/cycleways.md)). Arreglarlo pide correr `osm:update`.
 - Etiquetas del mapa horizontales cuando el mapa gira (0039).
 - La pantalla que explica el permiso de ubicación «siempre». Mal escrita, la gente lo niega (0015).
 - Detectar que el ciclista se salió de la ruta y recalcularla (0040).
@@ -36,8 +40,7 @@ Actualizado el 2026-10-16.
 | Límite de uso en el API | **Antes de pasarle el APK a otra persona** | 0030 |
 | Backups de la base | **Antes de la primera cuenta de usuario** | 0017 |
 | EAS Build y keystore propio | El primer APK para otra persona, o iOS | 0005, 0019 |
-| Tests | El primer error de cálculo que llegue a la calle | 0024 |
-| CI | Cuando haya tests, o un despliegue roto cueste una tarde | 0023 |
+| CI | Ya hay pruebas (0044): toca decidirlo | 0023 |
 | Tiles del mapa propios | Cuando llegue el uso sin señal | 0016 |
 | Cron para `osm:update` | Cuando correrlo a mano moleste | 0012, 0020 |
 | iOS | Después del MVP | 0019 |

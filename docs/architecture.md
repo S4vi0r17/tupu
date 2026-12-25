@@ -10,7 +10,7 @@ apps/mobile          Expo Router
 packages/contracts   esquemas de Zod entre el API y la app
 packages/geo         matemática geográfica pura
 infra/               Docker, PostGIS, Valhalla y la ingesta de OSM
-docs/                specs, decisiones, convenciones y cómo funciona
+docs/                reglas, decisiones, convenciones y cómo funciona
 scripts/             comprobaciones del repo
 .claude/ .agents/    configuración de agentes (conventions/agents.md)
 .codex/
@@ -144,7 +144,7 @@ después. La ruta es una consulta de TanStack Query: la polilínea se decodifica
 mal formada es un error de la consulta y no tumba la pantalla. «No hay ruta» no se reintenta.
 
 Cuando llega, la cámara pasa a `free` y encuadra el trazado. Va en violeta, debajo del ciclista.
-Qué ve el usuario en cada respuesta, en [SPEC-ROUTE-04](specs/route.md).
+Qué ve el usuario en cada respuesta, en [`features/route.md`](features/route.md).
 
 ## El API
 

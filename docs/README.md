@@ -8,10 +8,11 @@
 | [commands.md](commands.md) | Qué corre cada comando |
 | [data-model.md](data-model.md) | Tablas y contratos |
 | [glossary.md](glossary.md) | OSM, PostGIS, tiles… |
-| [specs/](specs/) | Lo que la app garantiza, regla por regla |
+| [features/](features/README.md) | Lo que la app garantiza, por área |
 | [decisions/](decisions/) | El porqué de cada elección |
 | [conventions/workflow.md](conventions/workflow.md) | Cómo se trabaja y dónde va cada cosa |
 | [conventions/commits.md](conventions/commits.md) | Mensajes de commit |
+| [conventions/testing.md](conventions/testing.md) | Qué se prueba y cómo |
 | [conventions/comments.md](conventions/comments.md) | Comentarios en el código |
 | [conventions/docs.md](conventions/docs.md) | Cómo se escriben los docs y las decisiones |
 | [conventions/agents.md](conventions/agents.md) | Qué lee cada herramienta de IA y qué tiene prohibido |
