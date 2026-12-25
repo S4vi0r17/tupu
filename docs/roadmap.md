@@ -25,7 +25,10 @@ Actualizado el 2026-12-25.
 
 Próximo paso, en este orden:
 
-1. **Probar todo en la calle, en una sola salida.** Anotar el resultado en cada regla de
+1. **Probar la hoja en el teléfono**, con el APK del 2026-12-25 (0055): que siga al dedo sin saltos, que
+   no baje con un roce ni cueste bajarla (60 px, a ojo: `SLIDE_PX` en `lib/sheet-slide.ts`), y que el
+   teclado no tape «Ir ahí».
+2. **Probar todo en la calle, en una sola salida.** Anotar el resultado en cada regla de
    [`features/`](features/README.md):
    - la voz se oye, avisa a tiempo (80 y 25 m) y dice completo «Ha llegado a su destino»;
    - el mapa y la flecha vacía se leen al sol, y el mapa que gira no marea;
@@ -37,8 +40,8 @@ Próximo paso, en este orden:
    - el recorrido queda en «Mis rutas» con una distancia creíble, y al tocarlo sale su mapa (con el APK,
      sin verificar);
    - las animaciones van fluidas en el teléfono, sobre todo la ruta que se traza (0053).
-2. **Corregir lo que falle** en esa salida, si algo falla.
-3. **Voz y grabación con la pantalla apagada** (0015, 0050).
+3. **Corregir lo que falle** en esas pruebas, si algo falla.
+4. **Voz y grabación con la pantalla apagada** (0015, 0050).
 
 El API de desarrollo ya tiene lo que la app pide. El APK del 2026-12-25 apunta a él.
 
@@ -49,6 +52,7 @@ Cuando desarrollo pase la prueba de la calle, PR de `develop` a `main`
 ## Pendientes sin decisión
 
 - Licencia del repositorio.
+- Los prototipos de `docs/design/` muestran los paneles de antes de la hoja (0055): rehacerlos o quitarlos.
 - La build de desarrollo se cierra a veces al abrir, dentro de React Native
   (`MountingCoordinator::pullTransaction`): 6 de 14 arranques forzados en el emulador (2026-12-25). El
   APK de `assembleRelease`, ninguno de 14.
