@@ -3,37 +3,9 @@ import { useQuery } from '@tanstack/react-query'
 import { type Maneuver, routePlanResponseSchema } from '@tupu/contracts'
 import { decodePolyline, type Point } from '@tupu/geo'
 import { useEffect } from 'react'
-import { create } from 'zustand'
 import { api } from './api.ts'
-
-export type RouteStart = {
-  point: Point
-  /** Tomado del GPS al fijar el destino; se vuelve a tomar si cambia el destino. */
-  fromGps: boolean
-}
-
-type RouteEndpoints = {
-  start: RouteStart | null
-  destination: Point | null
-  setStart: (start: RouteStart) => void
-  setDestination: (destination: Point) => void
-  clear: () => void
-}
-
-export const useRouteEndpoints = create<RouteEndpoints>()((set) => ({
-  start: null,
-  destination: null,
-  setStart: (start) => set({ start }),
-  setDestination: (destination) =>
-    set(({ start }) => ({ destination, start: start?.fromGps ? null : start })),
-  clear: () => set({ start: null, destination: null }),
-}))
-
-type RouteLine = {
-  type: 'Feature'
-  properties: Record<string, never>
-  geometry: { type: 'LineString'; coordinates: [number, number][] }
-}
+import { useRouteEndpoints } from './route-endpoints.ts'
+import { boundsOf, lineOf, type RouteLine } from './route-line.ts'
 
 type PlannedRoute = {
   line: RouteLine
@@ -57,15 +29,24 @@ class RoutePlanError extends Error {
   }
 }
 
-function boundsOf(coordinates: [number, number][]): LngLatBounds {
-  let [west, south, east, north] = [180, 90, -180, -90]
-  for (const [lng, lat] of coordinates) {
-    west = Math.min(west, lng)
-    east = Math.max(east, lng)
-    south = Math.min(south, lat)
-    north = Math.max(north, lat)
+async function fetchRoute(from: Point, to: Point): Promise<PlannedRoute> {
+  const response = await api.v1.routing.plan.$post({ json: { from, to } }).catch(() => {
+    throw new RoutePlanError('unavailable')
+  })
+
+  if (response.status === 422) throw new RoutePlanError('no-route')
+  if (!response.ok) throw new RoutePlanError('unavailable')
+
+  const plan = routePlanResponseSchema.safeParse(await response.json().catch(() => null))
+  if (!plan.success) {
+    console.error('El API respondió algo fuera del contrato', plan.error)
+    throw new RoutePlanError('unavailable')
   }
-  return [west, south, east, north]
+
+  const { shape, distanceM, durationS, maneuvers } = plan.data
+  const path = decodePolyline(shape)
+
+  return { line: lineOf(path), bounds: boundsOf(path), distanceM, durationS, path, maneuvers }
 }
 
 /** Sin inicio fijado sale de la posición del GPS, congelada para no recalcular cada 5 m. */
@@ -85,36 +66,9 @@ export function useRoutePlan(currentPoint: Point | null): RoutePlan {
     // Reintentar «no hay ruta» da la misma respuesta
     retry: (failureCount, error) =>
       !(error instanceof RoutePlanError && error.kind === 'no-route') && failureCount < 3,
-    queryFn: async (): Promise<PlannedRoute> => {
+    queryFn: () => {
       if (!from || !destination) throw new Error('Falta el inicio o el destino')
-
-      const response = await api.v1.routing.plan
-        .$post({ json: { from, to: destination } })
-        .catch(() => {
-          throw new RoutePlanError('unavailable')
-        })
-
-      if (response.status === 422) throw new RoutePlanError('no-route')
-      if (!response.ok) throw new RoutePlanError('unavailable')
-
-      const plan = routePlanResponseSchema.safeParse(await response.json().catch(() => null))
-      if (!plan.success) {
-        console.error('El API respondió algo fuera del contrato', plan.error)
-        throw new RoutePlanError('unavailable')
-      }
-
-      const { shape, distanceM, durationS, maneuvers } = plan.data
-      const path = decodePolyline(shape)
-      const coordinates = path.map(({ lat, lng }): [number, number] => [lng, lat])
-
-      return {
-        line: { type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates } },
-        bounds: boundsOf(coordinates),
-        distanceM,
-        durationS,
-        path,
-        maneuvers,
-      }
+      return fetchRoute(from, destination)
     },
   })
 

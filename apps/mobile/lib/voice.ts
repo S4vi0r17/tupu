@@ -7,7 +7,6 @@ import type { RoutePlan } from './route.ts'
 // Solo el idioma: expo-speech no entiende la región y con `es-ES` usaría el del teléfono
 const LANGUAGE = 'es'
 
-/** Dice cada giro mientras la app está abierta. */
 export function useVoice(plan: RoutePlan, point: Point | null): void {
   const path = plan.status === 'ready' ? plan.path : null
   const maneuvers = plan.status === 'ready' ? plan.maneuvers : null

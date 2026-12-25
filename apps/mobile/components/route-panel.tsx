@@ -3,7 +3,8 @@ import { type ReactNode, useState } from 'react'
 import { Pressable, Text, TextInput, View } from 'react-native'
 import { parseCoordinates } from '../lib/coordinates.ts'
 import { ROUTE_COLOR } from '../lib/map.ts'
-import { type RoutePlan, useRouteEndpoints } from '../lib/route.ts'
+import type { RoutePlan } from '../lib/route.ts'
+import { useRouteEndpoints } from '../lib/route-endpoints.ts'
 
 type ActionProps = {
   label: string

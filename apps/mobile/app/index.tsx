@@ -20,7 +20,8 @@ import { useCycleways } from '../lib/cycleways.ts'
 import { useHeading } from '../lib/heading.ts'
 import { useCurrentLocation } from '../lib/location.ts'
 import { LIMA_CENTER, MAP_STYLE_URL } from '../lib/map.ts'
-import { useRouteEndpoints, useRoutePlan } from '../lib/route.ts'
+import { useRoutePlan } from '../lib/route.ts'
+import { useRouteEndpoints } from '../lib/route-endpoints.ts'
 import { useVoice } from '../lib/voice.ts'
 
 const INITIAL_ZOOM = 14
