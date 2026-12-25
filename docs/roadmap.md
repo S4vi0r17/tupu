@@ -22,11 +22,17 @@ Actualizado el 2026-12-24.
 - Voz: la app dice los giros con la pantalla encendida. Próximo paso: compilar la app contra
   el API de desarrollo, que ya trae las frases, y probarla en la calle para afinar las distancias.
   `expo-speech` es nativo: pide una build nueva. Después, la pantalla apagada.
+- Diseño: Telar está decidido (0047) y nada está en la app. Próximo paso: los tokens en
+  `apps/mobile/global.css` y las pantallas de [flows.html](design/flows.html).
 
 ## Pendientes sin decisión
 
 - Licencia del repositorio.
-- Icono de la app. El nombre y el `package id` ya están (`pe.tupu.app`).
+- Avisar los tramos entre autos y los óvalos ([street-cases.html](design/street-cases.html)). El API
+  no dice el tipo de vía. En la ruta de Miraflores al Centro son unos 790 m de 9,3 km (2026-12-24).
+- Si al pedalear queda el modo con el norte arriba (0039): en el diseño, «Volver a mí» regresa siempre
+  al mapa que gira.
+- Exportar el icono, ya dibujado en [system.html](design/system.html).
 - `opposite_track` cae en `shared` y no en `track`: falta en la clasificación de la ingesta
   ([cycleways.md](features/cycleways.md)). Arreglarlo pide correr `osm:update`.
 - Etiquetas del mapa horizontales cuando el mapa gira (0039).

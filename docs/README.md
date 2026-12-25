@@ -14,6 +14,7 @@
 | [conventions/commits.md](conventions/commits.md) | Mensajes de commit |
 | [conventions/testing.md](conventions/testing.md) | Qué se prueba y cómo |
 | [conventions/comments.md](conventions/comments.md) | Comentarios en el código |
+| [conventions/design.md](conventions/design.md) | Cómo se ven y se mueven las pantallas |
 | [conventions/docs.md](conventions/docs.md) | Cómo se escriben los docs y las decisiones |
 | [conventions/agents.md](conventions/agents.md) | Qué lee cada herramienta de IA y qué tiene prohibido |
 | [conventions/editors.md](conventions/editors.md) | Tareas de VS Code y Zed |

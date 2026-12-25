@@ -51,3 +51,4 @@ Una por archivo. El formato y cuándo escribir una, en
 | [0044](0044-tests-where-errors-are-silent.md) | Pruebas con `bun test` donde los errores no avisan | Reemplaza a 0024 |
 | [0045](0045-rules-with-tests-replace-specs.md) | Las reglas viven con su funcionalidad y las comprueba una prueba | Reemplaza a 0043 |
 | [0046](0046-validate-every-boundary-with-zod.md) | Todo lo que cruza un borde se valida con Zod | Amplía a 0032 |
+| [0047](0047-telar-design-system.md) | La app se ve como Telar: una flecha que se teje al acercarse al giro |  |

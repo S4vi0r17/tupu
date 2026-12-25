@@ -19,7 +19,8 @@ docs/
   glossary.md             términos
   decisions/              una decisión por archivo, con su índice
   features/               lo que la app garantiza, un archivo por área (0045)
-  conventions/            flujo, commits, comentarios, pruebas, docs, agentes y editores
+  design/                 páginas HTML del diseño, para abrir en el navegador (0047)
+  conventions/            flujo, commits, comentarios, pruebas, diseño, docs, agentes y editores
 ```
 
 No se crean documentos nuevos sin pasar por esta lista. Si algo no encaja, se agrega a la lista

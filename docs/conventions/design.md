@@ -1,0 +1,65 @@
+# Diseño
+
+Cómo se ven y se mueven las pantallas (0047). Las páginas se abren en el navegador:
+
+| Página | Qué muestra |
+|---|---|
+| [system.html](../design/system.html) | Tokens, contraste, letra, piezas, movimiento e icono |
+| [flows.html](../design/flows.html) | Un prototipo que se toca y todas las pantallas |
+| [street-cases.html](../design/street-cases.html) | Óvalos, tramos entre autos y carriles poco comunes |
+
+Muestran la meta, no lo que ya hace la app. Lo que la app garantiza está en
+[`features/`](../features/README.md).
+
+## Color
+
+Tres capas: el material (`grana-600`), su papel (`primary`) y la pieza que lo usa. Las pantallas usan
+solo papeles, nunca un material ni un color suelto.
+
+- `primary`, granate, es la acción: la flecha, la ruta y un solo botón por pantalla.
+- No hay rojo de error. Un aviso lleva `accent`, un signo y texto.
+- El color nunca habla solo: las ciclovías cambian también de trazo.
+- Contraste mínimo en los dos temas: 4,5 en texto, 3 en bordes y líneas del mapa.
+- Los colores del mapa también son papeles: `map-route`, `map-cycleway`, `map-rider`.
+
+## Letra
+
+Saira en el texto y Saira Condensed en los números. Ambas respetan el tamaño que la persona eligió en
+su teléfono.
+
+| Uso | Tamaño |
+|---|---|
+| Distancia al giro | 44 |
+| Aviso y tiempo total | 36 |
+| Título de panel | 20 |
+| Botones y maniobra | 17 |
+| Texto | 16 |
+| Ayuda | 15 |
+
+Nada menor a 15, salvo la hora, a 14.
+
+## Forma
+
+- Flechas, avance, relieve y botón principal salen de la misma cuadrícula de bloques.
+- Esquinas en escalón o de 4 px. Lo redondo es solo el ciclista: su punto y su cono.
+- Controles de 48 px o más; el principal, 54.
+- Sin soles, llamas ni símbolos con significado inventado. Cada bloque informa algo.
+
+## Al pedalear
+
+- Un número grande: la distancia al giro. El avance del viaje va abajo y chico.
+- La flecha se llena en los últimos 200 m, siempre los mismos: a medias son 100 m.
+- La pendiente tiene lugar fijo, para que nada salte: «Sube 2 %», «Baja 1 %» o «Plano».
+- En un óvalo, el número de salida va dentro del anillo y baja con cada salida que pasa.
+- Entre autos, la ruta lleva rayas claras. Con peatones, puntos.
+
+## Movimiento
+
+| Pieza | Cuándo | Duración |
+|---|---|---|
+| Tejer | Cambia el giro, o se llega | 450 ms |
+| Subir | Entra un panel, con resorte | 500 ms |
+| Salir | Se va, sin rebote | 150 ms |
+| Esperar | Se calcula la ruta. Es el único bucle | |
+
+Al pedalear solo se mueven la flecha y el mapa. Con «reducir movimiento», nada.

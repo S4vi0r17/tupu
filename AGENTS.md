@@ -18,6 +18,7 @@ Una por tema. Leer la que aplique antes de tocar algo:
 | [`testing.md`](docs/conventions/testing.md) | Qué se prueba, cómo y qué se verifica a mano |
 | [`commits.md`](docs/conventions/commits.md) | Todo mensaje de commit y los hooks |
 | [`comments.md`](docs/conventions/comments.md) | Comentarios y TSDoc |
+| [`design.md`](docs/conventions/design.md) | Toda pantalla: color, letra, forma y movimiento |
 | [`docs.md`](docs/conventions/docs.md) | Dónde va cada doc, su estilo y las decisiones |
 | [`agents.md`](docs/conventions/agents.md) | Qué lee cada herramienta de IA y qué tiene prohibido |
 | [`editors.md`](docs/conventions/editors.md) | Tareas de VS Code y Zed |
