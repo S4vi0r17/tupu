@@ -2,7 +2,7 @@
 
 Estado del proyecto y lo que queda. Las decisiones están en [`decisions/`](decisions/).
 
-Actualizado el 2026-12-24.
+Actualizado el 2026-12-25.
 
 ## Estado del MVP
 
@@ -31,6 +31,10 @@ Próximo paso, en este orden:
    API devuelva la altitud y el tipo de vía de cada tramo; Valhalla los sabe.
 4. La voz con la pantalla apagada (0040).
 
+Producción sigue en la versión del 2026-10-16, sin `maneuvers`: la app de hoy no funciona contra ella.
+Cuando desarrollo pase la prueba de la calle, PR de `develop` a `main`
+([workflow.md](conventions/workflow.md)).
+
 ## Pendientes sin decisión
 
 - Licencia del repositorio.
@@ -38,6 +42,10 @@ Próximo paso, en este orden:
   no dice el tipo de vía. En la ruta de Miraflores al Centro son unos 790 m de 9,3 km (2026-12-24).
 - Si al pedalear queda el modo con el norte arriba (0039): en el diseño, «Volver a mí» regresa siempre
   al mapa que gira.
+- Mejorar las frases de Valhalla que suenan raro: «Incorpórese a Plaza 2 de Mayo y tome la salida 4.º».
+- Cada despliegue corta el API unos 10 segundos (medido el 2026-12-24). Mientras tanto responde 502 o 404.
+- Confirmar que el tupu medía el esfuerzo, como dice 0034, antes de contarlo en público: solo se
+  encontraron fuentes de que era una medida de distancia.
 - Exportar el icono, ya dibujado en [system.html](design/system.html).
 - `opposite_track` cae en `shared` y no en `track`: falta en la clasificación de la ingesta
   ([cycleways.md](features/cycleways.md)). Arreglarlo pide correr `osm:update`.
