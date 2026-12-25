@@ -40,6 +40,8 @@ Próximo paso, en este orden:
      texto. También al buscar otra ruta tras desviarse;
    - la leyenda de la ruta: línea lisa, rayas entre autos y puntos con peatones. La de hoy solo explica
      la red ciclista. Decidir si van en la misma y cómo se abre desde la vista previa;
+   - «Mis rutas»: el mapa de cada recorrido sale al tocarlo, y nada en la lista lo indica. Propuesta: el
+     trazo en pequeño dentro de cada tarjeta, dibujado sin cargar un mapa por fila;
    - el icono, ya dibujado: falta exportarlo. La app sale con el de Android;
    - el splash: no hay uno propio ni está diseñado;
    - las animaciones de [design.md](conventions/design.md): solo está «Tejer». Faltan «Subir», «Salir» y
