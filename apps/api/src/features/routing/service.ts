@@ -1,4 +1,4 @@
-import type { RoutePlanRequest, RoutePlanResponse } from '@tupu/contracts'
+import type { Maneuver, RoutePlanRequest, RoutePlanResponse } from '@tupu/contracts'
 import { config } from '../../shared/config.ts'
 import { NoRouteError, UpstreamError } from '../../shared/errors.ts'
 
@@ -23,16 +23,30 @@ function isNoRoute(valhallaErrorBody: string): boolean {
   }
 }
 
+type ValhallaManeuver = {
+  begin_shape_index: number
+  verbal_transition_alert_instruction?: string
+  verbal_pre_transition_instruction: string
+}
+
 type ValhallaRouteResponse = {
   trip?: {
     summary?: { length?: number; time?: number }
-    legs?: { shape?: string }[]
+    legs?: { shape?: string; maneuvers?: ValhallaManeuver[] }[]
+  }
+}
+
+function toManeuver(maneuver: ValhallaManeuver): Maneuver {
+  return {
+    shapeIndex: maneuver.begin_shape_index,
+    alert: maneuver.verbal_transition_alert_instruction ?? null,
+    instruction: maneuver.verbal_pre_transition_instruction,
   }
 }
 
 /**
  * @throws {NoRouteError} Si no hay camino en bici entre los dos puntos.
- * @throws {UpstreamError} Si Valhalla no responde o responde sin trazado.
+ * @throws {UpstreamError} Si Valhalla no responde o responde sin trazado o sin maniobras.
  */
 export async function planRoute(request: RoutePlanRequest): Promise<RoutePlanResponse> {
   const response = await fetch(`${config.VALHALLA_URL}/route`, {
@@ -45,6 +59,7 @@ export async function planRoute(request: RoutePlanRequest): Promise<RoutePlanRes
       ],
       costing: 'bicycle',
       costing_options: { bicycle: BICYCLE_COSTING_OPTIONS },
+      language: 'es-ES',
     }),
   }).catch((cause) => {
     throw new UpstreamError('Valhalla', cause)
@@ -57,14 +72,17 @@ export async function planRoute(request: RoutePlanRequest): Promise<RoutePlanRes
   }
 
   const trip = ((await response.json()) as ValhallaRouteResponse).trip
-  const shape = trip?.legs?.[0]?.shape
+  const leg = trip?.legs?.[0]
 
-  if (!trip?.summary || shape === undefined) throw new UpstreamError('Valhalla', trip)
+  if (!trip?.summary || leg?.shape === undefined || !leg.maneuvers?.length) {
+    throw new UpstreamError('Valhalla', trip)
+  }
 
   return {
     // Valhalla da la distancia en km
     distanceM: Math.round((trip.summary.length ?? 0) * 1000),
     durationS: Math.round(trip.summary.time ?? 0),
-    shape,
+    shape: leg.shape,
+    maneuvers: leg.maneuvers.map(toManeuver),
   }
 }

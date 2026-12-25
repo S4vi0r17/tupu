@@ -6,5 +6,5 @@ export {
 } from './cycleways.ts'
 export type { PointDto } from './geo.ts'
 export { pointSchema } from './geo.ts'
-export type { RoutePlanRequest, RoutePlanResponse } from './routing.ts'
-export { routePlanRequestSchema, routePlanResponseSchema } from './routing.ts'
+export type { Maneuver, RoutePlanRequest, RoutePlanResponse } from './routing.ts'
+export { maneuverSchema, routePlanRequestSchema, routePlanResponseSchema } from './routing.ts'

@@ -1,0 +1,124 @@
+import { afterAll, beforeEach, describe, expect, it } from 'bun:test'
+import { z } from 'zod'
+
+const MIRAFLORES = { lat: -12.1211, lng: -77.0301 }
+const SAN_ISIDRO = { lat: -12.0977, lng: -77.0365 }
+
+const DEPARTURE = {
+  begin_shape_index: 0,
+  instruction: 'Vaya en bicicleta hacia el sureste.',
+  verbal_pre_transition_instruction:
+    'Vaya en bicicleta hacia el sureste. Después Llegará a su destino.',
+}
+const ARRIVAL = {
+  begin_shape_index: 1,
+  instruction: 'Ha llegado a su destino.',
+  verbal_transition_alert_instruction: 'Llegará a su destino.',
+  verbal_pre_transition_instruction: 'Ha llegado a su destino.',
+}
+const LEG = { shape: '~~xbVxkp|qC|AmD', maneuvers: [DEPARTURE, ARRIVAL] }
+const TRIP = { summary: { length: 3.27, time: 778.864 }, legs: [LEG] }
+
+let respond: () => Response
+let received: { language?: string } = {}
+
+const valhalla = Bun.serve({
+  port: 0,
+  async fetch(request) {
+    received = (await request.json()) as typeof received
+    return respond()
+  },
+})
+
+// config.ts lee el entorno al importarse: va antes que el API
+process.env.NODE_ENV = 'development'
+process.env.VALHALLA_URL = valhalla.url.origin
+process.env.DATABASE_URL = 'postgresql://sin-usar@localhost/sin-usar'
+const { default: api } = await import('../../index.ts')
+
+function plan(body: unknown) {
+  return api.fetch(
+    new Request('http://api/v1/routing/plan', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(body),
+    }),
+  )
+}
+
+const errorSchema = z.object({ error: z.object({ code: z.string(), message: z.string() }) })
+
+async function errorOf(response: Response) {
+  const { error } = errorSchema.parse(await response.json())
+  return { status: response.status, code: error.code }
+}
+
+const UNAVAILABLE = { status: 503, code: 'upstream_unavailable' }
+const ROUTE = { from: MIRAFLORES, to: SAN_ISIDRO }
+
+beforeEach(() => {
+  respond = () => Response.json({ trip: TRIP })
+})
+
+afterAll(() => valhalla.stop(true))
+
+describe('POST /v1/routing/plan', () => {
+  it('la ruta trae cada maniobra con su aviso y su frase; la salida no se avisa', async () => {
+    const response = await plan(ROUTE)
+
+    expect(response.status).toBe(200)
+    expect(await response.json()).toEqual({
+      distanceM: 3270,
+      durationS: 779,
+      shape: '~~xbVxkp|qC|AmD',
+      maneuvers: [
+        {
+          shapeIndex: 0,
+          alert: null,
+          instruction: 'Vaya en bicicleta hacia el sureste. Después Llegará a su destino.',
+        },
+        {
+          shapeIndex: 1,
+          alert: 'Llegará a su destino.',
+          instruction: 'Ha llegado a su destino.',
+        },
+      ],
+    })
+  })
+
+  it('pide las frases en español', async () => {
+    await plan(ROUTE)
+    expect(received.language).toBe('es-ES')
+  })
+
+  it.each([154, 170, 171, 172, 442, 443])(
+    'el error %d de Valhalla es «no hay ruta»',
+    async (code) => {
+      respond = () => Response.json({ error_code: code }, { status: 400 })
+      expect(await errorOf(await plan(ROUTE))).toEqual({ status: 422, code: 'no_route' })
+    },
+  )
+
+  it('otro error de Valhalla es «no disponible»', async () => {
+    respond = () => Response.json({ error_code: 100 }, { status: 400 })
+    expect(await errorOf(await plan(ROUTE))).toEqual(UNAVAILABLE)
+  })
+
+  it.each([
+    ['sin maniobras', { ...LEG, maneuvers: [] }],
+    ['sin trazado', { ...LEG, shape: undefined }],
+  ])('una ruta %s es «no disponible»', async (_, leg) => {
+    respond = () => Response.json({ trip: { ...TRIP, legs: [leg] } })
+    expect(await errorOf(await plan(ROUTE))).toEqual(UNAVAILABLE)
+  })
+
+  it('una petición sin destino se rechaza', async () => {
+    expect((await plan({ from: MIRAFLORES })).status).toBe(400)
+  })
+
+  // La última: deja a Valhalla apagado
+  it('con Valhalla apagado es «no disponible»', async () => {
+    await valhalla.stop(true)
+    expect(await errorOf(await plan(ROUTE))).toEqual(UNAVAILABLE)
+  })
+})

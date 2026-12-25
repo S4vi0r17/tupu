@@ -173,6 +173,9 @@ avoid_bad_surfaces: 0.5,
 Están puestos a ojo (0029). `use_hills` solo funciona si el grafo se construyó con elevación; si
 no, se ignora sin avisar.
 
+Cada maniobra viaja con dos frases de Valhalla, pedidas en `es-ES`: una para avisar antes y otra para
+el momento del giro ([`features/voice.md`](features/voice.md)). `shapeIndex` la ubica en el trazado.
+
 | Código | HTTP | Cuándo |
 |---|---|---|
 | `bad_request` | 400 | Zod rechazó la petición |

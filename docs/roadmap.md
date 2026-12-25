@@ -2,7 +2,7 @@
 
 Estado del proyecto y lo que queda. Las decisiones están en [`decisions/`](decisions/).
 
-Actualizado el 2026-10-16.
+Actualizado el 2026-12-24.
 
 ## Estado del MVP
 
@@ -10,7 +10,7 @@ Actualizado el 2026-10-16.
 |---|---|
 | Ciclovías en el mapa | Hecho. La red entera en una petición (0041) |
 | Ruta en bici entre dos puntos | Hecho en código: toque largo o coordenadas, y el trazado en el mapa (0028). Falta probarla en la calle |
-| Voz en cada giro | Por hacer. Valhalla ya da las frases en español; falta que el API las devuelva (0040) |
+| Voz en cada giro | A medias. El API devuelve las frases ([voice.md](features/voice.md)); falta que la app las diga (0040) |
 | Grabación del recorrido | Por hacer (0013, 0015) |
 | Brújula y cámara que te sigue | Hecho y probado en la calle el 2026-09-10 (0025, 0039) |
 | Velocímetro | Por hacer (0040) |
@@ -19,7 +19,8 @@ Actualizado el 2026-10-16.
 
 ## En curso
 
-Nada.
+- Voz: el API ya devuelve las frases. Próximo paso: probarlo contra el Valhalla de tupu, y que la
+  app las diga con `expo-speech` en primer plano. Falta decidir si calla los «Continúe.» a secas.
 
 ## Pendientes sin decisión
 
