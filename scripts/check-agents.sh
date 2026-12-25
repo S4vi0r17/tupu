@@ -8,22 +8,14 @@ errors=()
 [ -f AGENTS.md ] || errors+=("falta AGENTS.md")
 [ -f AGENTS.md ] && [ "$(wc -c < AGENTS.md)" -gt 32768 ] &&
   errors+=("AGENTS.md supera los 32 KiB que lee Codex")
-[ "$(readlink CLAUDE.md)" = "AGENTS.md" ] || errors+=("CLAUDE.md debe ser un symlink a AGENTS.md")
+[ -e CLAUDE.md ] && errors+=("sobra CLAUDE.md: Claude Code lee AGENTS.md solo si no existe")
+[ "$(readlink .claude/skills)" = "../.agents/skills" ] ||
+  errors+=(".claude/skills debe ser un symlink a ../.agents/skills")
 
-for convention in docs/conventions/*.md; do
-  name=$(basename "$convention")
-  [ "$(readlink ".claude/rules/$name")" = "../../$convention" ] ||
-    errors+=(".claude/rules/$name debe enlazar a $convention")
-done
-
-for link in .claude/rules/*.md .agents/skills/*; do
-  [ -e "$link" ] || errors+=("$link apunta a algo que no existe")
-done
-
-for skill in .claude/skills/*/; do
+for skill in .agents/skills/*/; do
   name=$(basename "$skill")
-  [ "$(readlink ".agents/skills/$name")" = "../../.claude/skills/$name" ] ||
-    errors+=(".agents/skills/$name debe enlazar a .claude/skills/$name")
+  grep -qx "name: $name" "$skill/SKILL.md" || errors+=("skill $name: falta SKILL.md o su name no coincide")
+  grep -q '^description: .' "$skill/SKILL.md" || errors+=("skill $name sin description")
 done
 
 bun -e '

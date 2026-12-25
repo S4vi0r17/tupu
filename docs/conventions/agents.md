@@ -1,27 +1,33 @@
 # Herramientas de IA
 
-`AGENTS.md` es la única fuente de instrucciones. Cada herramienta lo recibe así:
+El repo no depende de la herramienta. `AGENTS.md` es la única fuente de instrucciones:
 
 | Herramienta | Cómo lee las instrucciones | Configuración |
 |---|---|---|
-| Claude Code | `CLAUDE.md`, symlink a `AGENTS.md` | `.claude/settings.json`: permisos, atribución y formato |
+| Claude Code | `AGENTS.md`, solo si no existe `CLAUDE.md` | `.claude/settings.json`: permisos, atribución y formato |
 | Codex | `AGENTS.md` | `.codex/config.toml`: aprobación y sandbox |
 | Copilot, Windsurf, Cline, Zed | `AGENTS.md` | |
 
-`.claude/rules/` son symlinks a las convenciones, para las herramientas que cargan reglas por
-carpeta.
+No se crea `CLAUDE.md` ni se copian instrucciones a la carpeta de una herramienta. Lo que importa lo
+hacen cumplir los hooks de git y `bun run check`, no la configuración de un agente.
 
-## Skills y agentes
+## Skills
 
-La fuente está en `.claude/skills/<nombre>/`. `.agents/skills/<nombre>` es un symlink a ella:
-ahí buscan Codex, Copilot y VS Code. Una nueva se crea en `.claude/skills/` y se enlaza con
-`ln -s ../../.claude/skills/<nombre> .agents/skills/<nombre>`.
+La fuente está en `.agents/skills/<nombre>/`, donde buscan Codex, Copilot y VS Code. `.claude/skills` es
+un symlink a esa carpeta: una skill nueva no necesita nada más. Se invocan con `/nombre` en Claude Code
+y `$nombre` en Codex.
 
 | | Qué hace |
 |---|---|
-| `/new-spec` | Una regla nueva o corregida, con SDD |
 | `/new-decision` | Una decisión, con su formato, índice y reemplazos |
-| Agente `sdd` | Implementa reglas dentro de un alcance de archivos, sin commitear |
+| `/cerrar-tarea` | Revisar, verificar y dejar los docs al día |
+| `/forma-de-trabajo` | La forma general, para llevarla a otro repo. Aquí manda [workflow.md](workflow.md) |
+| `/escribir-codigo` | Código y pruebas: lo simple, sin comentarios ni pruebas que sobren |
+| `/escribir-documentos` | Notas y documentación |
+| `/escribir-mensajes` | PR, commits y avisos |
+
+`forma-de-trabajo` y las tres `escribir-*` valen en cualquier proyecto: se copian tal cual. Lo
+propio de aquí va en las convenciones, que mandan.
 
 ## Worktrees
 
@@ -43,5 +49,5 @@ compose fija el nombre del proyecto y los puertos.
 - Codex corre con sandbox `workspace-write` y pide aprobación (`on-request`).
 - Cada edición de Claude Code pasa por el formato de Biome (`.claude/hooks/format.sh`).
 
-`scripts/check-agents.sh` comprueba que nada de esto se rompa: symlinks, tamaño de `AGENTS.md` y
-skills enlazadas. Lo corre `bun run check`.
+`scripts/check-agents.sh` comprueba que nada de esto se rompa: `AGENTS.md` y su tamaño,
+que no haya `CLAUDE.md` y las skills. Lo corre `bun run check`.
