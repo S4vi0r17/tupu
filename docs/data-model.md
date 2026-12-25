@@ -6,7 +6,7 @@ Dos bases que no guardan lo mismo:
 |---|---|---|
 | Guarda | La red ciclista | Los recorridos |
 | Viene de | OSM (0012) | El GPS, mientras se pedalea |
-| Escribe | `osm:update` | La tarea de segundo plano (0015) |
+| Escribe | `osm:update` | La app, con la pantalla encendida (0050) |
 | Si se pierde | Se regenera (0017) | Se pierde: desinstalar la app la borra (0010) |
 
 | Entidad | Dónde | Cuándo |
@@ -60,7 +60,7 @@ recorrido: cada punto se guarda al llegar. Las fechas van en epoch en milisegund
 
 ```ts
 export const rides = sqliteTable('rides', {
-  id:             text('id').primaryKey(),
+  id:             text('id').primaryKey().default(sql`(lower(hex(randomblob(16))))`),
   startedAt:      integer('started_at').notNull(),
   endedAt:        integer('ended_at'),
   distanceM:      real('distance_m').notNull().default(0),
@@ -84,10 +84,10 @@ export const ridePoints = sqliteTable('ride_points', {
 
 | Columna | Para qué |
 |---|---|
-| `id` | `uuid` generado en el teléfono: sincronizar no necesitará que el servidor asigne nada |
-| `ended_at` | Nulo mientras se graba. Un recorrido sin cerrar al abrir la app es una tarea que Android mató |
-| `distance_m` | Se acumula punto a punto |
-| `destination_*` | Nulo si se salió sin destino |
+| `id` | `uuid` sin guiones generado por SQLite en el teléfono: sincronizar no necesitará que el servidor asigne nada |
+| `ended_at` | Nulo mientras se graba. Uno sin cerrar al abrir la app es un viaje que Android cortó |
+| `distance_m` | Se acumula, sin contar los puntos malos ([rides.md](features/rides.md)) |
+| `destination_*` | Siempre lleno hoy. Admite nulo por si algún día se graba sin destino (0050) |
 
 ### `ride_points`
 
@@ -119,8 +119,10 @@ type RoutePlanResponse = {
   distanceM: number
   durationS: number
   shape: string  // polilínea, precisión 6
+  elevationM: number[]  // cada 30 m; vacío sin datos
   maneuvers: {
     sign: 'straight' | 'left' | 'right' | 'slight-left' | 'slight-right' | 'roundabout' | 'arrival'
+    roundaboutExit: number | null
     shapeIndex: number
     alert: string | null
     instruction: string

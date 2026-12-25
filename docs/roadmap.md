@@ -10,30 +10,30 @@ Actualizado el 2026-12-25.
 |---|---|
 | Ciclovías en el mapa | Hecho. La red entera en una petición (0041) |
 | Ruta en bici entre dos puntos | Hecho: elegir destino y salida, vista previa y «Empezar» ([route.md](features/route.md)). Probado en el emulador; falta la calle |
-| Voz en cada giro | Hecho en código con la app abierta ([voice.md](features/voice.md)). Falta probarla en la calle, la pantalla apagada y recalcular (0040) |
-| Grabación del recorrido | Por hacer (0013, 0015) |
-| Brújula y cámara que te sigue | Hecho y probado en la calle el 2026-09-10 (0025, 0039) |
-| Pantalla de pedaleo y llegada | Hecho y probado en el emulador ([riding.md](features/riding.md)); falta la calle |
-| Velocímetro | Por hacer (0040) |
-| Pantalla que no se apaga sola | Por hacer (0040) |
+| Voz en cada giro | Hecho en código con la app abierta ([voice.md](features/voice.md)). Falta la calle, y la pantalla apagada (0050) |
+| Pantalla de pedaleo, velocímetro y llegada | Hecho y probado en el emulador ([riding.md](features/riding.md)); falta la calle |
+| Recalcular al salirse de la ruta | Hecho y probado en el emulador; falta la calle |
+| Grabación del recorrido | Hecho con la pantalla encendida ([rides.md](features/rides.md)); falta la calle |
+| Pantalla que no se apaga sola | Hecho; falta la calle |
+| Brújula y cámara que te sigue | Hecho y probado en la calle el 2026-09-10 (0025, 0039). El giro al pedalear cambió (0049) |
 | Servidor | Desarrollo y producción desplegados en Dokploy (0042, [infra](../infra/README.md)) |
 
 ## En curso
 
 Próximo paso, en este orden:
 
-1. **Probar en la calle** el APK contra desarrollo: si la voz se oye y avisa a tiempo (80 y 25 m), si el
-   mapa se lee al sol, si el cono apunta bien. Anotar el resultado en cada regla de
-   [`features/`](features/README.md).
-2. **Desplegar el API en desarrollo antes de instalar el APK nuevo**: la pantalla de pedaleo
-   ([riding.md](features/riding.md)) pide `sign` en cada maniobra. Después, probarla en la calle: si la
-   flecha vacía se distingue al sol y si el mapa que gira se lee.
-3. **Lo que falta en la vista previa**: el relieve y «90 % por ciclovía, 8 % entre autos». Piden que el
-   API devuelva la altitud y el tipo de vía de cada tramo; Valhalla los sabe.
-4. La voz con la pantalla apagada (0040).
-5. Lo que falta de la pantalla de pedaleo ([flows.html](design/flows.html)): apagar lo ya recorrido en
-   el mapa, el número de salida dentro del óvalo, la pendiente y la flecha que se teje al cambiar de
-   giro.
+1. **Desplegar el API en desarrollo antes de instalar el APK**: la app pide `elevationM` y
+   `roundaboutExit`.
+2. **Probar todo en la calle, en una sola salida.** Anotar el resultado en cada regla de
+   [`features/`](features/README.md):
+   - la voz se oye, avisa a tiempo (80 y 25 m) y dice completo «Ha llegado a su destino»;
+   - el mapa y la flecha vacía se leen al sol, y el mapa que gira no marea;
+   - la velocidad y la pendiente se parecen a la realidad;
+   - salirse una cuadra a propósito: otra ruta en unos 8 segundos (40 m y 8 s, a ojo);
+   - el recorrido queda en «Mis rutas» con una distancia creíble.
+3. **«90 % por ciclovía, 8 % entre autos»** en la vista previa. Pide el tipo de vía de cada tramo, que
+   Valhalla da en otra petición, y decidir qué cuenta como «entre autos».
+4. **Voz y grabación con la pantalla apagada** (0015, 0050).
 
 Producción sigue en la versión del 2026-10-16, sin `maneuvers`: la app de hoy no funciona contra ella.
 Cuando desarrollo pase la prueba de la calle, PR de `develop` a `main`
@@ -53,7 +53,6 @@ Cuando desarrollo pase la prueba de la calle, PR de `develop` a `main`
   ([cycleways.md](features/cycleways.md)). Arreglarlo pide correr `osm:update`.
 - Etiquetas del mapa horizontales cuando el mapa gira (0039).
 - La pantalla que explica el permiso de ubicación «siempre». Mal escrita, la gente lo niega (0015).
-- Recalcular cuando el ciclista se sale de la ruta (0040). Hoy la pantalla solo lo avisa.
 - Fijar versiones de imagen: Valhalla usa `latest` (lo medido fue 3.8.3) y la imagen de
   `infra/osm` usa `oven/bun:1-debian`. Un `latest` puede cambiar el grafo sin aviso.
 

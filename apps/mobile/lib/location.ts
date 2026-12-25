@@ -2,21 +2,28 @@ import type { Point } from '@tupu/geo'
 import * as Location from 'expo-location'
 import { useEffect, useState } from 'react'
 
-const DISTANCE_INTERVAL_M = 5
+// Por tiempo y no por distancia: parado, el velocímetro tiene que bajar a 0
+const INTERVAL_MS = 1000
 
 export type LocationPermission = 'pending' | 'granted' | 'denied'
 
+export type Fix = {
+  point: Point
+  accuracyM: number
+  altitudeM: number | null
+  speedMps: number | null
+  atMs: number
+}
+
 export type CurrentLocation = {
   permission: LocationPermission
-  point: Point | null
-  accuracyM: number | null
+  fix: Fix | null
 }
 
 /** Abre el diálogo de permisos en el primer render. */
 export function useCurrentLocation(): CurrentLocation {
   const [permission, setPermission] = useState<LocationPermission>('pending')
-  const [point, setPoint] = useState<Point | null>(null)
-  const [accuracyM, setAccuracyM] = useState<number | null>(null)
+  const [fix, setFix] = useState<Fix | null>(null)
 
   useEffect(() => {
     let subscription: Location.LocationSubscription | null = null
@@ -30,11 +37,16 @@ export function useCurrentLocation(): CurrentLocation {
       if (!granted) return
 
       subscription = await Location.watchPositionAsync(
-        { accuracy: Location.Accuracy.High, distanceInterval: DISTANCE_INTERVAL_M },
-        ({ coords }) => {
-          setPoint({ lat: coords.latitude, lng: coords.longitude })
-          setAccuracyM(coords.accuracy)
-        },
+        { accuracy: Location.Accuracy.High, timeInterval: INTERVAL_MS, distanceInterval: 0 },
+        ({ coords, timestamp }) =>
+          setFix({
+            point: { lat: coords.latitude, lng: coords.longitude },
+            // Android la omite solo si no sabe cuánto se equivoca
+            accuracyM: coords.accuracy ?? Number.MAX_SAFE_INTEGER,
+            altitudeM: coords.altitude,
+            speedMps: coords.speed,
+            atMs: timestamp,
+          }),
       )
 
       // Si la pantalla se desmontó durante el await, nadie más la va a cortar
@@ -49,5 +61,5 @@ export function useCurrentLocation(): CurrentLocation {
     }
   }, [])
 
-  return { permission, point, accuracyM }
+  return { permission, fix }
 }

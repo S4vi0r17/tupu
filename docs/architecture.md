@@ -112,7 +112,8 @@ El cono se alinea al mapa y no a la pantalla, así gira con él en `follow-headi
 
 ## La posición
 
-`watchPositionAsync` de `expo-location`, cada cinco metros. En Android pide la posición solo a
+`watchPositionAsync` de `expo-location`, cada segundo: por distancia, parado no llegaría nada y el
+velocímetro se quedaría clavado. En Android pide la posición solo a
 Google Play Services: sin ellos no hay error, solo silencio. La brújula sí funciona, porque no
 pasa por Google. `hasServicesEnabledAsync()` no lo detecta.
 
@@ -147,7 +148,7 @@ Marcar un punto toma el centro del mapa con `getCenter()`. Las coordenadas pegad
 voltean solas: en Perú los rangos de latitud y longitud no se cruzan.
 
 Sin inicio fijado, la ruta sale del GPS. La posición se congela al elegir el destino; si no,
-cada cinco metros sería una ruta nueva. Elegir otro destino la vuelve a tomar.
+cada segundo sería una ruta nueva. Elegir otro destino la vuelve a tomar.
 
 Inicio y destino viven en un store de Zustand, `useRouteEndpoints`, fuera de la
 pantalla. La ruta es una consulta de TanStack Query: la polilínea se decodifica dentro, así una
@@ -166,6 +167,16 @@ donde iba, y si no está, en el resto de la ruta. Cuándo habla, en
 
 La guía recuerda lo que ya dijo. Por eso se crea al tocar «Empezar» y no en la consulta: la caché
 devolvería una que ya habló.
+
+Si el ciclista se sale, `lib/ride.ts` pide otra ruta y crea otra guía. `lib/off-route.ts` decide cuándo.
+
+## Los recorridos
+
+`lib/rides.ts` escribe en SQLite con Drizzle y no conoce React ni Expo: las pruebas corren las mismas
+consultas sobre `bun:sqlite`. Las tablas, en [`data-model.md`](data-model.md#teléfono).
+
+Las migraciones van dentro del APK y se aplican al abrir la app. Sus `.sql` se importan como texto: de
+ahí el `babel.config.js` y el `sql` en `metro.config.js`.
 
 ## El API
 

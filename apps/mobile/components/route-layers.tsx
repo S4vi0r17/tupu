@@ -4,9 +4,10 @@ import { useMemo } from 'react'
 import { useColor } from '../lib/colors.ts'
 import { ROUTE_HALO_WIDTH, ROUTE_WIDTH } from '../lib/map.ts'
 import { FIRST_LABEL_LAYER } from '../lib/map-style.ts'
-import type { RoutePlan } from '../lib/route.ts'
+import type { RouteLine } from '../lib/route-line.ts'
 
 const ROUTE_SOURCE = 'tupu-route'
+const DONE_SOURCE = 'tupu-route-done'
 const ENDPOINTS_SOURCE = 'tupu-route-endpoints'
 
 type Role = 'start' | 'destination'
@@ -20,13 +21,16 @@ function endpoint(role: Role, { lat, lng }: Point) {
 }
 
 type RouteLayersProps = {
-  plan: RoutePlan
+  line: RouteLine | null
+  /** Lo ya recorrido, encima y apagado. */
+  doneLine: RouteLine | null
   start: Point | null
   destination: Point | null
 }
 
-export function RouteLayers({ plan, start, destination }: RouteLayersProps) {
+export function RouteLayers({ line, doneLine, start, destination }: RouteLayersProps) {
   const route = useColor('map-route')
+  const done = useColor('map-done')
   const casing = useColor('map-ground')
 
   const endpoints = useMemo(() => {
@@ -42,8 +46,8 @@ export function RouteLayers({ plan, start, destination }: RouteLayersProps) {
 
   return (
     <>
-      {plan.status === 'ready' ? (
-        <GeoJSONSource id={ROUTE_SOURCE} data={plan.line}>
+      {line ? (
+        <GeoJSONSource id={ROUTE_SOURCE} data={line}>
           <Layer
             id="tupu-route-halo"
             beforeId={FIRST_LABEL_LAYER}
@@ -59,6 +63,19 @@ export function RouteLayers({ plan, start, destination }: RouteLayersProps) {
             source={ROUTE_SOURCE}
             layout={{ 'line-cap': 'round', 'line-join': 'round' }}
             paint={{ 'line-color': route, 'line-width': ROUTE_WIDTH }}
+          />
+        </GeoJSONSource>
+      ) : null}
+
+      {doneLine ? (
+        <GeoJSONSource id={DONE_SOURCE} data={doneLine}>
+          <Layer
+            id="tupu-route-done-line"
+            beforeId={FIRST_LABEL_LAYER}
+            type="line"
+            source={DONE_SOURCE}
+            layout={{ 'line-cap': 'round', 'line-join': 'round' }}
+            paint={{ 'line-color': done, 'line-width': ROUTE_WIDTH }}
           />
         </GeoJSONSource>
       ) : null}

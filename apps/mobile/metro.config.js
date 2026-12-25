@@ -14,6 +14,9 @@ config.resolver.nodeModulesPaths = [
   path.resolve(workspaceRoot, 'node_modules'),
 ]
 
+// Las migraciones de Drizzle (0033)
+config.resolver.sourceExts.push('sql')
+
 // Sin disableHierarchicalLookup: con el enlazador aislado de Bun rompe la resolución (0037)
 module.exports = withNativewind(config, {
   // className en View y Text sin envolverlos

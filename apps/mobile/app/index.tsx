@@ -7,7 +7,8 @@ import {
   type ViewStateChangeEvent,
 } from '@maplibre/maplibre-react-native'
 import type { Point } from '@tupu/geo'
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { router } from 'expo-router'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import {
   BackHandler,
   KeyboardAvoidingView,
@@ -22,32 +23,37 @@ import { CenterMarker } from '../components/center-marker.tsx'
 import { CoordinatesPanel } from '../components/coordinates-panel.tsx'
 import { CyclewayLayers } from '../components/cycleway-layers.tsx'
 import { EndpointField } from '../components/endpoint-field.tsx'
+import { KeepAwake } from '../components/keep-awake.tsx'
 import { MapButton } from '../components/map-button.tsx'
 import { LegendButton, MapLegend } from '../components/map-legend.tsx'
+import { Notice } from '../components/notice.tsx'
 import { Panel } from '../components/panel.tsx'
 import { PreviewPanel } from '../components/preview-panel.tsx'
 import { RidePanel } from '../components/ride-panel.tsx'
 import { RiderPuck } from '../components/rider-puck.tsx'
 import { RouteLayers } from '../components/route-layers.tsx'
-import { Text } from '../components/text.tsx'
+import { SpeedBadge } from '../components/speed-badge.tsx'
+import { useBaseMap } from '../lib/base-map.ts'
 import { useFollowCamera } from '../lib/camera.ts'
-import { useColor } from '../lib/colors.ts'
 import { useCycleways } from '../lib/cycleways.ts'
 import { useHeading } from '../lib/heading.ts'
 import { useCurrentLocation } from '../lib/location.ts'
 import { LIMA_CENTER } from '../lib/map.ts'
-import { mapStyle } from '../lib/map-style.ts'
+import { useRecording } from '../lib/recording.ts'
 import { useRide } from '../lib/ride.ts'
+import type { RideSummary } from '../lib/rides.ts'
 import { useRoutePlan } from '../lib/route.ts'
 import { useRouteEndpoints } from '../lib/route-endpoints.ts'
 import { previousScreen, type Screen } from '../lib/screen.ts'
+import { useSpeed } from '../lib/speed.ts'
 
 const INITIAL_ZOOM = 14
 
 // Deja libres los dos puntos arriba y el panel abajo
-const ROUTE_PADDING = { top: 190, right: 40, bottom: 280, left: 40 }
+const ROUTE_PADDING = { top: 190, right: 40, bottom: 330, left: 40 }
 
 type NoticeState = {
+  isUnsaved: boolean
   cyclewaysFailed: boolean
   isLocationDenied: boolean
   hasCompass: boolean
@@ -55,11 +61,13 @@ type NoticeState = {
 }
 
 function noticeFor({
+  isUnsaved,
   cyclewaysFailed,
   isLocationDenied,
   hasCompass,
   needsCalibration,
 }: NoticeState) {
+  if (isUnsaved) return 'Este recorrido no se está guardando.'
   if (cyclewaysFailed) return 'No se pudo traer la red ciclista. El mapa base sigue funcionando.'
   if (isLocationDenied) return 'Sin permiso de ubicación no se puede mostrar dónde estás.'
   if (!hasCompass) return 'Este teléfono no tiene brújula: no se puede mostrar hacia dónde miras.'
@@ -67,24 +75,13 @@ function noticeFor({
   return null
 }
 
-function useBaseMap() {
-  const ground = useColor('map-ground')
-  const road = useColor('map-road')
-  const park = useColor('map-park')
-  const water = useColor('map-water')
-  const label = useColor('muted-foreground')
-
-  return useMemo(
-    () => mapStyle({ ground, road, park, water, label }),
-    [ground, road, park, water, label],
-  )
-}
-
 export default function MapScreen() {
   const baseMap = useBaseMap()
   const { collection, isError } = useCycleways()
 
-  const { permission, point, accuracyM } = useCurrentLocation()
+  const { permission, fix } = useCurrentLocation()
+  const point = fix?.point ?? null
+  const kmh = useSpeed(fix)
   const { degrees, hasCompass, needsCalibration } = useHeading(permission === 'granted')
 
   const mapRef = useRef<MapRef>(null)
@@ -101,18 +98,23 @@ export default function MapScreen() {
   const [screen, setScreen] = useState<Screen>('home')
   const isRiding = screen === 'riding' || screen === 'ending' || screen === 'overview'
   const isPicking = screen === 'pick-destination' || screen === 'pick-start'
-  const route = plan.status === 'ready' ? plan : null
-  // También al llegar: apagarla cortaría «Ha llegado a su destino»
-  const step = useRide(isRiding || screen === 'arrived' ? route : null, point)
+  const { route, step, doneLine, isRerouting } = useRide({
+    // También al llegar: apagarla cortaría «Ha llegado a su destino»
+    isActive: isRiding || screen === 'arrived',
+    planned: plan.status === 'ready' ? plan : null,
+    destination,
+    fix,
+  })
 
-  const startedAt = useRef(0)
-  const [rideS, setRideS] = useState(0)
+  // Antes que la llegada: el último punto se guarda y después se cierra el recorrido
+  const recording = useRecording(fix)
+  const [summary, setSummary] = useState<RideSummary | null>(null)
   const hasArrived = step?.progress?.hasArrived ?? false
   useEffect(() => {
     if (!hasArrived || (screen !== 'riding' && screen !== 'overview')) return
-    setRideS((Date.now() - startedAt.current) / 1000)
+    setSummary(recording.finish())
     setScreen('arrived')
-  }, [hasArrived, screen])
+  }, [hasArrived, recording.finish, screen])
 
   const goHome = useCallback(() => {
     clear()
@@ -170,7 +172,8 @@ export default function MapScreen() {
   }
 
   const ride = () => {
-    startedAt.current = Date.now()
+    if (!destination) return
+    recording.start(destination)
     returnToRider()
   }
 
@@ -185,6 +188,7 @@ export default function MapScreen() {
   }
 
   const notice = noticeFor({
+    isUnsaved: isRiding && recording.isFailed,
     cyclewaysFailed: isError,
     isLocationDenied: permission === 'denied',
     hasCompass,
@@ -206,12 +210,20 @@ export default function MapScreen() {
 
         <CyclewayLayers collection={collection} />
 
-        <RouteLayers plan={plan} start={start?.point ?? null} destination={destination} />
+        <RouteLayers
+          line={route?.line ?? null}
+          doneLine={doneLine}
+          start={start?.point ?? null}
+          destination={destination}
+        />
 
-        {point ? <RiderPuck point={point} headingDegrees={degrees} accuracyM={accuracyM} /> : null}
+        {fix ? (
+          <RiderPuck point={fix.point} headingDegrees={degrees} accuracyM={fix.accuracyM} />
+        ) : null}
       </MapView>
 
       {isPicking ? <CenterMarker /> : null}
+      {isRiding ? <KeepAwake /> : null}
 
       {screen === 'preview' ? (
         <View className="absolute inset-x-0 top-0 pt-safe" pointerEvents="box-none">
@@ -231,8 +243,9 @@ export default function MapScreen() {
       ) : null}
 
       {screen === 'riding' ? (
-        <View className="absolute top-0 right-0 pt-safe" pointerEvents="box-none">
-          <View className="m-3.5">
+        <View className="absolute inset-x-0 top-0 pt-safe" pointerEvents="box-none">
+          <View className="m-3.5 flex-row items-start justify-between" pointerEvents="box-none">
+            <SpeedBadge kmh={kmh} />
             <MapButton label="Terminar" onPress={goBack} />
           </View>
         </View>
@@ -245,16 +258,11 @@ export default function MapScreen() {
       >
         <View className="pb-safe" pointerEvents="box-none">
           <View className="m-3.5 gap-2.5" pointerEvents="box-none">
-            {notice ? (
-              <View className="rounded-md bg-accent px-4 py-3" pointerEvents="none">
-                <Text className="text-[15px] leading-5 font-semibold text-accent-foreground">
-                  {notice}
-                </Text>
-              </View>
-            ) : null}
+            {notice ? <Notice text={notice} /> : null}
 
             {screen === 'home' ? (
-              <View className="gap-2.5 self-end">
+              <View className="items-end gap-2.5 self-end">
+                <MapButton label="Mis rutas" onPress={() => router.push('/rides')} />
                 <LegendButton onPress={() => setScreen('legend')} />
                 <CameraModeButton mode={mode} onPress={cycleMode} />
               </View>
@@ -340,22 +348,35 @@ export default function MapScreen() {
               />
             ) : null}
 
-            {screen === 'riding' && route ? (
-              <RidePanel step={step} durationS={route.durationS} />
+            {(screen === 'riding' || screen === 'overview') && route ? (
+              <RidePanel
+                step={step}
+                durationS={route.durationS}
+                elevationM={route.elevationM}
+                isRerouting={isRerouting}
+                onReturn={screen === 'overview' ? returnToRider : undefined}
+              />
             ) : null}
 
-            {screen === 'overview' && route ? (
-              <RidePanel step={step} durationS={route.durationS} onReturn={returnToRider} />
-            ) : null}
-
-            {screen === 'arrived' && route ? (
-              <ArrivalPanel distanceM={route.distanceM} durationS={rideS} onDone={goHome} />
-            ) : null}
+            {screen === 'arrived' ? <ArrivalPanel summary={summary} onDone={goHome} /> : null}
 
             {screen === 'ending' ? (
               <Panel title="¿Terminar el paseo?" hint="La voz se apaga.">
                 <Button label="Seguir pedaleando" onPress={goBack} primary />
-                <Button label="Terminar" onPress={goHome} />
+                <Button
+                  label="Terminar y guardar"
+                  onPress={() => {
+                    recording.finish()
+                    goHome()
+                  }}
+                />
+                <Button
+                  label="Terminar sin guardar"
+                  onPress={() => {
+                    recording.discard()
+                    goHome()
+                  }}
+                />
               </Panel>
             ) : null}
           </View>

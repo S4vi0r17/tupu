@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import { cumulativeMeters, locateOnPath } from './path.ts'
+import { cumulativeMeters, locateOnPath, pathUntil } from './path.ts'
 
 // Cien metros al norte y cien de vuelta por la misma calle
 const METER = 1 / 111_195
@@ -36,4 +36,12 @@ describe('locateOnPath', () => {
   it('antes del inicio se queda en el inicio', () => {
     expect(locateOnPath(ROUND_TRIP, cumulative, at(-10), 0, 90)?.alongM).toBe(0)
   })
+})
+
+it('pathUntil corta el trazado en los metros recorridos', () => {
+  const done = pathUntil(ROUND_TRIP, 130)
+  expect(done).toHaveLength(3)
+  expect(cumulativeMeters(done).at(-1)).toBeCloseTo(130, 1)
+  // Una línea del mapa necesita dos puntos, también al salir
+  expect(pathUntil(ROUND_TRIP, 0)).toEqual([ORIGIN, ORIGIN])
 })

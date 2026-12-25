@@ -1,6 +1,6 @@
 # 0015 — Grabación en segundo plano con `expo-location`
 
-Aceptada · 2026-09-08
+Aceptada · 2026-09-08 · Reemplazada en parte por 0050
 
 ## Contexto
 

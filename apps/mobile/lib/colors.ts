@@ -9,6 +9,7 @@ type ColorToken =
   | 'map-cycleway'
   | 'map-shared'
   | 'map-route'
+  | 'map-done'
   | 'map-rider'
 
 /** Para lo que no acepta clases, como las capas de MapLibre. */

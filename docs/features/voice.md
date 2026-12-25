@@ -8,6 +8,7 @@ con la app abierta y la pantalla encendida; con la pantalla apagada, todavía no
 | Campo | Qué es |
 |---|---|
 | `sign` | La flecha que se dibuja ([riding.md](riding.md)) |
+| `roundaboutExit` | Qué salida tomar en un óvalo |
 | `shapeIndex` | El punto de `shape`, ya decodificado, donde ocurre |
 | `alert` | La frase para avisar antes de llegar |
 | `instruction` | La frase para el momento del giro |
@@ -37,7 +38,7 @@ con 6 m de ruido en el GPS se perdieron 7 giros de 2200, y con 10 m, 39 (2026-12
 | Si el giro aparece a menos de 45 m, no hay aviso: solo la `instruction` | Las dos frases se pisarían | Prueba |
 | Un giro que quedó más de 15 m atrás no se dice | Tarde es peor que callado | Prueba |
 | Un «Continúe.» a secas no se dice | No pide hacer nada | Prueba |
-| A más de 40 m del trazado, calla; al volver, sigue desde ahí | Fuera de la ruta las frases son falsas | Prueba |
+| A más de 40 m del trazado, calla los giros; al volver, sigue desde ahí. Si se recalcula, sigue con la ruta nueva ([riding.md](riding.md)) | Fuera de la ruta las frases son falsas | Prueba |
 | Si la ruta pasa dos veces por la misma calle, no se confunde de pasada | | Prueba |
 | Habla solo entre «Empezar» y «Terminar» ([route.md](route.md)) | Mirar una ruta no es salir a pedalear | Emulador, 2026-12-24 |
 | Terminar y volver a empezar la dice desde el principio | | Sin verificar |

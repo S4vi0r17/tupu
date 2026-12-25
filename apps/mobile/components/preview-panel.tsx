@@ -3,6 +3,7 @@ import { View } from 'react-native'
 import type { RoutePlan } from '../lib/route.ts'
 import { Button } from './button.tsx'
 import { Panel } from './panel.tsx'
+import { Relief } from './relief.tsx'
 import { Text } from './text.tsx'
 
 type PreviewPanelProps = {
@@ -70,6 +71,7 @@ export function PreviewPanel({
               {formatDistance(plan.distanceM)}
             </Text>
           </View>
+          {plan.elevationM.length > 1 ? <Relief elevationM={plan.elevationM} /> : null}
           <Button label="Empezar" onPress={onStart} primary />
           {quit}
         </Panel>

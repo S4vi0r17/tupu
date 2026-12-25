@@ -54,3 +54,26 @@ export function locateOnPath(
 
   return best
 }
+
+/** El tramo ya recorrido, cortado justo en `meters`. */
+export function pathUntil(path: readonly Point[], meters: number): Point[] {
+  const done: Point[] = []
+  let total = 0
+
+  for (const point of path) {
+    const previous = done.at(-1)
+    const stepM = previous ? distanceMeters(previous, point) : 0
+    if (previous && total + stepM >= meters) {
+      const fraction = stepM === 0 ? 0 : (meters - total) / stepM
+      done.push({
+        lat: previous.lat + (point.lat - previous.lat) * fraction,
+        lng: previous.lng + (point.lng - previous.lng) * fraction,
+      })
+      return done
+    }
+    total += stepM
+    done.push(point)
+  }
+
+  return done
+}

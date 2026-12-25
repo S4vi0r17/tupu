@@ -19,7 +19,7 @@ Una por archivo. El formato y cuándo escribir una, en
 | [0012](0012-osm-ingest-from-extract.md) | La red ciclista se ingiere de un extracto de OSM, a mano |  |
 | [0013](0013-rides-in-local-sqlite.md) | El recorrido se guarda en SQLite en el teléfono |  |
 | [0014](0014-expo-router-zustand-tanstack-query.md) | Expo Router, Zustand y TanStack Query en el móvil |  |
-| [0015](0015-background-recording.md) | Grabación en segundo plano con `expo-location` |  |
+| [0015](0015-background-recording.md) | Grabación en segundo plano con `expo-location` | Reemplazada en parte por 0050 |
 | [0016](0016-openfreemap-tiles-for-mvp.md) | Tiles del mapa: OpenFreeMap en el MVP, propios después |  |
 | [0017](0017-backups-deferred-with-trigger.md) | Backups aplazados, con disparador |  |
 | [0018](0018-no-staging-environment.md) | Sin entorno de pruebas: solo producción y local | Reemplazada por 0042 |
@@ -44,7 +44,7 @@ Una por archivo. El formato y cuándo escribir una, en
 | [0037](0037-bun-isolated-linker.md) | Bun se queda con el enlazador aislado | Reemplaza a 0035 |
 | [0038](0038-cycleways-drawn-from-api.md) | Las ciclovías se dibujan desde el API | Reemplaza a 0026 · Reemplazada en parte por 0041 |
 | [0039](0039-three-camera-modes.md) | La cámara del mapa tiene tres modos, y un botón los cicla | Reemplaza en parte a 0027 · Reemplazada en parte por 0049 |
-| [0040](0040-voice-scope-requires-google.md) | El MVP suma voz, velocímetro y pantalla encendida, y requiere Google Play Services | Reemplaza en parte a 0010 |
+| [0040](0040-voice-scope-requires-google.md) | El MVP suma voz, velocímetro y pantalla encendida, y requiere Google Play Services | Reemplaza en parte a 0010 · Reemplazada en parte por 0050 |
 | [0041](0041-cycleways-in-one-request.md) | La red ciclista se pide entera, una vez | Reemplaza en parte a 0038 |
 | [0042](0042-two-branches-two-environments.md) | Dos ramas, dos entornos: `develop` despliega desarrollo, `main` producción | Reemplaza a 0018 y en parte a 0021 |
 | [0043](0043-specs-before-code.md) | Las reglas se escriben antes que el código, y se verifican a mano hasta que haya tests | Reemplazada por 0045 |
@@ -54,3 +54,4 @@ Una por archivo. El formato y cuándo escribir una, en
 | [0047](0047-telar-design-system.md) | La app se ve como Telar: una flecha que se teje al acercarse al giro |  |
 | [0048](0048-nativewind-rc-for-expo-57.md) | NativeWind 5 en la versión candidata que corresponde a Expo 57 |  |
 | [0049](0049-riding-camera-always-turns.md) | Al pedalear, el mapa siempre gira contigo | Reemplaza en parte a 0039 |
+| [0050](0050-record-rides-with-a-destination.md) | Se graba el paseo con destino, con la pantalla encendida | Reemplaza en parte a 0015 y 0040 |

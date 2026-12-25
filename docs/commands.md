@@ -35,6 +35,7 @@ No hay CI, así que el hook de pre-push es el único control (0023). `bun instal
 | `bun run infra:up` / `infra:down` | PostGIS en Docker; los volúmenes quedan | segundos |
 | `bun run db:migrate` | Aplica las migraciones | segundos |
 | `bun run --filter '@tupu/api' db:generate` | Escribe una migración desde el esquema | segundos |
+| `bun run --filter '@tupu/mobile' db:generate` | Lo mismo, para la base del teléfono | segundos |
 | `bun run osm:update` | Ciclovías y grafo de ruteo | unos 20 min |
 
 `osm:update` construye el grafo nuevo al lado del viejo y los cambia al final: si falla a la
@@ -79,7 +80,7 @@ Sirve para ver las pantallas. La brújula, el sol y si la voz se entiende, en la
 
 ```sh
 emulator -avd <nombre> -gpu host -memory 6144
-adb emu geo fix -77.0297 -12.1219     # longitud y latitud: Miraflores
+adb emu geo fix -77.0297 -12.1219 100 10 10   # longitud, latitud, altitud, satélites y nudos
 adb shell cmd uimode night yes        # tema oscuro; `no` vuelve al claro
 adb shell dumpsys audio | grep tts    # cada vez que la voz habló
 ```

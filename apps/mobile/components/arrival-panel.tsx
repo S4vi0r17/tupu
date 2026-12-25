@@ -1,5 +1,6 @@
 import { formatDistance, formatDuration } from '@tupu/geo'
 import { View } from 'react-native'
+import type { RideSummary } from '../lib/rides.ts'
 import { Button } from './button.tsx'
 import { Panel } from './panel.tsx'
 import { ProgressSteps } from './ride-progress.tsx'
@@ -7,12 +8,12 @@ import { Text } from './text.tsx'
 import { TurnArrow } from './turn-arrow.tsx'
 
 type ArrivalPanelProps = {
-  distanceM: number
-  durationS: number
+  /** `null` si no se pudo guardar. */
+  summary: RideSummary | null
   onDone: () => void
 }
 
-export function ArrivalPanel({ distanceM, durationS, onDone }: ArrivalPanelProps) {
+export function ArrivalPanel({ summary, onDone }: ArrivalPanelProps) {
   return (
     <Panel>
       <View className="flex-row items-center gap-4">
@@ -21,9 +22,12 @@ export function ArrivalPanel({ distanceM, durationS, onDone }: ArrivalPanelProps
           <Text isNumber className="text-[44px] leading-[48px] font-bold text-foreground">
             Llegaste
           </Text>
-          <Text className="text-[16px] text-muted-foreground">
-            {formatDistance(distanceM)} en {formatDuration(durationS)}
-          </Text>
+          {summary ? (
+            <Text className="text-[16px] leading-6 text-muted-foreground">
+              {formatDistance(summary.distanceM)} en {formatDuration(summary.durationS)}. Guardado
+              en Mis rutas.
+            </Text>
+          ) : null}
         </View>
       </View>
       <ProgressSteps fraction={1} />

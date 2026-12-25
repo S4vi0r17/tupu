@@ -7,6 +7,7 @@
     "start": "expo start",
     "android": "expo run:android",
     "prebuild": "expo prebuild --platform android",
+    "db:generate": "drizzle-kit generate",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
@@ -14,13 +15,16 @@
     "@tanstack/react-query": "^5.102.8",
     "@tupu/contracts": "workspace:*",
     "@tupu/geo": "workspace:*",
+    "drizzle-orm": "^0.45.2",
     "expo": "^57.0.21",
     "expo-constants": "~57.0.17",
     "expo-font": "~57.0.3",
+    "expo-keep-awake": "~57.0.1",
     "expo-linking": "~57.0.9",
     "expo-location": "~57.0.16",
     "expo-router": "~57.0.20",
     "expo-speech": "~57.0.2",
+    "expo-sqlite": "~57.0.2",
     "expo-status-bar": "~57.0.1",
     "expo-system-ui": "~57.0.3",
     "hono": "^4.13.7",
@@ -42,6 +46,8 @@
     "@tupu/api": "workspace:*",
     "@types/bun": "^1.4.2",
     "@types/react": "~19.2.4",
-    "babel-preset-expo": "^57.0.11"
+    "babel-plugin-inline-import": "^3.0.0",
+    "babel-preset-expo": "^57.0.11",
+    "drizzle-kit": "^0.31.10"
   }
 }

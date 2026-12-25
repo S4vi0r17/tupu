@@ -11,18 +11,21 @@ const north = (meters: number, eastM = 0) => ({
 
 const START = {
   sign: 'straight' as const,
+  roundaboutExit: null,
   shapeIndex: 0,
   alert: null,
   instruction: 'Vaya hacia el norte.',
 }
 const LEFT = {
   sign: 'left' as const,
+  roundaboutExit: null,
   shapeIndex: 1,
   alert: 'Gire a la izquierda.',
   instruction: 'Gire a la izquierda. Después Gire a la derecha.',
 }
 const ARRIVAL = {
   sign: 'arrival' as const,
+  roundaboutExit: null,
   shapeIndex: 2,
   alert: 'Llegará a su destino.',
   instruction: 'Ha llegado a su destino.',
@@ -87,7 +90,13 @@ it('un giro que quedó atrás no se dice tarde', () => {
 it('un «Continúe.» a secas no se dice', () => {
   const guide = createGuide(PATH, [
     START,
-    { sign: 'straight', shapeIndex: 1, alert: 'Continúe.', instruction: 'Continúe.' },
+    {
+      sign: 'straight',
+      roundaboutExit: null,
+      shapeIndex: 1,
+      alert: 'Continúe.',
+      instruction: 'Continúe.',
+    },
     ARRIVAL,
   ])
   expect(ride(guide, every5m(0, 300))).toEqual(['Vaya hacia el norte.'])
@@ -125,9 +134,12 @@ it('el avance se mide por la ruta', () => {
   expect(progress?.remainingM).toBeCloseTo(300, 0)
 })
 
-it('fuera de la ruta no hay giro ni avance', () => {
+it('fuera de la ruta no hay giro ni avance, pero queda lo recorrido', () => {
   const guide = createGuide(PATH, [START, LEFT, ARRIVAL])
-  expect(guide.next(north(100, 45)).progress).toBeNull()
+  guide.next(north(100))
+  const step = guide.next(north(100, 45))
+  expect(step.progress).toBeNull()
+  expect(step.riddenM).toBeCloseTo(100, 0)
 })
 
 it('llega a 25 m del destino, cuando la voz lo dice', () => {

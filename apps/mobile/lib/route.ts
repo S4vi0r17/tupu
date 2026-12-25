@@ -14,6 +14,7 @@ export type PlannedRoute = {
   durationS: number
   path: Point[]
   maneuvers: Maneuver[]
+  elevationM: number[]
 }
 
 export type RoutePlan =
@@ -29,7 +30,7 @@ class RoutePlanError extends Error {
   }
 }
 
-async function fetchRoute(from: Point, to: Point): Promise<PlannedRoute> {
+export async function fetchRoute(from: Point, to: Point): Promise<PlannedRoute> {
   const response = await api.v1.routing.plan.$post({ json: { from, to } }).catch(() => {
     throw new RoutePlanError('unavailable')
   })
@@ -43,10 +44,10 @@ async function fetchRoute(from: Point, to: Point): Promise<PlannedRoute> {
     throw new RoutePlanError('unavailable')
   }
 
-  const { shape, distanceM, durationS, maneuvers } = plan.data
+  const { shape, ...rest } = plan.data
   const path = decodePolyline(shape)
 
-  return { line: lineOf(path), bounds: boundsOf(path), distanceM, durationS, path, maneuvers }
+  return { ...rest, path, line: lineOf(path), bounds: boundsOf(path) }
 }
 
 /** Sin inicio fijado sale de la posición del GPS, congelada para no recalcular cada 5 m. */

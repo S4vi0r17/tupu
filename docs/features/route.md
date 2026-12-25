@@ -19,7 +19,7 @@ flowchart LR
 | La voz empieza con «Empezar», no al llegar la ruta | Mirar una ruta no es salir a pedalear | Emulador, 2026-12-24 |
 | «Empezar» solo aparece cuando la ruta está lista | | Emulador, 2026-12-24 |
 | Al empezar, el mapa se centra en el ciclista y gira con él | | El centro, emulador, 2026-12-24; el giro, sin verificar |
-| «Terminar» pregunta antes: «¿Terminar el paseo?» | Un toque sin querer apagaría la voz | Emulador, 2026-12-24 |
+| «Terminar» pregunta antes: «¿Terminar el paseo?», y si guardarlo ([rides.md](rides.md)) | Un toque sin querer apagaría la voz | Emulador, 2026-12-24 |
 | «Atrás» de Android vuelve al paso anterior; pedaleando, pregunta si terminar | Cerraría la app a medio elegir | El paso, prueba; el botón, emulador, 2026-12-24 |
 | Volver al inicio borra la salida, el destino y el trazado, y centra el mapa en el ciclista | | Emulador, 2026-12-24 |
 
@@ -39,7 +39,7 @@ flowchart LR
 | Regla | Por qué | Se comprueba |
 |---|---|---|
 | Sin inicio fijado, elegir el destino toma la posición de ese momento | Lo normal es salir de donde uno está | Sin verificar |
-| Moverse después no recalcula la ruta; elegir otro destino vuelve a tomar la posición | Sería una ruta nueva cada 5 m | Sin verificar |
+| Moverse después no recalcula la ruta; elegir otro destino vuelve a tomar la posición | Sería una ruta nueva cada segundo | Sin verificar |
 | Un inicio fijado a mano se conserva al cambiar el destino | | Sin verificar |
 | En la vista previa se tocan la salida y el destino para cambiarlos | Para planear desde otro lugar | La salida, emulador, 2026-12-24; el destino, sin verificar |
 | «Mi ubicación» vuelve a tomar la posición de ese momento | | Sin verificar |
@@ -51,6 +51,7 @@ flowchart LR
 
 | Regla | Por qué | Se comprueba |
 |---|---|---|
+| La altitud llega cada 30 m; donde al grafo le faltan datos, llega vacía | Valhalla responde -32768 | Prueba |
 | Con ruta, 200 con distancia, duración, trazado y [maniobras](voice.md) | | Prueba |
 | Los errores 154, 170, 171, 172, 442 y 443 de Valhalla dan 422 `no_route` | No hay camino: reintentar da lo mismo | Prueba |
 | Un destino en el mar (`-14, -80`) o a más de 500 km (Iquitos) da 422 | Valhalla responde 171 y 154 | `curl` contra desarrollo, 2026-12-24 |
@@ -63,6 +64,7 @@ flowchart LR
 | Regla | Por qué | Se comprueba |
 |---|---|---|
 | Con ruta: el trazado en granate, `13 min`, `3,4 km` y «Empezar» | | Los textos, prueba; el resto, emulador, 2026-12-24 |
+| El relieve va en columnas: en granate, donde sube. Una ruta plana se ve plana | Se sabe la subida antes de salir | Prueba; emulador, 2026-12-25 |
 | La vista previa pasa la cámara a `free` y encuadra la ruta | Para verla entera antes de salir | Emulador, 2026-12-24 |
 | Con 422: «No hay ruta en bici hasta ahí» y «Mover el destino», sin reintentar | | Emulador, 2026-12-24 |
 | Con 503, sin señal o con una respuesta fuera del contrato: tres reintentos, y después el aviso con «Reintentar» | | Sin verificar |

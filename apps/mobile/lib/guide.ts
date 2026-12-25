@@ -28,6 +28,8 @@ type RideProgress = {
 export type RideStep = {
   /** La frase que toca en esa posición, o `null`. Cada una sale una sola vez. */
   phrase: string | null
+  /** Fuera de la ruta, hasta donde se siguió. */
+  riddenM: number
   /** `null` fuera de la ruta. */
   progress: RideProgress | null
 }
@@ -109,10 +111,10 @@ export function createGuide(path: readonly Point[], maneuvers: readonly Maneuver
   return {
     next(point) {
       const alongM = locate(point)
-      if (alongM === null) return { phrase: null, progress: null }
+      if (alongM === null) return { phrase: null, riddenM, progress: null }
 
       riddenM = alongM
-      return { phrase: phraseAt(alongM), progress: progressAt(alongM) }
+      return { phrase: phraseAt(alongM), riddenM, progress: progressAt(alongM) }
     },
   }
 }

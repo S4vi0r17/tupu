@@ -1,0 +1,27 @@
+# Recorridos guardados
+
+Cada viaje con destino queda en el teléfono: el trazo, la fecha, la distancia y el tiempo (0050). Las
+tablas, en [data-model.md](../data-model.md#teléfono).
+
+## La grabación
+
+| Regla | Por qué | Se comprueba |
+|---|---|---|
+| Graba desde «Empezar» hasta llegar o terminar, con la pantalla encendida | | Emulador, 2026-12-25 |
+| Al llegar se guarda solo | | Emulador, 2026-12-25 |
+| Al terminar antes se elige: «Terminar y guardar» o «Terminar sin guardar» | No todo viaje a medias interesa | Descartar, emulador, 2026-12-25; guardar, sin verificar |
+| Cada punto se escribe al llegar, uno por segundo | Si Android cierra la app se pierden segundos (0013) | Prueba |
+| La distancia suma solo movimientos de 5 m o más | Parado, el GPS baila y sumaría metros | Prueba |
+| Un punto con más de 30 m de error se guarda, pero no suma distancia | Un salto del GPS no es camino | Prueba |
+| Un recorrido que quedó abierto se cierra al abrir la app, con la hora de su último punto; sin puntos, se borra | Android cerró la app a medio viaje | Prueba; emulador, 2026-12-25 |
+| Si no se puede guardar: «Este recorrido no se está guardando.» El viaje sigue | La ruta importa más | Sin verificar |
+
+## Mis rutas
+
+| Regla | Por qué | Se comprueba |
+|---|---|---|
+| «Mis rutas» está en el inicio y lista del más nuevo al más viejo, con fecha, distancia y tiempo | | El orden, prueba; la pantalla, emulador, 2026-12-25 |
+| Al tocar uno se ve su trazo en el mapa, con el norte arriba | | Emulador, 2026-12-25 |
+| «Borrar» pregunta antes, y borra también sus puntos | | Los puntos, prueba; la pregunta, emulador, 2026-12-25 |
+| Sin recorridos: «Todavía no hay rutas» | | Sin verificar |
+| Desinstalar la app los borra | No hay cuentas (0010) | |
