@@ -84,6 +84,7 @@ adb shell cmd uimode night yes        # tema oscuro; `no` vuelve al claro
 adb shell dumpsys audio | grep tts    # cada vez que la voz habló
 ```
 
+- Un agente crea el suyo, con `-no-window -port 5584`, y no toca el que la persona tenga abierto.
 - Sin `-gpu host`, el mapa sale sin nombres de calles y sin líneas punteadas.
 - Con 3 GB, Android cerró la app recién abierta por falta de memoria.
 - El emulador es x86_64 y el teléfono arm64: con `-PreactNativeArchitectures=arm64-v8a,x86_64`,
