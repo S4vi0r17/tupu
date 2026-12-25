@@ -26,6 +26,10 @@
 
 Se hace lo que se pidió. Lo demás que parezca útil se propone en una línea.
 
+Si falla Expo, NativeWind u otra librería, primero se lee su documentación oficial, la de la versión
+que usamos, y se hace lo que dice. Si no lo cubre, la solución más simple que se entienda sola: nada
+de parches difíciles de mantener.
+
 ## Cómo se reporta
 
 Breve: qué se hizo, qué se verificó y cómo, y qué no se pudo comprobar.
