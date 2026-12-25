@@ -21,11 +21,11 @@ const WAYS: Way[] = [
 ]
 
 it.each([
-  [100, 'Vas con peatones', 'En 100 m, ciclovía', false],
-  [200, 'Vas por ciclovía', '8,5 km más así', false],
-  [8640, 'Vas por ciclovía', 'En 80 m, entre autos por 620 m', true],
-  [8800, 'Vas entre autos', '540 m más así', false],
-  [9340, 'Vas entre autos', 'Ya casi termina', false],
+  [100, 'Con peatones', 'En 100 m, ciclovía', false],
+  [200, 'Por ciclovía', '8,5 km más así', false],
+  [8640, 'Por ciclovía', 'En 80 m, entre autos', true],
+  [8800, 'Entre autos', '540 m más así', false],
+  [9340, 'Entre autos', 'Ya casi termina', false],
 ])('a %d m dice «%s» y «%s»', (riddenM, title, hint, isWarning) => {
   expect(describeWay(WAYS, riddenM)).toMatchObject({
     title,

@@ -29,6 +29,8 @@ Próximo paso, en este orden:
    [`features/`](features/README.md):
    - la voz se oye, avisa a tiempo (80 y 25 m) y dice completo «Ha llegado a su destino»;
    - el mapa y la flecha vacía se leen al sol, y el mapa que gira no marea;
+   - con el teléfono en el manubrio se leen la calle, la pendiente y el tipo de vía (0052);
+   - las rayas y los puntos coinciden con la calle de verdad;
    - la velocidad y la pendiente se parecen a la realidad;
    - salirse una cuadra a propósito: otra ruta en unos 8 segundos (40 m y 8 s, a ojo);
    - el recorrido queda en «Mis rutas» con una distancia creíble.

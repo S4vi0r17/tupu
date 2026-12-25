@@ -37,15 +37,16 @@ export function RideProgressBar({ fraction, remainingM, remainingS }: RideProgre
     <View className="gap-2">
       <ProgressSteps fraction={fraction} />
       <View className="flex-row justify-between">
-        <Text className="text-[16px] font-semibold text-foreground">
+        <Text isNumber className="text-[26px] leading-[30px] font-bold text-foreground">
           {Math.round(fraction * 100)} %
         </Text>
-        <Text className="text-[16px] font-semibold text-foreground">
+        <Text isNumber className="text-[26px] leading-[30px] font-bold text-foreground">
           {formatDistance(remainingM)}
         </Text>
         <Text
+          isNumber
           accessibilityLabel={`Llegas a las ${formatClock(arrivesAt)}`}
-          className="text-[16px] font-semibold text-foreground"
+          className="text-[26px] leading-[30px] font-bold text-foreground"
         >
           {formatClock(arrivesAt)}
         </Text>

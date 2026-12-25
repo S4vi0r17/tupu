@@ -21,6 +21,7 @@ Un cono sobre el ciclista muestra hacia dónde apunta el teléfono (0025, 0027).
 
 | Regla | Por qué | Se comprueba |
 |---|---|---|
+| Pedaleando no salen los avisos de la brújula ni el de las ciclovías; sin permiso de ubicación o sin guardar, sí | No se resuelven en marcha, y tapan al ciclista (0052) | Prueba |
 | Sin magnetómetro no se dibuja el cono | Apuntaría a cualquier lado | Sin verificar: falta un teléfono sin magnetómetro |
 | Las once primeras lecturas no piden calibrar, aunque Android diga 0 | Android arranca siempre en 0 | Calle, 2026-09-10 |
 | Con precisión 2 o más no se pide calibrar | | Calle, 2026-09-10 |

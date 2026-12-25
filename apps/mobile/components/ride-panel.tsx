@@ -43,7 +43,7 @@ export function RidePanel({
       <Panel
         isAlert
         title="Estás fuera de la ruta"
-        hint={isRerouting ? 'Buscando otra ruta.' : 'Vuelve a la línea granate para seguir.'}
+        hint={isRerouting ? 'Buscando otra ruta.' : 'Vuelve a la línea de la ruta.'}
       >
         {back}
       </Panel>
@@ -67,16 +67,16 @@ export function RidePanel({
         <View className="flex-1 gap-1">
           <Text
             isNumber
-            className={`font-bold text-foreground ${isCompact ? 'text-[36px] leading-[40px]' : 'text-[44px] leading-[48px]'}`}
+            className={`font-bold text-foreground ${isCompact ? 'text-[36px] leading-[40px]' : 'text-[64px] leading-[66px]'}`}
           >
             {formatTurnDistance(turnInM)}
           </Text>
           {slope ? <SlopeMark label={slope} /> : null}
           <Text
-            numberOfLines={4}
-            className="text-[17px] leading-[21px] font-semibold text-foreground"
+            numberOfLines={3}
+            className="text-[26px] leading-[30px] font-semibold text-foreground"
           >
-            {turn.alert ?? turn.instruction}
+            {turn.street ?? turn.alert ?? turn.instruction}
           </Text>
         </View>
       </View>

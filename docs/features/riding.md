@@ -10,6 +10,8 @@ posición sobre la ruta que la [voz](voice.md). Cómo se mueve el mapa, en [came
 | La distancia va de diez en diez: `80 m`; desde un kilómetro, `1,3 km`; a menos de 15 m, «Ahora» | Un número que baila no se lee | Prueba |
 | La flecha está vacía a 200 m, a medias a 100 m y llena en la esquina | Se lee sin leer el número | Prueba |
 | El giro sigue en pantalla hasta pasarlo, aunque la voz ya lo dijera a 25 m | | Prueba |
+| Al lado de la flecha va solo la calle: «Avenida Arequipa». Sin nombre, la frase: «Gire a la izquierda hacia el carril bici.» | La flecha ya dice hacia dónde (0052) | El API, prueba; la pantalla, emulador, 2026-12-25 |
+| Nada mide menos de 20 ni va en color apagado | En el manubrio está al doble de distancia que en la mano (0052) | Los tamaños, emulador, 2026-12-25; en el manubrio, sin verificar |
 | Las siete señales: derecho, izquierda, derecha, por la izquierda, por la derecha, óvalo y llegada | | Lo que manda el API, prueba |
 | Un giro cerrado o en U se dibuja como izquierda o derecha | La frase dice el resto | Sin verificar |
 | En un óvalo, el número de salida va dentro del anillo, al entrar y al salir. No baja con cada salida que pasa | Valhalla no dice dónde está cada una | Prueba; emulador, 2026-12-25 |

@@ -8,10 +8,10 @@ const SOON_M = 300
 export type Way = { kind: WayKind; startM: number; endM: number }
 
 const TITLE: Record<WayKind, string> = {
-  cycleway: 'Vas por ciclovía',
-  lane: 'Vas por carril pintado',
-  road: 'Vas entre autos',
-  footway: 'Vas con peatones',
+  cycleway: 'Por ciclovía',
+  lane: 'Por carril pintado',
+  road: 'Entre autos',
+  footway: 'Con peatones',
 }
 
 const NAME: Record<WayKind, string> = {
@@ -58,11 +58,10 @@ export function describeWay(ways: readonly Way[], riddenM: number): WayDescripti
   const next = index === -1 ? undefined : ways[index + 1]
 
   if (next && remainingM <= SOON_M) {
-    const length = isExposed(next) ? ` por ${inTens(next.endM - next.startM)}` : ''
     return {
       kind,
       title,
-      hint: `En ${inTens(remainingM)}, ${NAME[next.kind]}${length}`,
+      hint: `En ${inTens(remainingM)}, ${NAME[next.kind]}`,
       isWarning: next.kind === 'road',
     }
   }

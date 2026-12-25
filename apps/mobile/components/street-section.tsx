@@ -4,7 +4,7 @@ import { View } from 'react-native'
 /** El corte de la calle visto desde arriba, con tu carril lleno. */
 export function StreetSection({ kind }: { kind: WayKind }) {
   return (
-    <View className="h-[46px] w-[92px] flex-row gap-0.5">
+    <View className="h-14 w-[92px] flex-row gap-0.5">
       <View className={`flex-[2] ${kind === 'footway' ? 'bg-map-park' : 'bg-border'}`} />
       <View className="flex-[4] items-center justify-center bg-primary">
         <View className="h-0 w-0 border-r-[7px] border-b-[10px] border-l-[7px] border-r-transparent border-b-primary-foreground border-l-transparent" />

@@ -4,6 +4,8 @@ import { type RefObject, useCallback, useEffect, useRef, useState } from 'react'
 
 // Entra la cuadra y la esquina siguiente
 const FOLLOW_ZOOM = 16
+// Unos 200 m por delante, legibles desde el manubrio (0052)
+const HEADING_ZOOM = 17
 
 const EASE_MS = 300
 
@@ -75,7 +77,7 @@ export function useFollowCamera({
     applied.current = { point, bearing }
     cameraRef.current?.easeTo({
       center: [point.lng, point.lat],
-      zoom: FOLLOW_ZOOM,
+      zoom: mode === 'follow-heading' ? HEADING_ZOOM : FOLLOW_ZOOM,
       bearing,
       duration: EASE_MS,
     })

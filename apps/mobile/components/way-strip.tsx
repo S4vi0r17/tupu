@@ -22,7 +22,7 @@ export function WayStrip({ ways }: { ways: Way[] }) {
           <View key={startM} style={{ flex: endM - startM }} className={COLOR[kind]} />
         ))}
       </View>
-      <Text className="text-[15px] leading-5 text-foreground">{summary}</Text>
+      <Text className="text-[20px] leading-[26px] text-foreground">{summary}</Text>
     </View>
   )
 }

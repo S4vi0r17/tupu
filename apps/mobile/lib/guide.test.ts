@@ -12,6 +12,7 @@ const north = (meters: number, eastM = 0) => ({
 const START = {
   sign: 'straight' as const,
   roundaboutExit: null,
+  street: null,
   shapeIndex: 0,
   alert: null,
   instruction: 'Vaya hacia el norte.',
@@ -19,6 +20,7 @@ const START = {
 const LEFT = {
   sign: 'left' as const,
   roundaboutExit: null,
+  street: null,
   shapeIndex: 1,
   alert: 'Gire a la izquierda.',
   instruction: 'Gire a la izquierda. Después Gire a la derecha.',
@@ -26,6 +28,7 @@ const LEFT = {
 const ARRIVAL = {
   sign: 'arrival' as const,
   roundaboutExit: null,
+  street: null,
   shapeIndex: 2,
   alert: 'Llegará a su destino.',
   instruction: 'Ha llegado a su destino.',
@@ -93,6 +96,7 @@ it('un «Continúe.» a secas no se dice', () => {
     {
       sign: 'straight',
       roundaboutExit: null,
+      street: null,
       shapeIndex: 1,
       alert: 'Continúe.',
       instruction: 'Continúe.',

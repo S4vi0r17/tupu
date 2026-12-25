@@ -31,14 +31,19 @@ su teléfono.
 
 | Uso | Tamaño |
 |---|---|
-| Distancia al giro | 44 |
-| Aviso y tiempo total | 36 |
-| Título de panel | 20 |
-| Botones y maniobra | 17 |
-| Texto | 16 |
+| Distancia al giro | 64 |
+| Velocidad | 52 |
+| Tiempo total y «Llegaste» | 46 |
+| Distancia de un recorrido | 36 |
+| La calle, el tipo de vía y el avance | 26 |
+| Título de panel | 24 |
+| Pendiente y lo que viene | 22 |
+| Botones, y el texto de un panel | 20 |
+| Campos | 17 |
 | Ayuda | 15 |
 
-Nada menor a 15, salvo la hora, a 14.
+Pedaleando, el teléfono está en el manubrio, a unos 70 cm: nada menor a 20 y nada en color apagado
+(0052). En las demás pantallas, nada menor a 15.
 
 ## Forma
 
@@ -49,7 +54,9 @@ Nada menor a 15, salvo la hora, a 14.
 
 ## Al pedalear
 
-- Un número grande: la distancia al giro. El avance del viaje va abajo y chico.
+- Un número manda: la distancia al giro. El avance del viaje va abajo.
+- El texto no repite la flecha: solo la calle.
+- Los avisos que no se resuelven pedaleando no salen.
 - La flecha se llena en los últimos 200 m, siempre los mismos: a medias son 100 m.
 - La pendiente tiene lugar fijo, para que nada salte: «Sube 2 %», «Baja 1 %» o «Plano».
 - En un óvalo, el número de salida va dentro del anillo y baja con cada salida que pasa.

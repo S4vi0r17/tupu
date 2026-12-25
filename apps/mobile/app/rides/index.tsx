@@ -47,12 +47,14 @@ export default function RidesScreen() {
         renderItem={({ item }) => <RideRow ride={item} />}
         contentContainerStyle={{ gap: 10, padding: 14 }}
         ListHeaderComponent={
-          <Text className="text-[20px] font-bold text-foreground">Mis rutas</Text>
+          <Text className="text-[24px] leading-[28px] font-bold text-foreground">Mis rutas</Text>
         }
         ListEmptyComponent={
           <View className="gap-1 rounded-md border border-border bg-card p-4">
-            <Text className="text-[17px] font-semibold text-foreground">Todavía no hay rutas</Text>
-            <Text className="text-[16px] leading-6 text-muted-foreground">
+            <Text className="text-[24px] leading-[28px] font-bold text-foreground">
+              Todavía no hay rutas
+            </Text>
+            <Text className="text-[20px] leading-[26px] text-foreground">
               Al llegar a tu destino, el recorrido se guarda aquí.
             </Text>
           </View>

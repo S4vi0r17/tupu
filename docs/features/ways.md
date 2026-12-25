@@ -17,9 +17,9 @@ El tipo de vía de cada tramo: ciclovía, carril pintado, entre autos o con peat
 |---|---|---|
 | La línea va lisa por ciclovía o carril, con rayas claras entre autos y con puntos con peatones | Se lee sin leer | Las rayas, emulador, 2026-12-25; los puntos, sin verificar |
 | Al cambiar de tema, las marcas y lo recorrido siguen encima de la ruta | El teléfono pasa a oscuro a mitad de camino | Emulador, 2026-12-25 |
-| Pedaleando hay una fila con el corte de la calle, tu carril lleno y «Vas por ciclovía», «Vas por carril pintado», «Vas entre autos» o «Vas con peatones» | | Los textos, prueba; la fila, emulador, 2026-12-25 |
+| Pedaleando hay una fila con el corte de la calle, tu carril lleno y «Por ciclovía», «Por carril pintado», «Entre autos» o «Con peatones» | | Los textos, prueba; la fila, emulador, 2026-12-25 |
 | Tocar la greca del avance esconde la fila, y otro toque la muestra. Empieza visible y se queda como la dejaste hasta cerrar la app. La voz avisa igual | Más mapa cuando no hace falta | Emulador, 2026-12-25; que se quede así en otra ruta, sin verificar |
-| A 300 m o menos del cambio dice qué viene: «En 80 m, entre autos por 620 m». Más lejos, cuánto falta: «2,4 km más así» | | Prueba |
+| A 300 m o menos del cambio dice qué viene: «En 80 m, entre autos». Más lejos, cuánto falta: «2,4 km más así» | El largo lo dice la voz: aquí alargaría la frase | Prueba |
 | Si lo que viene es entre autos, lleva el signo «!» | | Emulador, 2026-12-25 |
 | La vista previa trae una franja con el viaje en orden y «90 % por ciclovía, 8 % entre autos (790 m)» | Se decide antes de salir | El texto, prueba; la franja, emulador, 2026-12-25 |
 

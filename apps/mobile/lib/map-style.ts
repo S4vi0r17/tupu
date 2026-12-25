@@ -97,7 +97,7 @@ export function mapStyle({ ground, road: roadColor, park, water, label }: MapSty
           'symbol-placement': 'line',
           'text-field': ['get', 'name'],
           'text-font': FONT,
-          'text-size': ['interpolate', ['linear'], ['zoom'], 13, 12, 18, 16],
+          'text-size': ['interpolate', ['linear'], ['zoom'], 13, 12, 16, 14, 17, 20],
         },
         paint: text,
       },

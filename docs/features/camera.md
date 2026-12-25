@@ -7,7 +7,7 @@ En el inicio, un botón cicla tres modos (0039). Al pedalear, el mapa siempre gi
 |---|---|---|
 | `free` | Quieto | Solo con dos dedos |
 | `follow` | El ciclista, a zoom 16 | Norte arriba |
-| `follow-heading` | El ciclista, a zoom 16 | El de la brújula |
+| `follow-heading` | El ciclista, a zoom 17 (0052) | El de la brújula |
 
 ## Reglas
 

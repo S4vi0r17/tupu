@@ -38,6 +38,7 @@ import { useCycleways } from '../lib/cycleways.ts'
 import { useHeading } from '../lib/heading.ts'
 import { useCurrentLocation } from '../lib/location.ts'
 import { LIMA_CENTER } from '../lib/map.ts'
+import { noticeFor } from '../lib/notice.ts'
 import { useRecording } from '../lib/recording.ts'
 import { useRide } from '../lib/ride.ts'
 import type { RideSummary } from '../lib/rides.ts'
@@ -50,42 +51,6 @@ const INITIAL_ZOOM = 14
 
 // Deja libres los dos puntos arriba y el panel abajo
 const ROUTE_PADDING = { top: 190, right: 40, bottom: 385, left: 40 }
-
-type NoticeState = {
-  isUnsaved: boolean
-  cyclewaysFailed: boolean
-  isLocationDenied: boolean
-  hasCompass: boolean
-  needsCalibration: boolean
-}
-
-function noticeFor({
-  isUnsaved,
-  cyclewaysFailed,
-  isLocationDenied,
-  hasCompass,
-  needsCalibration,
-}: NoticeState) {
-  if (isUnsaved) {
-    return { title: 'Este recorrido no se está guardando', hint: 'La ruta y la voz siguen igual.' }
-  }
-  if (cyclewaysFailed) {
-    return { title: 'No se cargaron las ciclovías', hint: 'El mapa y las rutas funcionan igual.' }
-  }
-  if (isLocationDenied) {
-    return {
-      title: 'No sabemos dónde estás',
-      hint: 'Da permiso de ubicación para verte en el mapa.',
-    }
-  }
-  if (!hasCompass) {
-    return { title: 'Sin brújula', hint: 'Este teléfono no puede mostrar hacia dónde miras.' }
-  }
-  if (needsCalibration) {
-    return { title: 'Brújula perdida', hint: 'Mueve el teléfono dibujando un ocho.' }
-  }
-  return null
-}
 
 export default function MapScreen() {
   const baseMap = useBaseMap()
@@ -201,6 +166,7 @@ export default function MapScreen() {
   }
 
   const notice = noticeFor({
+    isRiding,
     isUnsaved: isRiding && recording.isFailed,
     cyclewaysFailed: isError,
     isLocationDenied: permission === 'denied',

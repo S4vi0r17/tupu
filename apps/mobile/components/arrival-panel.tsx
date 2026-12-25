@@ -19,11 +19,11 @@ export function ArrivalPanel({ summary, onDone }: ArrivalPanelProps) {
       <View className="flex-row items-center gap-4">
         <TurnArrow sign="arrival" filled={1} size="large" />
         <View className="flex-1 gap-1">
-          <Text isNumber className="text-[44px] leading-[48px] font-bold text-foreground">
+          <Text isNumber className="text-[46px] leading-[50px] font-bold text-foreground">
             Llegaste
           </Text>
           {summary ? (
-            <Text className="text-[16px] leading-6 text-muted-foreground">
+            <Text className="text-[20px] leading-[26px] text-foreground">
               {formatDistance(summary.distanceM)} en {formatDuration(summary.durationS)}. Guardado
               en Mis rutas.
             </Text>
