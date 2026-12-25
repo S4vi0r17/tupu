@@ -19,6 +19,7 @@ Por el efecto del cambio.
 | `perf` | Lo mismo, más rápido o más barato |
 | `refactor` | Lo mismo, mejor código |
 | `docs` | Solo documentación |
+| `test` | Solo pruebas. Las de un cambio van en su commit |
 | `chore` | Build, dependencias, config, Docker, despliegue |
 | `style` | Formato |
 

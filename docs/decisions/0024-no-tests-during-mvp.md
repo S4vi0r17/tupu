@@ -1,6 +1,6 @@
 # 0024 — Sin tests durante el MVP
 
-Aceptada · 2026-09-08
+Aceptada · 2026-09-08 · Reemplazada por 0044
 
 ## Contexto
 

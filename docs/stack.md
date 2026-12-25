@@ -15,4 +15,4 @@
 | Posición | `expo-location`, con Google Play Services | el `LocationManager` de MapLibre | 0015, 0040 |
 | Guardado local | SQLite con `expo-sqlite` | AsyncStorage | 0013 |
 | Despliegue | Dokploy en un VPS, sin CI | | 0009, 0023 |
-| Tests | Ninguno todavía | agregar tests sin hablarlo | 0024 |
+| Pruebas | `bun test` | Jest, Vitest | 0044 |

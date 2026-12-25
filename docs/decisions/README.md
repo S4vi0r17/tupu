@@ -28,7 +28,7 @@ Una por archivo. El formato y cuándo escribir una, en
 | [0021](0021-github-feature-branches.md) | GitHub, con rama por funcionalidad y pull request | Reemplazada en parte por 0042 |
 | [0022](0022-commit-messages-in-english.md) | Mensajes de commit en inglés, con Conventional Commits | Reemplaza en parte a 0003 |
 | [0023](0023-no-ci-dokploy-deploys.md) | Sin CI: Dokploy despliega al mergear |  |
-| [0024](0024-no-tests-during-mvp.md) | Sin tests durante el MVP |  |
+| [0024](0024-no-tests-during-mvp.md) | Sin tests durante el MVP | Reemplazada por 0044 |
 | [0025](0025-fused-compass-heading.md) | La brújula usa el rumbo fusionado del sistema, suavizado en el círculo |  |
 | [0026](0026-cycleways-drawn-from-tiles.md) | Las ciclovías se dibujan desde el tile | Reemplazada por 0038 |
 | [0027](0027-compass-shows-facing-direction.md) | La brújula muestra hacia dónde mira el teléfono, no el destino | Reemplaza en parte a 0010 · Reemplazada en parte por 0039 |
@@ -48,3 +48,4 @@ Una por archivo. El formato y cuándo escribir una, en
 | [0041](0041-cycleways-in-one-request.md) | La red ciclista se pide entera, una vez | Reemplaza en parte a 0038 |
 | [0042](0042-two-branches-two-environments.md) | Dos ramas, dos entornos: `develop` despliega desarrollo, `main` producción | Reemplaza a 0018 y en parte a 0021 |
 | [0043](0043-specs-before-code.md) | Las reglas se escriben antes que el código, y se verifican a mano hasta que haya tests |  |
+| [0044](0044-tests-where-errors-are-silent.md) | Pruebas con `bun test` donde los errores no avisan | Reemplaza a 0024 |

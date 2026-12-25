@@ -6,7 +6,7 @@ hooks.
 
 | Tarea | Qué corre |
 |---|---|
-| Verificar | `bun run check`: lint, tipos y agentes |
+| Verificar | `bun run check`: lint, tipos, pruebas y agentes |
 | Formatear | `bun run lint:fix` |
 | Levantar PostGIS | `bun run infra:up` |
 | API en desarrollo | `bun run dev:api`, en el puerto 3001 |
