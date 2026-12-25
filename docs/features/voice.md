@@ -15,7 +15,7 @@ con la app abierta y la pantalla encendida; con la pantalla apagada, todavía no
 
 | Regla | Por qué | Se comprueba |
 |---|---|---|
-| Las frases llegan en español: «Gire a la izquierda hacia Ciclovía Avenida Larco.» | Las escribe Valhalla, pedidas en `es-ES` | Prueba; contra el Valhalla de tupu, sin verificar |
+| Las frases llegan en español: «Gire a la izquierda hacia Ciclovía Avenida Larco.» | Las escribe Valhalla, pedidas en `es-ES` | Prueba; contra desarrollo, 2026-12-24 |
 | Cada maniobra trae dos frases: «Llegará a su destino.» antes y «Ha llegado a su destino.» en el momento | Avisar y confirmar no se dicen igual | Prueba |
 | La salida tiene `alert` `null` | No hay nada antes de salir | Prueba |
 | Con dos giros pegados, la `instruction` del primero trae los dos: «Gire a la derecha hacia el carril bici. Después Gire a la izquierda…» | No da tiempo a decir el segundo aparte | Servidor público de Valhalla, 2026-12-24 |

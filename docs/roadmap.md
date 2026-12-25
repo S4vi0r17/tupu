@@ -15,13 +15,13 @@ Actualizado el 2026-12-24.
 | Brújula y cámara que te sigue | Hecho y probado en la calle el 2026-09-10 (0025, 0039) |
 | Velocímetro | Por hacer (0040) |
 | Pantalla que no se apaga sola | Por hacer (0040) |
-| Servidor | Producción desplegada en Dokploy. Falta crear el entorno de desarrollo (0042, [infra](../infra/README.md)) |
+| Servidor | Desarrollo y producción desplegados en Dokploy (0042, [infra](../infra/README.md)) |
 
 ## En curso
 
-- Voz: la app dice los giros con la pantalla encendida. Próximo paso: desplegar el API antes de
-  compilar la app (0046), y probarla en la calle para afinar las distancias. `expo-speech` es nativo:
-  pide una build nueva. Después, la pantalla apagada.
+- Voz: la app dice los giros con la pantalla encendida. Próximo paso: compilar la app contra
+  el API de desarrollo, que ya trae las frases, y probarla en la calle para afinar las distancias.
+  `expo-speech` es nativo: pide una build nueva. Después, la pantalla apagada.
 
 ## Pendientes sin decisión
 

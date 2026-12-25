@@ -29,7 +29,7 @@ Se elige un destino en el mapa o pegando coordenadas, y la app dibuja la ruta (0
 |---|---|---|
 | Con ruta, 200 con distancia, duración, trazado y [maniobras](voice.md) | | Prueba |
 | Los errores 154, 170, 171, 172, 442 y 443 de Valhalla dan 422 `no_route` | No hay camino: reintentar da lo mismo | Prueba |
-| Un destino en el mar (`-14, -80`) o a más de 500 km (Iquitos) da 422 | Valhalla responde 171 y 154 | `curl`, 2026-10-16 |
+| Un destino en el mar (`-14, -80`) o a más de 500 km (Iquitos) da 422 | Valhalla responde 171 y 154 | `curl` contra desarrollo, 2026-12-24 |
 | Otro error de Valhalla, o que no responda, da 503 `upstream_unavailable` | Puede volver: vale la pena reintentar | Prueba |
 | Una respuesta de Valhalla que no cumple su esquema da 503 | Mejor un aviso que una ruta a medias | Prueba |
 | Una petición fuera del contrato da 400 `bad_request` y dice qué campo | | Prueba |
