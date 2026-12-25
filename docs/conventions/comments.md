@@ -16,22 +16,12 @@ es documentación: va a `docs/`.
 
 ## Cómo
 
-- Una línea, en español.
+- Una línea, en español, con `//`. Nunca `/** */`, tampoco en props ni en exportados.
+- Un tipo o una prop que necesita explicación primero cambia de nombre: `isStill` pasa a `isDrawnAtOnce`.
 - Sin tags (`WHY`, `NOTE`, `!`). Solo `TODO:` para un pendiente concreto.
 - Con el número de decisión al final cuando el comentario la resume: `(0041)`.
 
 ```ts
 // Valhalla codifica con 6 decimales; con 5 las coordenadas salen 10 veces fuera de sitio
 const POLYLINE_PRECISION = 6
-```
-
-## TSDoc
-
-- Una línea, solo en exportados cuyo nombre y tipo no alcanzan.
-- `@throws` siempre que la función lance.
-- Resumen en presente: «Calcula la distancia», no «Calcular».
-
-```ts
-/** @throws {UpstreamError} Si Valhalla no responde o responde sin trazado. */
-export async function planRoute(request: RoutePlanRequest) {
 ```

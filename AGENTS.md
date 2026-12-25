@@ -17,7 +17,8 @@ Una por tema. Leer la que aplique antes de tocar algo:
 | [`features/`](docs/features/README.md) | Todo cambio de comportamiento: la regla antes que el código |
 | [`testing.md`](docs/conventions/testing.md) | Qué se prueba, cómo y qué se verifica a mano |
 | [`commits.md`](docs/conventions/commits.md) | Todo mensaje de commit y los hooks |
-| [`comments.md`](docs/conventions/comments.md) | Comentarios y TSDoc |
+| [`code.md`](docs/conventions/code.md) | Todo código: archivos cortos, nombres, tipos y componentes |
+| [`comments.md`](docs/conventions/comments.md) | Todo comentario |
 | [`design.md`](docs/conventions/design.md) | Toda pantalla: color, letra, forma y movimiento |
 | [`docs.md`](docs/conventions/docs.md) | Dónde va cada doc, su estilo y las decisiones |
 | [`agents.md`](docs/conventions/agents.md) | Qué lee cada herramienta de IA y qué tiene prohibido |
