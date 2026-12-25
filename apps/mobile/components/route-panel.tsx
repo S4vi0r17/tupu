@@ -1,7 +1,6 @@
 import { formatDistance, formatDuration, type Point } from '@tupu/geo'
 import { type ReactNode, useState } from 'react'
 import { Keyboard, Pressable, TextInput, View } from 'react-native'
-import { useColor } from '../lib/colors.ts'
 import { parseCoordinates } from '../lib/coordinates.ts'
 import type { RoutePlan } from '../lib/route.ts'
 import { useRouteEndpoints } from '../lib/route-endpoints.ts'
@@ -39,7 +38,6 @@ function Message({ children }: { children: ReactNode }) {
 
 function CoordinatesForm({ onDone }: { onDone: () => void }) {
   const setDestination = useRouteEndpoints((state) => state.setDestination)
-  const placeholderColor = useColor('muted-foreground')
   const [text, setText] = useState('')
   const [isInvalid, setIsInvalid] = useState(false)
 
@@ -70,10 +68,9 @@ function CoordinatesForm({ onDone }: { onDone: () => void }) {
         }}
         onSubmitEditing={submit}
         placeholder="-12.1211, -77.0301"
-        placeholderTextColor={placeholderColor}
         keyboardType="numbers-and-punctuation"
         returnKeyType="go"
-        className="min-h-12 rounded-md border border-input bg-background pr-3 pl-3 font-sans text-[16px] text-foreground"
+        className="min-h-12 rounded-md border border-input bg-background pr-3 pl-3 font-sans text-[16px] text-foreground placeholder:text-muted-foreground"
       />
       {isInvalid ? (
         <Text className="text-[15px] leading-5 text-foreground">

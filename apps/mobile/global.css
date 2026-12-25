@@ -3,6 +3,9 @@
 
 /* Materiales: solo se usan en este archivo (0047) */
 :root {
+  /* En el teléfono 1 rem vale 14, y un botón de 48 sale de 42 */
+  font-size: 16px;
+
   --algodon-0: oklch(0.99 0.005 85);
   --algodon-50: oklch(0.98 0.01 85);
   --algodon-100: oklch(0.92 0.018 85);
@@ -105,6 +108,4 @@
   --font-sans: "Saira";
   --font-number: "Saira Condensed";
   --radius-md: 4px;
-  /* En rem, NativeWind lo cuenta sobre 14 y un botón de 48 sale de 42 */
-  --spacing: 4px;
 }

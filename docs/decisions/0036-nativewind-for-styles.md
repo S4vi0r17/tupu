@@ -1,6 +1,6 @@
 # 0036 — NativeWind para los estilos del móvil
 
-Aceptada · 2026-09-09
+Aceptada · 2026-09-09 · Reemplazada en parte por 0048
 
 ## Contexto
 

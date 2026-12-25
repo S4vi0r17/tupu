@@ -9,7 +9,7 @@
 | Contratos y validación | Zod en cada borde | tipos escritos a mano, `as` sobre datos de fuera | 0032, 0046 |
 | Lint y formato | Biome | ESLint, Prettier | 0031 |
 | Móvil | Expo, Expo Router, Zustand, TanStack Query | Redux, Context para estado compartido | 0005, 0014 |
-| Estilos | NativeWind 5 con Tailwind 4 | `StyleSheet` a secas | 0036 |
+| Estilos | NativeWind 5 con Tailwind 4 | `StyleSheet` a secas | 0036, 0048 |
 | Letra | Saira, dentro del APK con `expo-font` | la letra del sistema | 0047 |
 | Mapa | MapLibre con tiles de OpenFreeMap | react-native-maps, Mapbox | 0005, 0016 |
 | Ruteo | Valhalla propio | OSRM, Google, Mapbox | 0006 |

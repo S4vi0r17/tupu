@@ -40,7 +40,7 @@ Una por archivo. El formato y cuándo escribir una, en
 | [0033](0033-drizzle-on-the-phone.md) | Drizzle también en el teléfono |  |
 | [0034](0034-project-named-tupu.md) | El proyecto se llama `tupu` |  |
 | [0035](0035-bun-hoisted-linker.md) | Bun instala con enlazador plano | Reemplazada por 0037 |
-| [0036](0036-nativewind-for-styles.md) | NativeWind para los estilos del móvil |  |
+| [0036](0036-nativewind-for-styles.md) | NativeWind para los estilos del móvil | Reemplazada en parte por 0048 |
 | [0037](0037-bun-isolated-linker.md) | Bun se queda con el enlazador aislado | Reemplaza a 0035 |
 | [0038](0038-cycleways-drawn-from-api.md) | Las ciclovías se dibujan desde el API | Reemplaza a 0026 · Reemplazada en parte por 0041 |
 | [0039](0039-three-camera-modes.md) | La cámara del mapa tiene tres modos, y un botón los cicla | Reemplaza en parte a 0027 |
@@ -52,3 +52,4 @@ Una por archivo. El formato y cuándo escribir una, en
 | [0045](0045-rules-with-tests-replace-specs.md) | Las reglas viven con su funcionalidad y las comprueba una prueba | Reemplaza a 0043 |
 | [0046](0046-validate-every-boundary-with-zod.md) | Todo lo que cruza un borde se valida con Zod | Amplía a 0032 |
 | [0047](0047-telar-design-system.md) | La app se ve como Telar: una flecha que se teje al acercarse al giro |  |
+| [0048](0048-nativewind-rc-for-expo-57.md) | NativeWind 5 en la versión candidata que corresponde a Expo 57 |  |
