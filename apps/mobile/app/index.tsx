@@ -26,7 +26,6 @@ import { EndpointField } from '../components/endpoint-field.tsx'
 import { KeepAwake } from '../components/keep-awake.tsx'
 import { MapButton } from '../components/map-button.tsx'
 import { LegendButton, MapLegend } from '../components/map-legend.tsx'
-import { Notice } from '../components/notice.tsx'
 import { Panel } from '../components/panel.tsx'
 import { PreviewPanel } from '../components/preview-panel.tsx'
 import { RidePanel } from '../components/ride-panel.tsx'
@@ -67,11 +66,24 @@ function noticeFor({
   hasCompass,
   needsCalibration,
 }: NoticeState) {
-  if (isUnsaved) return 'Este recorrido no se está guardando.'
-  if (cyclewaysFailed) return 'No se pudo traer la red ciclista. El mapa base sigue funcionando.'
-  if (isLocationDenied) return 'Sin permiso de ubicación no se puede mostrar dónde estás.'
-  if (!hasCompass) return 'Este teléfono no tiene brújula: no se puede mostrar hacia dónde miras.'
-  if (needsCalibration) return 'Brújula perdida. Mueve el teléfono dibujando un ocho en el aire.'
+  if (isUnsaved) {
+    return { title: 'Este recorrido no se está guardando', hint: 'La ruta y la voz siguen igual.' }
+  }
+  if (cyclewaysFailed) {
+    return { title: 'No se cargaron las ciclovías', hint: 'El mapa y las rutas funcionan igual.' }
+  }
+  if (isLocationDenied) {
+    return {
+      title: 'No sabemos dónde estás',
+      hint: 'Da permiso de ubicación para verte en el mapa.',
+    }
+  }
+  if (!hasCompass) {
+    return { title: 'Sin brújula', hint: 'Este teléfono no puede mostrar hacia dónde miras.' }
+  }
+  if (needsCalibration) {
+    return { title: 'Brújula perdida', hint: 'Mueve el teléfono dibujando un ocho.' }
+  }
   return null
 }
 
@@ -258,7 +270,7 @@ export default function MapScreen() {
       >
         <View className="pb-safe" pointerEvents="box-none">
           <View className="m-3.5 gap-2.5" pointerEvents="box-none">
-            {notice ? <Notice text={notice} /> : null}
+            {notice ? <Panel isAlert title={notice.title} hint={notice.hint} /> : null}
 
             {screen === 'home' ? (
               <View className="items-end gap-2.5 self-end">

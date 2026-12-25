@@ -29,6 +29,7 @@ export function PreviewPanel({
     case 'idle':
       return (
         <Panel
+          isAlert={isLocationDenied}
           title={isLocationDenied ? 'No sabemos dónde estás' : 'Buscando tu ubicación'}
           hint={
             isLocationDenied
@@ -48,14 +49,22 @@ export function PreviewPanel({
       )
     case 'no-route':
       return (
-        <Panel title="No hay ruta en bici hasta ahí" hint="Prueba con un punto sobre una calle.">
+        <Panel
+          isAlert
+          title="No hay ruta en bici hasta ahí"
+          hint="Prueba con un punto sobre una calle."
+        >
           <Button label="Mover el destino" onPress={onPickDestination} primary />
           {quit}
         </Panel>
       )
     case 'unavailable':
       return (
-        <Panel title="No se pudo calcular la ruta" hint="Revisa tu señal o prueba en un rato.">
+        <Panel
+          isAlert
+          title="No se pudo calcular la ruta"
+          hint="Revisa tu señal o prueba en un rato."
+        >
           <Button label="Reintentar" onPress={plan.retry} primary />
           {quit}
         </Panel>

@@ -27,6 +27,7 @@ export function RidePanel({ step, durationS, elevationM, isRerouting, onReturn }
   if (!step.progress) {
     return (
       <Panel
+        isAlert
         title="Estás fuera de la ruta"
         hint={isRerouting ? 'Buscando otra ruta.' : 'Vuelve a la línea granate para seguir.'}
       >

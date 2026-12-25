@@ -14,7 +14,7 @@ tablas, en [data-model.md](../data-model.md#teléfono).
 | La distancia suma solo movimientos de 5 m o más | Parado, el GPS baila y sumaría metros | Prueba |
 | Un punto con más de 30 m de error se guarda, pero no suma distancia | Un salto del GPS no es camino | Prueba |
 | Un recorrido que quedó abierto se cierra al abrir la app, con la hora de su último punto; sin puntos, se borra | Android cerró la app a medio viaje | Prueba; emulador, 2026-12-25 |
-| Si no se puede guardar: «Este recorrido no se está guardando.» El viaje sigue | La ruta importa más | Sin verificar |
+| Si no se puede guardar: «Este recorrido no se está guardando». El viaje sigue | La ruta importa más | Sin verificar |
 
 ## Mis rutas
 

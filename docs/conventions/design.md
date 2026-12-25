@@ -18,7 +18,8 @@ solo papeles, nunca un material ni un color suelto. Los valores viven en `apps/m
 MapLibre los pide con `useColor`.
 
 - `primary`, granate, es la acción: la flecha, la ruta y un solo botón por pantalla.
-- No hay rojo de error. Un aviso lleva `accent`, un signo y texto.
+- No hay rojo de error. Un aviso es un `Panel` con `isAlert`: el signo «!» en `accent`, un título y qué
+  hacer. Nunca una franja de color.
 - El color nunca habla solo: las ciclovías cambian también de trazo.
 - Contraste mínimo en los dos temas: 4,5 en texto, 3 en bordes y líneas del mapa.
 - Los colores del mapa también son papeles: `map-route`, `map-cycleway`, `map-rider`.

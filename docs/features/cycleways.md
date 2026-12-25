@@ -25,4 +25,4 @@ Hoy `opposite_track` cae en `shared` ([`roadmap.md`](../roadmap.md)).
 | `GET /v1/cycleways` devuelve la red entera, simplificada a unos dos metros y con cinco decimales | Pedirla por partes la hacía parpadear | Medido para 0041 |
 | Con gzip pesa menos de 100 KB: 84 KB con 2338 tramos | Se baja con datos móviles | Medido para 0041 |
 | La app la pide una vez por sesión | Solo cambia con `osm:update` | Sin verificar |
-| Si falla: «No se pudo traer la red ciclista. El mapa base sigue funcionando.» | | Sin verificar |
+| Si falla: «No se cargaron las ciclovías. El mapa y las rutas funcionan igual.» | | Emulador, 2026-12-25 |

@@ -15,9 +15,9 @@ Un cono sobre el ciclista muestra hacia dónde apunta el teléfono (0025, 0027).
 
 | Situación | Cómo se detecta | Aviso |
 |---|---|---|
-| Sin permiso de ubicación | El diálogo lo niega | «Sin permiso de ubicación no se puede mostrar dónde estás.» |
-| Sin magnetómetro | Ninguna lectura en 6 s | «Este teléfono no tiene brújula: no se puede mostrar hacia dónde miras.» |
-| Descalibrada | Precisión de Android menor a 2, desde la lectura 12 | «Brújula perdida. Mueve el teléfono dibujando un ocho en el aire.» |
+| Sin permiso de ubicación | El diálogo lo niega | «No sabemos dónde estás», y pide dar permiso |
+| Sin magnetómetro | Ninguna lectura en 6 s | «Sin brújula. Este teléfono no puede mostrar hacia dónde miras.» |
+| Descalibrada | Precisión de Android menor a 2, desde la lectura 12 | «Brújula perdida. Mueve el teléfono dibujando un ocho.» |
 
 | Regla | Por qué | Se comprueba |
 |---|---|---|
