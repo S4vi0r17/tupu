@@ -21,6 +21,7 @@ import { useHeading } from '../lib/heading.ts'
 import { useCurrentLocation } from '../lib/location.ts'
 import { LIMA_CENTER, MAP_STYLE_URL } from '../lib/map.ts'
 import { useRouteEndpoints, useRoutePlan } from '../lib/route.ts'
+import { useVoice } from '../lib/voice.ts'
 
 const INITIAL_ZOOM = 14
 
@@ -62,6 +63,8 @@ export default function MapScreen() {
 
   const { start, destination } = useRouteEndpoints()
   const plan = useRoutePlan(point)
+  useVoice(plan, point)
+
   const [pending, setPending] = useState<Point | null>(null)
 
   const routeBounds = plan.status === 'ready' ? plan.bounds : null

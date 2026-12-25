@@ -1,6 +1,6 @@
 import type { LngLatBounds } from '@maplibre/maplibre-react-native'
 import { useQuery } from '@tanstack/react-query'
-import { routePlanResponseSchema } from '@tupu/contracts'
+import { type Maneuver, routePlanResponseSchema } from '@tupu/contracts'
 import { decodePolyline, type Point } from '@tupu/geo'
 import { useEffect } from 'react'
 import { create } from 'zustand'
@@ -40,6 +40,8 @@ type PlannedRoute = {
   bounds: LngLatBounds
   distanceM: number
   durationS: number
+  path: Point[]
+  maneuvers: Maneuver[]
 }
 
 export type RoutePlan =
@@ -101,14 +103,17 @@ export function useRoutePlan(currentPoint: Point | null): RoutePlan {
         throw new RoutePlanError('unavailable')
       }
 
-      const { shape, distanceM, durationS } = plan.data
-      const coordinates = decodePolyline(shape).map(({ lat, lng }): [number, number] => [lng, lat])
+      const { shape, distanceM, durationS, maneuvers } = plan.data
+      const path = decodePolyline(shape)
+      const coordinates = path.map(({ lat, lng }): [number, number] => [lng, lat])
 
       return {
         line: { type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates } },
         bounds: boundsOf(coordinates),
         distanceM,
         durationS,
+        path,
+        maneuvers,
       }
     },
   })

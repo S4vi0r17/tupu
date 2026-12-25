@@ -146,6 +146,16 @@ mal formada es un error de la consulta y no tumba la pantalla. «No hay ruta» n
 Cuando llega, la cámara pasa a `free` y encuadra el trazado. Va en violeta, debajo del ciclista.
 Qué ve el usuario en cada respuesta, en [`features/route.md`](features/route.md).
 
+## La voz
+
+`lib/guide.ts` decide qué frase toca y `lib/voice.ts` la dice; la guía no conoce React ni el teléfono,
+así se prueba y se simula sola. Con cada posición ubica al ciclista sobre el trazado: primero cerca de
+donde iba, y si no está, en el resto de la ruta. Cuándo habla, en
+[`features/voice.md`](features/voice.md).
+
+La guía recuerda lo que ya dijo. Por eso se crea al mostrar la ruta y no en la consulta: la caché
+devolvería una que ya habló.
+
 ## El API
 
 Una carpeta por funcionalidad (0008):
