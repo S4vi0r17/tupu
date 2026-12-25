@@ -55,3 +55,4 @@ Una por archivo. El formato y cuándo escribir una, en
 | [0048](0048-nativewind-rc-for-expo-57.md) | NativeWind 5 en la versión candidata que corresponde a Expo 57 |  |
 | [0049](0049-riding-camera-always-turns.md) | Al pedalear, el mapa siempre gira contigo | Reemplaza en parte a 0039 |
 | [0050](0050-record-rides-with-a-destination.md) | Se graba el paseo con destino, con la pantalla encendida | Reemplaza en parte a 0015 y 0040 |
+| [0051](0051-way-kind-on-the-route.md) | La ruta dice por qué tipo de vía va cada tramo |  |

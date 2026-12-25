@@ -23,10 +23,12 @@ const TRIP = { summary: { length: 3.27, time: 778.864 }, legs: [LEG] }
 
 let respond: () => Response
 let received: { language?: string } = {}
+let respondTrace: () => Response
 
 const valhalla = Bun.serve({
   port: 0,
   async fetch(request) {
+    if (new URL(request.url).pathname === '/trace_attributes') return respondTrace()
     received = (await request.json()) as typeof received
     return respond()
   },
@@ -37,6 +39,13 @@ process.env.NODE_ENV = 'development'
 process.env.VALHALLA_URL = valhalla.url.origin
 process.env.DATABASE_URL = 'postgresql://sin-usar@localhost/sin-usar'
 const { default: api } = await import('../../index.ts')
+
+const edge = (use: string, cycle_lane: string, begin: number, end: number) => ({
+  use,
+  cycle_lane,
+  begin_shape_index: begin,
+  end_shape_index: end,
+})
 
 function plan(body: unknown) {
   return api.fetch(
@@ -60,6 +69,7 @@ const ROUTE = { from: MIRAFLORES, to: SAN_ISIDRO }
 
 beforeEach(() => {
   respond = () => Response.json({ trip: TRIP })
+  respondTrace = () => Response.json({ edges: [edge('cycleway', 'separated', 0, 1)] })
 })
 
 afterAll(() => valhalla.stop(true))
@@ -74,6 +84,7 @@ describe('POST /v1/routing/plan', () => {
       durationS: 779,
       shape: '~~xbVxkp|qC|AmD',
       elevationM: [88.7, 91.2],
+      ways: [{ kind: 'cycleway', startIndex: 0, endIndex: 1 }],
       maneuvers: [
         {
           sign: 'straight',
@@ -124,6 +135,36 @@ describe('POST /v1/routing/plan', () => {
   ])('una ruta %s llega con la altitud vacía', async (_, elevation) => {
     respond = () => Response.json({ trip: { ...TRIP, legs: [{ ...LEG, elevation }] } })
     expect(await (await plan(ROUTE)).json()).toMatchObject({ elevationM: [] })
+  })
+
+  it('reduce el tipo de vía a cuatro y junta los tramos seguidos', async () => {
+    const edges = [
+      edge('footway', 'none', 0, 2),
+      edge('cycleway', 'dedicated', 2, 5),
+      edge('road', 'separated', 5, 6),
+      edge('road', 'dedicated', 6, 7),
+      edge('road', 'shared', 7, 8),
+      edge('living_street', 'none', 8, 9),
+    ]
+    respondTrace = () => Response.json({ edges })
+    expect(await (await plan(ROUTE)).json()).toMatchObject({
+      ways: [
+        { kind: 'footway', startIndex: 0, endIndex: 2 },
+        { kind: 'cycleway', startIndex: 2, endIndex: 6 },
+        { kind: 'lane', startIndex: 6, endIndex: 7 },
+        { kind: 'road', startIndex: 7, endIndex: 9 },
+      ],
+    })
+  })
+
+  it.each([
+    ['falla', () => Response.json({ error_code: 443 }, { status: 400 })],
+    ['responde otra cosa', () => new Response('<html>')],
+  ])('si el tipo de vía %s, la ruta sale sin él', async (_, trace) => {
+    respondTrace = trace
+    const response = await plan(ROUTE)
+    expect(response.status).toBe(200)
+    expect(await response.json()).toMatchObject({ distanceM: 3270, ways: [] })
   })
 
   it('pide las frases en español', async () => {

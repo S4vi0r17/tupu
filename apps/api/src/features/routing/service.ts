@@ -3,7 +3,9 @@ import {
   type Maneuver,
   type RoutePlanRequest,
   type RoutePlanResponse,
+  type RouteWay,
   type Sign,
+  type WayKind,
 } from '@tupu/contracts'
 import { z } from 'zod'
 import { config } from '../../shared/config.ts'
@@ -74,6 +76,78 @@ const valhallaRouteSchema = z.object({
   }),
 })
 
+const valhallaEdgesSchema = z.object({
+  edges: z.array(
+    z.object({
+      use: z.string(),
+      cycle_lane: z.string(),
+      begin_shape_index: z.number(),
+      end_shape_index: z.number(),
+    }),
+  ),
+})
+
+const WALKED_USES = new Set([
+  'footway',
+  'pedestrian',
+  'sidewalk',
+  'pedestrian_crossing',
+  'path',
+  'steps',
+])
+
+// La ruta no espera más por un dato que puede faltar (0051)
+const WAYS_TIMEOUT_MS = 3000
+
+function wayKindOf({ use, cycle_lane }: { use: string; cycle_lane: string }): WayKind {
+  if (use === 'cycleway') return 'cycleway'
+  if (WALKED_USES.has(use)) return 'footway'
+  if (cycle_lane === 'separated') return 'cycleway'
+  if (cycle_lane === 'dedicated') return 'lane'
+  return 'road'
+}
+
+async function fetchWays(shape: string): Promise<RouteWay[]> {
+  const body: unknown = await fetch(`${config.VALHALLA_URL}/trace_attributes`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    signal: AbortSignal.timeout(WAYS_TIMEOUT_MS),
+    body: JSON.stringify({
+      encoded_polyline: shape,
+      // El trazado salió de este mismo grafo: se recorre exacto, sin adivinar calles
+      shape_match: 'edge_walk',
+      costing: 'bicycle',
+      costing_options: { bicycle: BICYCLE_COSTING_OPTIONS },
+      filters: {
+        action: 'include',
+        attributes: [
+          'edge.use',
+          'edge.cycle_lane',
+          'edge.begin_shape_index',
+          'edge.end_shape_index',
+        ],
+      },
+    }),
+  })
+    .then((response) => response.json())
+    .catch(() => null)
+
+  const trace = valhallaEdgesSchema.safeParse(body)
+  if (!trace.success) {
+    console.warn('Valhalla no dio el tipo de vía', body ?? 'sin respuesta')
+    return []
+  }
+
+  const ways: RouteWay[] = []
+  for (const edge of trace.data.edges) {
+    const kind = wayKindOf(edge)
+    const previous = ways.at(-1)
+    if (previous?.kind === kind) previous.endIndex = edge.end_shape_index
+    else ways.push({ kind, startIndex: edge.begin_shape_index, endIndex: edge.end_shape_index })
+  }
+  return ways
+}
+
 function isNoRoute(body: unknown): boolean {
   const failure = valhallaErrorSchema.safeParse(body)
   return failure.success && NO_ROUTE_ERROR_CODES.has(failure.data.error_code)
@@ -139,6 +213,7 @@ export async function planRoute(request: RoutePlanRequest): Promise<RoutePlanRes
     durationS: Math.round(summary.time),
     shape: leg.shape,
     elevationM: leg.elevation.every((height) => height > LOWEST_ELEVATION_M) ? leg.elevation : [],
+    ways: await fetchWays(leg.shape),
     maneuvers: leg.maneuvers.map(toManeuver),
   }
 }

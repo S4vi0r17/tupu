@@ -120,6 +120,7 @@ type RoutePlanResponse = {
   durationS: number
   shape: string  // polilínea, precisión 6
   elevationM: number[]  // cada 30 m; vacío sin datos
+  ways: { kind: 'cycleway' | 'lane' | 'road' | 'footway'; startIndex: number; endIndex: number }[]
   maneuvers: {
     sign: 'straight' | 'left' | 'right' | 'slight-left' | 'slight-right' | 'roundabout' | 'arrival'
     roundaboutExit: number | null
