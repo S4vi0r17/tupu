@@ -1,4 +1,5 @@
-import { Pressable, View } from 'react-native'
+import { View } from 'react-native'
+import { Tap } from './tap.tsx'
 import { Text } from './text.tsx'
 
 type EndpointFieldProps = {
@@ -9,8 +10,7 @@ type EndpointFieldProps = {
 
 export function EndpointField({ endpoint, value, onPress }: EndpointFieldProps) {
   return (
-    <Pressable
-      accessibilityRole="button"
+    <Tap
       onPress={onPress}
       className="min-h-[54px] flex-row items-center gap-3 rounded-md border border-input bg-card px-4"
     >
@@ -18,6 +18,6 @@ export function EndpointField({ endpoint, value, onPress }: EndpointFieldProps) 
         className={`h-3.5 w-3.5 ${endpoint === 'start' ? 'rounded-full bg-map-rider' : 'bg-primary'}`}
       />
       <Text className="text-[17px] font-semibold text-foreground">{value}</Text>
-    </Pressable>
+    </Tap>
   )
 }

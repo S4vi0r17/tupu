@@ -1,5 +1,6 @@
-import { Pressable, View } from 'react-native'
+import { View } from 'react-native'
 import type { CameraMode } from '../lib/camera.ts'
+import { Tap } from './tap.tsx'
 
 // Lo que hará el toque, no el modo actual
 const NEXT_ACTION_LABEL: Record<CameraMode, string> = {
@@ -34,15 +35,13 @@ type CameraModeButtonProps = {
 
 export function CameraModeButton({ mode, onPress }: CameraModeButtonProps) {
   return (
-    <Pressable
-      accessibilityRole="button"
+    <Tap
       accessibilityLabel={NEXT_ACTION_LABEL[mode]}
       onPress={onPress}
+      className="h-12 w-12 items-center justify-center rounded-md border border-border bg-card"
     >
-      <View className="h-12 w-12 items-center justify-center rounded-md border border-border bg-card">
-        {/* Sin `key`, el círculo hereda los bordes transparentes del triángulo */}
-        <ModeIcon key={mode} mode={mode} />
-      </View>
-    </Pressable>
+      {/* Sin `key`, el círculo hereda los bordes transparentes del triángulo */}
+      <ModeIcon key={mode} mode={mode} />
+    </Tap>
   )
 }

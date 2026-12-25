@@ -1,8 +1,9 @@
 import { formatClock, formatDistance, formatDuration } from '@tupu/geo'
 import { router, useFocusEffect } from 'expo-router'
 import { useCallback, useState } from 'react'
-import { FlatList, Pressable, View } from 'react-native'
+import { FlatList, View } from 'react-native'
 import { Button } from '../../components/button.tsx'
+import { Tap } from '../../components/tap.tsx'
 import { Text } from '../../components/text.tsx'
 import { db } from '../../lib/db.ts'
 import { formatDay } from '../../lib/ride-date.ts'
@@ -14,8 +15,7 @@ function RideRow({ ride }: { ride: SavedRide }) {
   const durationS = ((ride.endedAt ?? ride.startedAt) - ride.startedAt) / 1000
 
   return (
-    <Pressable
-      accessibilityRole="button"
+    <Tap
       onPress={() => router.push(`/rides/${ride.id}`)}
       className="gap-1 rounded-md border border-border bg-card p-4"
     >
@@ -30,7 +30,7 @@ function RideRow({ ride }: { ride: SavedRide }) {
           {formatDuration(durationS)}
         </Text>
       </View>
-    </Pressable>
+    </Tap>
   )
 }
 

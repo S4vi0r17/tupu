@@ -45,6 +45,16 @@ flowchart LR
 | «Mi ubicación» vuelve a tomar la posición de ese momento | | Sin verificar |
 | Sin permiso de ubicación ni inicio, la vista previa ofrece «Marcar mi salida» | | Sin verificar |
 
+## La espera
+
+| Regla | Por qué | Se comprueba |
+|---|---|---|
+| Mientras busca, «Buscando tu ruta» con la greca llenándose en ola | Dice que la app trabaja | Emulador, 2026-12-25 |
+| Si la ruta llega antes de 300 ms, ese panel no sale | Un parpadeo parece un error | Sin verificar |
+| A los 8 segundos: «Está tardando. Puede ser tu señal.» | | Sin verificar |
+| Con GPS no pasa por «Buscando tu ubicación» | No falta nada que buscar | Emulador, 2026-12-25 |
+| La ruta nueva se traza de la salida al destino en 500 ms; con «reducir movimiento», sale entera | | Trazarse, emulador, 2026-12-25; entera, sin verificar |
+
 ## Lo que responde el API
 
 `POST /v1/routing/plan`. El contrato, en [`data-model.md`](../data-model.md#contratos).

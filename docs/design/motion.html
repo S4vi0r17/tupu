@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Movimiento de Telar</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;800&family=Saira+Condensed:wght@700&family=Saira:wght@400;600;700&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}
+:root{--x:1;--resorte:linear(0,.14 4%,.72 13%,1.08 24%,1.1 28%,1.02 47%,.99 57%,1);--sale:cubic-bezier(.4,0,1,1);--entra:cubic-bezier(0,0,.2,1)}
+.claro{--foreground:oklch(.24 .06 285);--card:oklch(.98 .01 85);--muted:oklch(.92 .018 85);--mf:oklch(.45 .05 285);--primary:oklch(.43 .16 12);--pf:oklch(.98 .01 85);--accent:oklch(.78 .14 80);--af:oklch(.24 .06 285);--border:oklch(.82 .02 85);--input:oklch(.57 .045 285);--ground:oklch(.92 .018 85);--road:oklch(.99 .005 85);--cycle:oklch(.5 .1 190);--done:oklch(.45 .05 285);--rider:oklch(.45 .17 268)}
+.oscuro{--foreground:oklch(.92 .018 85);--card:oklch(.18 .035 285);--muted:oklch(.34 .045 285);--mf:oklch(.77 .03 285);--primary:oklch(.71 .17 12);--pf:oklch(.17 .05 10);--accent:oklch(.82 .14 82);--af:oklch(.18 .035 285);--border:oklch(.36 .04 285);--input:oklch(.62 .04 285);--ground:oklch(.22 .04 285);--road:oklch(.34 .045 285);--cycle:oklch(.75 .11 190);--done:oklch(.77 .03 285);--rider:oklch(.75 .12 255)}
+body{margin:0;background:#3b1233;color:#fdf3e0;font:17px/1.5 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(4vw,16px)}.in{max-width:1180px;margin:auto}.lite{background:#fdf3e0;color:#2c1030}
+h1,h2,h3{line-height:1.1;margin:0;font-weight:800;text-wrap:balance}h1{font-size:clamp(32px,4.6vw,50px)}h2{font-size:clamp(26px,3.4vw,36px)}h3{font-size:20px}
+p{margin:.5em 0;max-width:66ch}:focus-visible{outline:3px solid #efb84a;outline-offset:2px}
+.bar{position:sticky;top:0;z-index:9;background:#2a0b24;padding:8px max(4vw,16px);display:flex;flex-wrap:wrap;gap:8px 20px}
+.bar label{min-height:44px;display:flex;align-items:center;gap:8px;font-weight:600;cursor:pointer}.bar input{width:20px;height:20px;accent-color:#efb84a}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:32px;margin-top:24px}
+.demo{background:var(--ground);color:var(--foreground);height:250px;width:100%;position:relative;overflow:hidden;display:grid;place-items:center;padding:16px;margin-bottom:12px;font:400 17px/1.25 Saira,sans-serif}
+.b{font:600 16px "Hanken Grotesk",sans-serif;min-height:44px;border-radius:4px;border:1px solid currentColor;background:none;color:inherit;padding:0 14px;cursor:pointer}
+.b[aria-pressed=true]{background:#efb84a;color:#2a0b24;border-color:#efb84a}
+.tab{overflow-x:auto;margin-top:20px}table{border-collapse:collapse;width:100%;min-width:640px;font-size:16px}th,td{text-align:left;padding:10px 14px 10px 0;border-top:1px solid #cdb9b0;vertical-align:top}th{border:0}
+/* teléfono */
+.flujo{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center;margin-top:24px}
+@media(max-width:760px){.flujo{grid-template-columns:minmax(0,1fr)}.ph{margin:auto}}
+.ph{width:330px;max-width:100%;height:660px;border-radius:40px;border:7px solid #0d0a0c;background:var(--ground);color:var(--foreground);position:relative;overflow:hidden;font:400 17px/1.25 Saira,sans-serif;isolation:isolate}
+.ph svg.map{position:absolute;inset:0;width:100%;height:100%}.ph p,.demo p{margin:0}
+.pasos{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.dock{position:absolute;left:12px;right:12px;bottom:14px}
+.pn{background:var(--card);border:1px solid var(--border);border-radius:4px;padding:16px;display:grid;gap:12px;width:100%}
+.tt{font-weight:700;font-size:22px;line-height:1.15}.n{font-family:"Saira Condensed";font-weight:700;line-height:1}
+.bt{font:600 19px Saira,sans-serif;min-height:48px;border:0;border-radius:4px;background:var(--muted);color:var(--foreground);cursor:pointer;width:100%;transition:transform calc(100ms*var(--x)) var(--entra)}
+.bt:active,.bt.ap{transform:scale(.96)}
+.bt.pri{background:var(--primary);color:var(--pf);min-height:54px;clip-path:polygon(0 8px,8px 8px,8px 0,calc(100% - 8px) 0,calc(100% - 8px) 8px,100% 8px,100% calc(100% - 8px),calc(100% - 8px) calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,8px calc(100% - 8px),0 calc(100% - 8px))}
+.row{display:flex;gap:14px;align-items:center}.sp{display:flex;justify-content:space-between;font-size:20px}
+.av{width:34px;height:34px;flex:none;background:var(--accent);color:var(--af);display:grid;place-items:center;font:700 24px "Saira Condensed";clip-path:polygon(0 25%,25% 25%,25% 0,75% 0,75% 25%,100% 25%,100% 75%,75% 75%,75% 100%,25% 100%,25% 75%,0 75%)}
+/* movimientos */
+.sube{animation:sube calc(500ms*var(--x)) var(--resorte)}@keyframes sube{from{transform:translateY(60px)}}
+.sale{animation:sale calc(150ms*var(--x)) var(--sale) forwards}@keyframes sale{to{transform:translateY(24px);opacity:0}}
+.aparece{animation:aparece calc(200ms*var(--x)) var(--entra)}@keyframes aparece{from{opacity:0}}
+.w{display:grid;grid-template-columns:repeat(7,var(--z));grid-auto-rows:var(--z);width:max-content;flex:none}.w .on{background:var(--border)}.w .ok{background:var(--primary)}.w .co{background:var(--accent)}
+.w.an i{animation:aparece calc(150ms*var(--x)) backwards;animation-delay:calc(var(--y)*50ms*var(--x))}
+.gr{display:flex;height:21px;width:100%}.gr i{flex:1;background:var(--border);clip-path:polygon(0 100%,0 66%,33% 66%,33% 33%,66% 33%,66% 0,100% 0,100% 100%);position:relative}.gr i.ok{background:var(--primary)}
+.gr.lo i::after{content:"";position:absolute;inset:0;background:var(--primary);opacity:0;animation:ola calc(1400ms*var(--x)) infinite;animation-delay:calc(var(--n)*90ms*var(--x))}@keyframes ola{0%,60%,100%{opacity:0}25%{opacity:1}}
+.traza{stroke-dasharray:1;stroke-dashoffset:0;animation:traza calc(500ms*var(--x)) steps(14) backwards}@keyframes traza{from{stroke-dashoffset:1}}
+.capa{position:absolute;inset:0;background:var(--ground);padding:16px;display:grid;align-content:start;gap:10px}
+.entra-d{animation:ed calc(250ms*var(--x)) var(--entra)}@keyframes ed{from{transform:translateX(100%)}}
+.sale-d{animation:sd calc(200ms*var(--x)) var(--sale) forwards}@keyframes sd{to{transform:translateX(100%)}}
+.sq{position:absolute;inset:0;display:grid;place-items:center;background:oklch(.43 .16 12)}.sq .on{background:oklch(.98 .01 85)}.sq .co{background:oklch(.78 .14 80)}
+.quieto *,.quieto *::after{animation:none!important;transition:none!important}.quieto .bt:active,.quieto .bt.ap{transform:none;opacity:.75}
+</style></head><body class="claro">
+<header class="band"><div class="in"><h1>Movimiento de Telar</h1><p>Cómo se mueve la app. Las reglas están en <code>design.md</code>, y el porqué en la decisión 0053.</p></div></header>
+<div class="bar"><label><input type="checkbox" id="osc">Tema oscuro</label><label><input type="checkbox" id="len">Cuatro veces más lento</label><label><input type="checkbox" id="qui">Reducir movimiento</label></div>
+
+<section class="band"><div class="in"><h2>Un viaje completo</h2><div class="flujo"><div class="ph" id="ph"></div><div><p>Usa los botones del teléfono, o salta a un paso.</p><div class="pasos" id="pasos"></div><h3 id="nt" style="margin-top:24px"></h3><p id="nd" aria-live="polite"></p></div></div></div></section>
+
+<section class="band lite"><div class="in"><h2>Cada movimiento</h2><div class="g" id="cards"></div></div></section>
+
+<section class="band"><div class="in"><h2>Las esperas</h2><p>Un solo indicador, la greca. No hay círculo que gira: lo redondo es solo el ciclista, y dos indicadores obligan a aprender dos cosas.</p><div class="g" id="esperas"></div>
+<div class="tab"><table><tr><th>Qué se espera</th><th>Qué se ve</th></tr>
+<tr><td>La ruta</td><td>Panel con la greca</td></tr>
+<tr><td>Otra ruta, tras desviarse</td><td>El aviso con la greca, solo mientras la petición está en curso</td></tr>
+<tr><td>El GPS</td><td>«Buscando tu ubicación» con la greca</td></tr>
+<tr><td>Las ciclovías</td><td>Nada: aparecen al llegar. Si fallan, ya hay un aviso</td></tr>
+<tr><td>Abrir la app</td><td>El icono, quieto, hasta que el mapa pueda dibujarse</td></tr></table></div></div></section>
+
+<section class="band lite"><div class="in"><h2>Tiempos y curvas</h2><div class="tab"><table><tr><th>Nombre</th><th>Duración</th><th>Curva</th><th>Para</th></tr>
+<tr><td>Tocar</td><td>100 ms</td><td>Frena al final</td><td>Todo botón, al apoyar el dedo</td></tr>
+<tr><td>Salir</td><td>150 ms</td><td>Acelera, sin rebote</td><td>Un panel o un aviso que se va</td></tr>
+<tr><td>Aparecer</td><td>200 ms</td><td>Frena al final</td><td>Botones del mapa y contenido que cambia dentro de un panel</td></tr>
+<tr><td>Pasar</td><td>La de Android</td><td>La de Android</td><td>Ir a «Mis rutas» y a un recorrido</td></tr>
+<tr><td>Tejer</td><td>450 ms</td><td>Siete filas, una cada 50 ms</td><td>La flecha en cada giro, y la llegada</td></tr>
+<tr><td>Subir</td><td>500 ms</td><td>Resorte, el único</td><td>Un panel que entra</td></tr>
+<tr><td>Trazar</td><td>500 ms</td><td>Catorce saltos</td><td>La ruta, al encontrarla</td></tr>
+<tr><td>Esperar</td><td>1,4 s, en bucle</td><td>Ola, 90 ms entre escalones</td><td>Las esperas de arriba</td></tr></table></div>
+<h3 style="margin-top:36px">Pedaleando</h3><p>Se mueven la flecha y el mapa. Los avisos y la fila del tipo de vía aparecen de golpe: algo que se desliza se lleva la vista de la calle. La greca de «Buscando otra ruta» es la excepción, porque dice que la app sigue trabajando.</p>
+<h3 style="margin-top:24px">Con «reducir movimiento»</h3><p>Nada se desliza ni se teje. La greca queda quieta y el texto dice qué se espera. Los botones cambian de tono en lugar de encogerse.</p></div></section>
+<script>
+const $=i=>document.getElementById(i),X=()=>document.body.classList.contains('quieto')?0:+getComputedStyle(document.documentElement).getPropertyValue('--x'),
+S={l:['.......','..#....','.##....','#######','.##...#','..#...#','......#'],f:['...#...','..###..','.##.##.','##.#.##','.##.##.','..###..','...#...']},
+w=(t,z,g=1,an='')=>`<div class="w ${an}" style="--z:${z}px" aria-hidden="true">${S[t].join('').split('').map((c,i)=>{const x=i%7,y=i/7|0,k=t=='f'?0:x==6?(6-y)/10:(9-x)/10;return`<i style="--y:${y}" class="${c=='#'?'on':''} ${c=='#'&&k<g?'ok':''}"></i>`}).join('')}</div>`,
+gr=(v,c='')=>`<div class="gr ${c}" aria-hidden="true">${Array.from({length:14},(_,i)=>`<i style="--n:${i}" class="${i<Math.round(v*14)?'ok':''}"></i>`).join('')}</div>`,
+bt=(t,a,p='')=>`<button class="bt ${p}" ${a?`data-ir="${a}"`:''}>${t}</button>`,
+av=(t,h)=>`<div class="row" style="align-items:start"><span class="av" aria-hidden="true">!</span><div><p class="tt">${t}</p><p>${h}</p></div></div>`,
+R='M70 430V330H150V210H250V120',
+mapa=(ruta,an,[x,y]=[70,430])=>`<svg class="map" viewBox="0 0 316 646" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 330H316M0 210H316M0 120H316M0 430H316M70 0V646M150 0V646M250 0V646" stroke="var(--road)" stroke-width="13"/><path d="M150 0V646" stroke="var(--cycle)" stroke-width="3"/>${ruta?`<path pathLength="1" class="${an?'traza':''}" d="${R}" fill="none" stroke="var(--primary)" stroke-width="8" stroke-linejoin="round"/><path d="M242 112h16v16h-16z" fill="var(--primary)" stroke="var(--card)" stroke-width="3"/>`:''}<circle cx="${x}" cy="${y}" r="9" fill="var(--rider)" stroke="var(--card)" stroke-width="4"/></svg>`,
+giro=an=>`<div class="row">${w('l',15,.6,an)}<div><p class="n" style="font-size:56px">80 m</p><p style="font-size:22px;font-weight:600">Avenida Arequipa</p></div></div>${gr(.4)}<div class="sp n"><span>40 %</span><span>5,4 km</span><span>18:42</span></div>`,
+P={
+inicio:{n:'Inicio',t:'Aparecer',d:'Los botones y el campo aparecen al volver al inicio.',h:bt('¿A dónde vas?','destino')},
+destino:{n:'Elegir destino',t:'Subir y Salir',d:'El panel anterior se va en 150 ms y recién entonces entra el nuevo, con resorte. Nunca se cruzan dos paneles.',h:`<p class="tt">¿A dónde vas?</p>${bt('Marcar en el mapa','buscando','pri')}${bt('Cancelar','inicio')}`},
+buscando:{n:'Buscando la ruta',t:'Esperar',d:'La greca se llena en ola. En esta demostración, la respuesta llega a los tres segundos.',h:`<div><p class="tt">Buscando tu ruta</p><p>Prefiere ciclovías y evita subidas.</p></div>${gr(0,'lo')}${bt('Quitar ruta','inicio')}`,sig:['previa',3000]},
+previa:{n:'Vista previa',t:'Trazar',d:'La ruta se dibuja desde tu salida hasta el destino, en catorce saltos como los de la greca. Después de esperar, dice «es esta».',ruta:1,h:`<div class="sp" style="align-items:end"><span class="n" style="font-size:46px">36 min</span><b>9,3 km</b></div>${bt('Empezar','giro','pri')}${bt('Quitar ruta','inicio')}`},
+giro:{n:'Pedalear',t:'Tejer',d:'La flecha se teje en cada giro. El panel no rebota: cambia de golpe.',ruta:1,seco:1,h:()=>giro('an')},
+desvio:{n:'Fuera de la ruta',t:'Esperar, pedaleando',d:'El aviso entra de golpe. La greca corre solo mientras se pide la ruta. Al llegar la nueva, cambia sin trazarse.',ruta:1,seco:1,h:`${av('Estás fuera de la ruta','Buscando otra ruta.')}${gr(0,'lo')}`,sig:['giro',3500]},
+llegada:{n:'Llegar',yo:[250,120],t:'Tejer y Subir',d:'El rombo se teje y el panel sube. Es el único momento con dos movimientos a la vez.',ruta:1,h:()=>`<div class="row">${w('f',14,1,'an')}<div><p class="n" style="font-size:44px">Llegaste</p><p style="font-size:19px">9,3 km en 36 min.</p></div></div>${gr(1)}${bt('Listo','inicio','pri')}`}};
+let turno=0,espera;
+function ir(k){const p=P[k],yo=++turno,ph=$('ph'),viejo=ph.querySelector('.pn');clearTimeout(espera);
+ document.querySelectorAll('[data-paso]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.paso==k));$('nt').textContent=p.t;$('nd').textContent=p.d;
+ const pon=()=>{if(yo!=turno)return;const h=typeof p.h=='function'?p.h():p.h;ph.innerHTML=mapa(p.ruta,k=='previa',p.yo)+`<div class="dock"><div class="${k=='inicio'?'aparece':'pn '+(p.seco?'':'sube')}">${h}</div></div>`;if(p.sig)espera=setTimeout(()=>ir(p.sig[0]),p.sig[1])};
+ if(viejo&&!p.seco&&X()){viejo.classList.remove('sube');viejo.classList.add('sale');setTimeout(pon,150*X())}else pon()}
+$('pasos').innerHTML=Object.entries(P).map(([k,p])=>`<button class="b" data-paso="${k}" aria-pressed="false">${p.n}</button>`).join('');
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ir],[data-paso]');if(b)ir(b.dataset.ir||b.dataset.paso)});
+
+const C=[
+['Tocar','Todo botón se encoge un poco al apoyar el dedo. ',`<div class="pn">${bt('Empezar','','pri')}${bt('Quitar ruta')}</div>`,d=>d.querySelectorAll('.bt').forEach((b,i)=>setTimeout(()=>{b.classList.add('ap');setTimeout(()=>b.classList.remove('ap'),180*(X()||1))},i*350*(X()||1)))],
+['Cambiar de panel','Sale el viejo, entra el nuevo. En total, 650 ms; los botones ya se pueden tocar mientras se asienta.',`<div class="pn sale"><p class="tt">¿A dónde vas?</p></div>`,d=>setTimeout(()=>d.innerHTML=`<div class="pn sube"><p class="tt">Pega las coordenadas</p>${bt('Ir ahí','','pri')}</div>`,150*X())],
+['Trazar','La ruta aparece por tramos, no de golpe.',()=>`<svg viewBox="0 90 316 370" height="218" aria-hidden="true"><path pathLength="1" class="traza" d="${R}" fill="none" stroke="var(--primary)" stroke-width="10"/><circle cx="70" cy="430" r="13" fill="var(--rider)"/></svg>`],
+['Pasar','«Mis rutas» entra desde la derecha y vuelve por ahí. Los paneles suben, las pantallas pasan.',`<p class="tt">El mapa</p><div class="capa entra-d"><p class="tt">Mis rutas</p><div class="pn"><p>24 de diciembre, 18:06</p><p class="n" style="font-size:32px">9,3 km</p></div></div>`,d=>setTimeout(()=>{const c=d.querySelector('.capa');if(!c)return;c.className='capa sale-d';if(!X())c.remove()},1300*(X()||1))],
+['Tejer','Fila por fila, solo cuando cambia el giro. Llenarse al acercarse no se anima.',()=>w('l',24,.6,'an')],
+['Abrir la app','El icono, quieto y sobre granate, y se desvanece cuando el mapa está listo. Animarlo haría esperar más.',()=>`<p class="tt">El mapa</p><div class="sq" style="--z:16px"><div class="w" style="--z:16px">${S.l.join('').split('').map((c,i)=>`<i class="${c=='#'?'on':''}"></i>`).join('')}</div></div>`,d=>setTimeout(()=>{const s=d.querySelector('.sq');if(!s)return;s.style.transition=`opacity ${200*X()}ms`;s.style.opacity=0},1000)]],
+E=[
+['Menos de 300 ms','No sale nada. Un indicador que parpadea parece un error.',`<div class="pn"><p class="tt">¿A dónde vas?</p>${bt('Ir aquí','','pri')}</div>`],
+['Desde 300 ms','El panel con la greca, hasta que haya respuesta.',`<div class="pn"><p class="tt">Buscando tu ruta</p><p>Prefiere ciclovías y evita subidas.</p>${gr(0,'lo')}</div>`],
+['Desde 8 segundos','La ayuda cambia y lo dice. La greca sigue, y «Quitar ruta» siempre está. Los 8 segundos, a ojo.',`<div class="pn aparece"><p class="tt">Buscando tu ruta</p><p>Está tardando. Puede ser tu señal.</p>${gr(0,'lo')}</div>`]];
+function lista(id,L,rep){$(id).innerHTML=L.map(([t,p],i)=>`<div><div class="demo"></div><h3>${t}</h3><p>${p}</p>${rep?`<button class="b" data-rep="${i}">Repetir<span style="position:absolute;clip-path:inset(50%)"> ${t}</span></button>`:''}</div>`).join('');
+ const D=[...$(id).querySelectorAll('.demo')],go=i=>{const h=L[i][2];D[i].innerHTML=typeof h=='function'?h():h;L[i][3]?.(D[i])};
+ L.forEach((_,i)=>go(i));$(id).addEventListener('click',e=>{const b=e.target.closest('[data-rep]');if(b)go(+b.dataset.rep)})}
+$('osc').onchange=e=>{document.body.classList.toggle('oscuro',e.target.checked);document.body.classList.toggle('claro',!e.target.checked)};
+$('len').onchange=e=>document.documentElement.style.setProperty('--x',e.target.checked?4:1);
+$('qui').onchange=e=>document.body.classList.toggle('quieto',e.target.checked);
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)$('qui').click();
+lista('cards',C,1);lista('esperas',E);ir('inicio');
+if(P[location.hash.slice(1)])ir(location.hash.slice(1));
+</script></body></html>

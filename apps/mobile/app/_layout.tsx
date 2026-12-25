@@ -5,6 +5,7 @@ import { Stack } from 'expo-router'
 import * as SplashScreen from 'expo-splash-screen'
 import { StatusBar } from 'expo-status-bar'
 import { useEffect } from 'react'
+import { useReducedMotion } from 'react-native-reanimated'
 import migrations from '../drizzle/migrations.js'
 import { db } from '../lib/db.ts'
 import { closeInterruptedRides } from '../lib/rides.ts'
@@ -37,13 +38,20 @@ export default function RootLayout() {
     return () => clearTimeout(timer)
   }, [])
 
+  const isMotionReduced = useReducedMotion()
+
   // Con la base rota, el mapa y la ruta sirven igual: solo no se guarda
   if (!success && !error) return null
 
   return (
     <QueryClientProvider client={queryClient}>
       <StatusBar style="auto" />
-      <Stack screenOptions={{ headerShown: false }} />
+      <Stack
+        screenOptions={{
+          headerShown: false,
+          animation: isMotionReduced ? 'none' : 'slide_from_right',
+        }}
+      />
     </QueryClientProvider>
   )
 }

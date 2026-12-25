@@ -40,6 +40,8 @@ Los tiempos están puestos a ojo: se afinan en la calle.
 |---|---|---|
 | A más de 40 m del trazado: «Estás fuera de la ruta», sin flecha ni avance | Serían falsos | La guía, prueba; el aviso, emulador, 2026-12-25 |
 | A los 8 segundos seguidos fuera, pide otra ruta desde donde está el ciclista, y la pantalla y la voz siguen con ella | Un rebote del GPS no es salirse | Los 8 s, prueba; el cambio, emulador, 2026-12-25 |
+| Mientras la pide, el aviso lleva la greca: «Buscando otra ruta.» | Dice que la app trabaja | Emulador, 2026-12-25 |
+| La ruta nueva aparece de golpe, sin trazarse | Pedaleando nada se desliza (0053) | Sin verificar |
 | Lo dice una vez: «Te saliste de la ruta. Buscando otra.» | Sin señal lo repetiría cada 15 segundos | Sin verificar |
 | Sin respuesta, queda la ruta vieja y vuelve a pedir cada 15 segundos | Sin señal, volver a la línea sigue sirviendo | Los 15 s, prueba; el resto, sin verificar |
 | Si el ciclista vuelve al trazado antes de la respuesta, sigue la ruta que tenía | | Sin verificar |

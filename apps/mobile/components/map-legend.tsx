@@ -1,6 +1,7 @@
-import { Pressable, View } from 'react-native'
+import { View } from 'react-native'
 import { Button } from './button.tsx'
 import { Panel } from './panel.tsx'
+import { Tap } from './tap.tsx'
 import { Text } from './text.tsx'
 
 function TrackLine() {
@@ -28,8 +29,7 @@ function SharedLine() {
 
 export function LegendButton({ onPress }: { onPress: () => void }) {
   return (
-    <Pressable
-      accessibilityRole="button"
+    <Tap
       accessibilityLabel="Ver los tipos de ciclovía"
       onPress={onPress}
       className="h-12 w-12 items-center justify-center gap-1.5 rounded-md border border-border bg-card"
@@ -37,7 +37,7 @@ export function LegendButton({ onPress }: { onPress: () => void }) {
       <TrackLine />
       <LaneLine />
       <SharedLine />
-    </Pressable>
+    </Tap>
   )
 }
 

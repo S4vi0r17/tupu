@@ -1,11 +1,19 @@
 import { formatDistance, formatDuration } from '@tupu/geo'
+import type { ReactNode } from 'react'
 import { View } from 'react-native'
+import Animated from 'react-native-reanimated'
+import { rise, useHasWaited } from '../lib/motion.ts'
 import type { RoutePlan } from '../lib/route.ts'
 import { Button } from './button.tsx'
 import { Panel } from './panel.tsx'
 import { Relief } from './relief.tsx'
+import { WaitingSteps } from './ride-progress.tsx'
 import { Text } from './text.tsx'
 import { WayStrip } from './way-strip.tsx'
+
+// A ojo (0053)
+const WAIT_MS = 300
+const SLOW_MS = 8_000
 
 type PreviewPanelProps = {
   plan: RoutePlan
@@ -38,16 +46,13 @@ export function PreviewPanel({
               : 'También puedes marcar tu salida en el mapa.'
           }
         >
+          {isLocationDenied ? null : <WaitingSteps />}
           <Button label="Marcar mi salida" onPress={onPickStart} primary />
           {quit}
         </Panel>
       )
     case 'loading':
-      return (
-        <Panel title="Buscando tu ruta" hint="Prefiere ciclovías y evita subidas.">
-          {quit}
-        </Panel>
-      )
+      return <SearchPanel>{quit}</SearchPanel>
     case 'no-route':
       return (
         <Panel
@@ -88,4 +93,23 @@ export function PreviewPanel({
         </Panel>
       )
   }
+}
+
+/** Si la ruta llega antes de `WAIT_MS`, no sale nada. */
+function SearchPanel({ children }: { children: ReactNode }) {
+  const isWaiting = useHasWaited(WAIT_MS)
+  const isSlow = useHasWaited(SLOW_MS)
+  if (!isWaiting) return null
+
+  return (
+    <Animated.View entering={rise(0)}>
+      <Panel
+        title="Buscando tu ruta"
+        hint={isSlow ? 'Está tardando. Puede ser tu señal.' : 'Prefiere ciclovías y evita subidas.'}
+      >
+        <WaitingSteps />
+        {children}
+      </Panel>
+    </Animated.View>
+  )
 }

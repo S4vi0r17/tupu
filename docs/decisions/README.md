@@ -57,3 +57,4 @@ Una por archivo. El formato y cuándo escribir una, en
 | [0050](0050-record-rides-with-a-destination.md) | Se graba el paseo con destino, con la pantalla encendida | Reemplaza en parte a 0015 y 0040 |
 | [0051](0051-way-kind-on-the-route.md) | La ruta dice por qué tipo de vía va cada tramo |  |
 | [0052](0052-readable-from-the-handlebar.md) | Al pedalear, todo se lee desde el manubrio |  |
+| [0053](0053-motion-and-waiting.md) | Todo movimiento avisa algo, y la única espera es la greca | Amplía a 0047 |

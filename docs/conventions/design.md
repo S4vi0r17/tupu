@@ -6,6 +6,7 @@ Cómo se ven y se mueven las pantallas (0047). Las páginas se abren en el naveg
 |---|---|
 | [system.html](../design/system.html) | Tokens, contraste, letra, piezas, movimiento e icono |
 | [flows.html](../design/flows.html) | Un prototipo que se toca y todas las pantallas |
+| [motion.html](../design/motion.html) | Cada animación, las esperas y sus tiempos |
 | [street-cases.html](../design/street-cases.html) | Óvalos, tramos entre autos y carriles poco comunes |
 
 Muestran la meta, no lo que ya hace la app. Lo que la app garantiza está en
@@ -65,11 +66,29 @@ Pedaleando, el teléfono está en el manubrio, a unos 70 cm: nada menor a 20 y n
 
 ## Movimiento
 
+Se ve funcionando en [motion.html](../design/motion.html) (0053).
+
 | Pieza | Cuándo | Duración |
 |---|---|---|
+| Tocar | Se apoya el dedo en un botón | 100 ms |
+| Salir | Un panel se va, sin rebote | 150 ms |
+| Aparecer | Vuelven los botones del inicio | 200 ms |
+| Pasar | Se va a «Mis rutas» o a un recorrido | La de Android |
 | Tejer | Cambia el giro, o se llega | 450 ms |
 | Subir | Entra un panel, con resorte | 500 ms |
-| Salir | Se va, sin rebote | 150 ms |
-| Esperar | Se calcula la ruta. Es el único bucle | |
+| Trazar | Aparece la ruta en la vista previa, en 14 tramos | 500 ms |
+| Esperar | Se busca la ruta o el GPS. Es el único bucle | 1,4 s |
 
-Al pedalear solo se mueven la flecha y el mapa. Con «reducir movimiento», nada.
+- El panel nuevo entra cuando el viejo ya salió: nunca se cruzan.
+- La única espera es la greca. Nada de círculos que giran.
+- Buscando la ruta, antes de 300 ms no sale nada, y a los 8 s dice que está tardando.
+- Al pedalear solo se mueven la flecha y el mapa. La excepción es la greca mientras se pide otra ruta.
+- Con «reducir movimiento», nada: la greca queda quieta y los botones cambian de tono.
+
+## Icono y arranque
+
+La flecha con tres esquinas de maíz, sobre `grana-600` en los dos temas. Al abrir, el mismo dibujo queda
+quieto hasta que el mapa está listo, 3 segundos como máximo, y se desvanece en 200 ms.
+
+Los dibujos son los `.svg` de `apps/mobile/assets/`. Al cambiar uno se exporta su `.png`, con
+`rsvg-convert icon.svg -o icon.png`, y se recompila.

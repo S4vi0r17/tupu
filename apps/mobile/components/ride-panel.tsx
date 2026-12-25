@@ -6,7 +6,7 @@ import { filledFraction } from '../lib/turn-blocks.ts'
 import type { Way } from '../lib/ways.ts'
 import { Button } from './button.tsx'
 import { Panel } from './panel.tsx'
-import { RideProgressBar } from './ride-progress.tsx'
+import { RideProgressBar, WaitingSteps } from './ride-progress.tsx'
 import { SlopeMark } from './slope-mark.tsx'
 import { Text } from './text.tsx'
 import { TurnArrow } from './turn-arrow.tsx'
@@ -36,7 +36,14 @@ export function RidePanel({
 }: RidePanelProps) {
   const back = onReturn ? <Button label="Volver a mí" onPress={onReturn} primary /> : null
 
-  if (!step) return <Panel title="Buscando tu ubicación">{back}</Panel>
+  if (!step) {
+    return (
+      <Panel title="Buscando tu ubicación">
+        <WaitingSteps />
+        {back}
+      </Panel>
+    )
+  }
 
   if (!step.progress) {
     return (
@@ -45,6 +52,7 @@ export function RidePanel({
         title="Estás fuera de la ruta"
         hint={isRerouting ? 'Buscando otra ruta.' : 'Vuelve a la línea de la ruta.'}
       >
+        {isRerouting ? <WaitingSteps /> : null}
         {back}
       </Panel>
     )

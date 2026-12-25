@@ -83,7 +83,9 @@ export function useRoutePlan(currentPoint: Point | null): RoutePlan {
     },
   })
 
-  if (!from || !destination) return { status: 'idle' }
+  if (!destination) return { status: 'idle' }
+  // Con posición, la salida se fija enseguida: no falta nada
+  if (!from) return { status: currentPoint ? 'loading' : 'idle' }
   if (query.data) return { status: 'ready', ...query.data }
 
   if (query.isError) {
