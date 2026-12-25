@@ -21,17 +21,23 @@ const maneuverSchema = z.object({
   sign: signSchema,
   // Posición en `shape` ya decodificado
   shapeIndex: z.number().int().nonnegative(),
+  // Qué salida tomar; `null` fuera de un óvalo
+  roundaboutExit: z.number().int().positive().nullable(),
   // Para avisar antes de llegar; la salida no tiene
   alert: z.string().min(1).nullable(),
   // Para el momento del giro
   instruction: z.string().min(1),
 })
 
+export const ELEVATION_INTERVAL_M = 30
+
 export const routePlanResponseSchema = z.object({
   distanceM: z.number().nonnegative(),
   durationS: z.number().nonnegative(),
   // Polilínea de Valhalla, con precisión 6
   shape: z.string().min(1),
+  // Un valor cada ELEVATION_INTERVAL_M; vacío donde el grafo no tiene altitud
+  elevationM: z.array(z.number()),
   maneuvers: z.array(maneuverSchema).min(1),
 })
 

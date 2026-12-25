@@ -1,4 +1,10 @@
-import type { Maneuver, RoutePlanRequest, RoutePlanResponse, Sign } from '@tupu/contracts'
+import {
+  ELEVATION_INTERVAL_M,
+  type Maneuver,
+  type RoutePlanRequest,
+  type RoutePlanResponse,
+  type Sign,
+} from '@tupu/contracts'
 import { z } from 'zod'
 import { config } from '../../shared/config.ts'
 import { NoRouteError, UpstreamError } from '../../shared/errors.ts'
@@ -40,11 +46,15 @@ const SIGNS: Record<number, Sign> = {
   38: 'slight-left',
 }
 
+// Valhalla responde -32768 donde no hay datos de altitud
+const LOWEST_ELEVATION_M = -500
+
 const valhallaErrorSchema = z.object({ error_code: z.number() })
 
 const valhallaManeuverSchema = z.object({
   type: z.number(),
   begin_shape_index: z.number(),
+  roundabout_exit_count: z.number().optional(),
   verbal_transition_alert_instruction: z.string().min(1).optional(),
   verbal_pre_transition_instruction: z.string().min(1),
 })
@@ -55,7 +65,11 @@ const valhallaRouteSchema = z.object({
     summary: z.object({ length: z.number(), time: z.number() }),
     // Entre dos puntos hay un solo tramo
     legs: z.tuple([
-      z.object({ shape: z.string().min(1), maneuvers: z.array(valhallaManeuverSchema).min(1) }),
+      z.object({
+        shape: z.string().min(1),
+        maneuvers: z.array(valhallaManeuverSchema).min(1),
+        elevation: z.array(z.number()).default([]),
+      }),
     ]),
   }),
 })
@@ -65,9 +79,20 @@ function isNoRoute(body: unknown): boolean {
   return failure.success && NO_ROUTE_ERROR_CODES.has(failure.data.error_code)
 }
 
-function toManeuver(maneuver: z.infer<typeof valhallaManeuverSchema>): Maneuver {
+type ValhallaManeuver = z.infer<typeof valhallaManeuverSchema>
+
+function toManeuver(
+  maneuver: ValhallaManeuver,
+  index: number,
+  all: readonly ValhallaManeuver[],
+): Maneuver {
+  const sign = SIGNS[maneuver.type] ?? 'straight'
+  // Solo la entrada al óvalo trae el número: dentro se sigue mostrando
+  const exit = maneuver.roundabout_exit_count ?? all[index - 1]?.roundabout_exit_count
+
   return {
-    sign: SIGNS[maneuver.type] ?? 'straight',
+    sign,
+    roundaboutExit: sign === 'roundabout' ? (exit ?? null) : null,
     shapeIndex: maneuver.begin_shape_index,
     alert: maneuver.verbal_transition_alert_instruction ?? null,
     instruction: maneuver.verbal_pre_transition_instruction,
@@ -90,6 +115,7 @@ export async function planRoute(request: RoutePlanRequest): Promise<RoutePlanRes
       costing: 'bicycle',
       costing_options: { bicycle: BICYCLE_COSTING_OPTIONS },
       language: 'es-ES',
+      elevation_interval: ELEVATION_INTERVAL_M,
     }),
   }).catch((cause) => {
     throw new UpstreamError('Valhalla', cause)
@@ -112,6 +138,7 @@ export async function planRoute(request: RoutePlanRequest): Promise<RoutePlanRes
     distanceM: Math.round(summary.length * 1000),
     durationS: Math.round(summary.time),
     shape: leg.shape,
+    elevationM: leg.elevation.every((height) => height > LOWEST_ELEVATION_M) ? leg.elevation : [],
     maneuvers: leg.maneuvers.map(toManeuver),
   }
 }

@@ -18,7 +18,7 @@ const ARRIVAL = {
   verbal_transition_alert_instruction: 'Llegará a su destino.',
   verbal_pre_transition_instruction: 'Ha llegado a su destino.',
 }
-const LEG = { shape: '~~xbVxkp|qC|AmD', maneuvers: [DEPARTURE, ARRIVAL] }
+const LEG = { shape: '~~xbVxkp|qC|AmD', maneuvers: [DEPARTURE, ARRIVAL], elevation: [88.7, 91.2] }
 const TRIP = { summary: { length: 3.27, time: 778.864 }, legs: [LEG] }
 
 let respond: () => Response
@@ -73,16 +73,19 @@ describe('POST /v1/routing/plan', () => {
       distanceM: 3270,
       durationS: 779,
       shape: '~~xbVxkp|qC|AmD',
+      elevationM: [88.7, 91.2],
       maneuvers: [
         {
           sign: 'straight',
           shapeIndex: 0,
+          roundaboutExit: null,
           alert: null,
           instruction: 'Vaya en bicicleta hacia el sureste. Después Llegará a su destino.',
         },
         {
           sign: 'arrival',
           shapeIndex: 1,
+          roundaboutExit: null,
           alert: 'Llegará a su destino.',
           instruction: 'Ha llegado a su destino.',
         },
@@ -101,6 +104,26 @@ describe('POST /v1/routing/plan', () => {
     const leg = { ...LEG, maneuvers: [{ ...ARRIVAL, type }] }
     respond = () => Response.json({ trip: { ...TRIP, legs: [leg] } })
     expect(await (await plan(ROUTE)).json()).toMatchObject({ maneuvers: [{ sign }] })
+  })
+
+  it('la salida del óvalo acompaña a la entrada y a la salida', async () => {
+    const maneuvers = [
+      { ...DEPARTURE, type: 26, roundabout_exit_count: 2 },
+      { ...DEPARTURE, type: 27 },
+      ARRIVAL,
+    ]
+    respond = () => Response.json({ trip: { ...TRIP, legs: [{ ...LEG, maneuvers }] } })
+    expect(await (await plan(ROUTE)).json()).toMatchObject({
+      maneuvers: [{ roundaboutExit: 2 }, { roundaboutExit: 2 }, { roundaboutExit: null }],
+    })
+  })
+
+  it.each([
+    ['sin altitud', undefined],
+    ['con un tramo sin datos', [88.7, -32768]],
+  ])('una ruta %s llega con la altitud vacía', async (_, elevation) => {
+    respond = () => Response.json({ trip: { ...TRIP, legs: [{ ...LEG, elevation }] } })
+    expect(await (await plan(ROUTE)).json()).toMatchObject({ elevationM: [] })
   })
 
   it('pide las frases en español', async () => {
