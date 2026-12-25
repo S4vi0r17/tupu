@@ -1,0 +1,24 @@
+import { expect, it } from 'bun:test'
+import { previousScreen, type Screen } from './screen.ts'
+
+it.each<[Screen, Screen | null]>([
+  ['home', null],
+  ['legend', 'home'],
+  ['destination', 'home'],
+  ['pick-destination', 'destination'],
+  ['coordinates', 'destination'],
+  ['preview', 'home'],
+  ['start', 'preview'],
+  ['pick-start', 'start'],
+])('atrás desde %s va a %s', (screen, expected) => {
+  expect(previousScreen(screen, false)).toBe(expected)
+})
+
+it('cambiar el destino de una ruta y arrepentirse vuelve a la vista previa', () => {
+  expect(previousScreen('destination', true)).toBe('preview')
+})
+
+it('atrás pedaleando pregunta si terminar, y otra vez sigue el paseo', () => {
+  expect(previousScreen('riding', true)).toBe('ending')
+  expect(previousScreen('ending', true)).toBe('riding')
+})

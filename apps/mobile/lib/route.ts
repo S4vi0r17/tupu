@@ -7,7 +7,7 @@ import { api } from './api.ts'
 import { useRouteEndpoints } from './route-endpoints.ts'
 import { boundsOf, lineOf, type RouteLine } from './route-line.ts'
 
-type PlannedRoute = {
+export type PlannedRoute = {
   line: RouteLine
   bounds: LngLatBounds
   distanceM: number

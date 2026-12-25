@@ -7,7 +7,7 @@ Con `bun test`, en el mismo commit que el código (0044). `bun run check` las co
 | Función pura: `packages/geo`, `apps/mobile/lib` | Con los valores de la regla |
 | API | La app de Hono entera, con un Valhalla simulado |
 | Consultas a PostGIS | Sin prueba todavía: `curl` contra desarrollo |
-| Pantalla | En el teléfono |
+| Pantalla | En el [emulador](../commands.md#emulador) y después en el teléfono |
 | GPS, brújula, voz | En la calle, con fecha |
 
 - Archivo `.test.ts` al lado del código que prueba.

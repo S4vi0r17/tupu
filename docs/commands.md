@@ -73,6 +73,22 @@ grep -o 'android.permission.[A-Z_]*' \
 
 El bundle es bytecode de Hermes: sin `strings -a`, `grep` no encuentra el texto.
 
+### Emulador
+
+Sirve para ver las pantallas. La brújula, el sol y si la voz se entiende, en la calle.
+
+```sh
+emulator -avd <nombre> -gpu host -memory 6144
+adb emu geo fix -77.0297 -12.1219     # longitud y latitud: Miraflores
+adb shell cmd uimode night yes        # tema oscuro; `no` vuelve al claro
+adb shell dumpsys audio | grep tts    # cada vez que la voz habló
+```
+
+- Sin `-gpu host`, el mapa sale sin nombres de calles y sin líneas punteadas.
+- Con 3 GB, Android cerró la app recién abierta por falta de memoria.
+- El emulador es x86_64 y el teléfono arm64: con `-PreactNativeArchitectures=arm64-v8a,x86_64`,
+  `assembleRelease` hace un APK que sirve en los dos.
+
 ## Probar el API
 
 ```sh

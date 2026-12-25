@@ -1,19 +1,31 @@
 import {
   Camera,
   type CameraRef,
+  type MapRef,
   Map as MapView,
   type PressEvent,
   type ViewStateChangeEvent,
 } from '@maplibre/maplibre-react-native'
-import type { Point } from '@tupu/geo'
-import { useEffect, useMemo, useRef, useState } from 'react'
-import { KeyboardAvoidingView, type NativeSyntheticEvent, StyleSheet, View } from 'react-native'
+import { formatDistance, formatDuration, type Point } from '@tupu/geo'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import {
+  BackHandler,
+  KeyboardAvoidingView,
+  type NativeSyntheticEvent,
+  StyleSheet,
+  View,
+} from 'react-native'
+import { Button } from '../components/button.tsx'
 import { CameraModeButton } from '../components/camera-mode-button.tsx'
+import { CenterMarker } from '../components/center-marker.tsx'
+import { CoordinatesPanel } from '../components/coordinates-panel.tsx'
 import { CyclewayLayers } from '../components/cycleway-layers.tsx'
-import { MapLegend } from '../components/map-legend.tsx'
+import { EndpointField } from '../components/endpoint-field.tsx'
+import { LegendButton, MapLegend } from '../components/map-legend.tsx'
+import { Panel } from '../components/panel.tsx'
+import { PreviewPanel } from '../components/preview-panel.tsx'
 import { RiderPuck } from '../components/rider-puck.tsx'
 import { RouteLayers } from '../components/route-layers.tsx'
-import { RoutePanel } from '../components/route-panel.tsx'
 import { Text } from '../components/text.tsx'
 import { useFollowCamera } from '../lib/camera.ts'
 import { useColor } from '../lib/colors.ts'
@@ -24,12 +36,13 @@ import { LIMA_CENTER } from '../lib/map.ts'
 import { mapStyle } from '../lib/map-style.ts'
 import { useRoutePlan } from '../lib/route.ts'
 import { useRouteEndpoints } from '../lib/route-endpoints.ts'
+import { previousScreen, type Screen } from '../lib/screen.ts'
 import { useVoice } from '../lib/voice.ts'
 
 const INITIAL_ZOOM = 14
 
-// Deja libre la leyenda arriba y el panel de la ruta abajo
-const ROUTE_PADDING = { top: 140, right: 40, bottom: 220, left: 40 }
+// Deja libres los dos puntos arriba y el panel abajo
+const ROUTE_PADDING = { top: 190, right: 40, bottom: 280, left: 40 }
 
 type NoticeState = {
   cyclewaysFailed: boolean
@@ -71,33 +84,85 @@ export default function MapScreen() {
   const { permission, point, accuracyM } = useCurrentLocation()
   const { degrees, hasCompass, needsCalibration } = useHeading(permission === 'granted')
 
+  const mapRef = useRef<MapRef>(null)
   const cameraRef = useRef<CameraRef>(null)
-  const { mode, cycleMode, releaseOnGesture, release } = useFollowCamera({
+  const { mode, cycleMode, releaseOnGesture, changeMode } = useFollowCamera({
     cameraRef,
     point,
     headingDegrees: degrees,
   })
 
-  const { start, destination } = useRouteEndpoints()
+  const { start, destination, setStart, startFromGps, setDestination, clear } = useRouteEndpoints()
   const plan = useRoutePlan(point)
-  useVoice(plan, point)
 
-  const [pending, setPending] = useState<Point | null>(null)
+  const [screen, setScreen] = useState<Screen>('home')
+  const isRiding = screen === 'riding' || screen === 'ending'
+  const isPicking = screen === 'pick-destination' || screen === 'pick-start'
+  const route = plan.status === 'ready' ? plan : null
+  useVoice(isRiding ? route : null, point)
 
-  const routeBounds = plan.status === 'ready' ? plan.bounds : null
+  const goHome = useCallback(() => {
+    clear()
+    changeMode('follow')
+    setScreen('home')
+  }, [changeMode, clear])
+
+  const goBack = useCallback(() => {
+    const previous = previousScreen(screen, destination !== null)
+    if (previous === null) return false
+    if (previous === 'home') goHome()
+    else setScreen(previous)
+    return true
+  }, [destination, goHome, screen])
+
   useEffect(() => {
-    if (!routeBounds) return
-    release()
+    const subscription = BackHandler.addEventListener('hardwareBackPress', goBack)
+    return () => subscription.remove()
+  }, [goBack])
+
+  const routeBounds = route?.bounds ?? null
+  useEffect(() => {
+    if (screen !== 'preview' || !routeBounds) return
+    changeMode('free')
     cameraRef.current?.fitBounds(routeBounds, { padding: ROUTE_PADDING, duration: 600 })
-  }, [release, routeBounds])
+  }, [changeMode, routeBounds, screen])
+
+  const pick = (next: 'pick-start' | 'pick-destination') => {
+    changeMode('free')
+    setScreen(next)
+  }
+
+  const goTo = (next: Point) => {
+    setDestination(next)
+    setScreen('preview')
+  }
+
+  const confirmPick = async () => {
+    const center = await mapRef.current?.getCenter()
+    if (!center) return
+
+    const [lng, lat] = center
+    if (screen === 'pick-destination') {
+      goTo({ lat, lng })
+      return
+    }
+    setStart({ point: { lat, lng }, fromGps: false })
+    setScreen('preview')
+  }
+
+  const ride = () => {
+    changeMode('follow-heading')
+    setScreen('riding')
+  }
 
   const onRegionWillChange = (event: NativeSyntheticEvent<ViewStateChangeEvent>) => {
     releaseOnGesture(event.nativeEvent)
   }
 
   const onLongPress = (event: NativeSyntheticEvent<PressEvent>) => {
-    const [lng, lat] = event.nativeEvent.lngLat
-    setPending({ lat, lng })
+    if (isRiding) return
+    pick(screen === 'pick-start' ? 'pick-start' : 'pick-destination')
+    cameraRef.current?.easeTo({ center: event.nativeEvent.lngLat, duration: 300 })
   }
 
   const notice = noticeFor({
@@ -110,6 +175,7 @@ export default function MapScreen() {
   return (
     <View className="flex-1">
       <MapView
+        ref={mapRef}
         style={StyleSheet.absoluteFill}
         mapStyle={baseMap}
         attribution
@@ -121,19 +187,29 @@ export default function MapScreen() {
 
         <CyclewayLayers collection={collection} />
 
-        <RouteLayers
-          plan={plan}
-          start={start?.point ?? null}
-          destination={destination}
-          pending={pending}
-        />
+        <RouteLayers plan={plan} start={start?.point ?? null} destination={destination} />
 
         {point ? <RiderPuck point={point} headingDegrees={degrees} accuracyM={accuracyM} /> : null}
       </MapView>
 
-      <View className="absolute inset-x-0 top-0 pt-safe" pointerEvents="none">
-        <MapLegend />
-      </View>
+      {isPicking ? <CenterMarker /> : null}
+
+      {screen === 'preview' ? (
+        <View className="absolute inset-x-0 top-0 pt-safe" pointerEvents="box-none">
+          <View className="m-3.5 gap-2">
+            <EndpointField
+              endpoint="start"
+              value={start && !start.fromGps ? 'Punto en el mapa' : 'Mi ubicación'}
+              onPress={() => setScreen('start')}
+            />
+            <EndpointField
+              endpoint="destination"
+              value="Destino marcado"
+              onPress={() => setScreen('destination')}
+            />
+          </View>
+        </View>
+      ) : null}
 
       <KeyboardAvoidingView
         behavior="padding"
@@ -150,16 +226,98 @@ export default function MapScreen() {
               </View>
             ) : null}
 
-            <View className="self-end">
-              <CameraModeButton mode={mode} onPress={cycleMode} />
-            </View>
+            {screen === 'home' || isRiding ? (
+              <View className="gap-2.5 self-end">
+                {screen === 'home' ? <LegendButton onPress={() => setScreen('legend')} /> : null}
+                <CameraModeButton mode={mode} onPress={cycleMode} />
+              </View>
+            ) : null}
 
-            <RoutePanel
-              plan={plan}
-              pending={pending}
-              onPendingDone={() => setPending(null)}
-              isLocationDenied={permission === 'denied'}
-            />
+            {screen === 'home' ? (
+              <EndpointField
+                endpoint="destination"
+                value="¿A dónde vas?"
+                onPress={() => setScreen('destination')}
+              />
+            ) : null}
+
+            {screen === 'legend' ? <MapLegend onClose={goBack} /> : null}
+
+            {screen === 'destination' ? (
+              <Panel title="¿A dónde vas?">
+                <Button
+                  label="Marcar en el mapa"
+                  onPress={() => pick('pick-destination')}
+                  primary
+                />
+                <Button label="Pegar coordenadas" onPress={() => setScreen('coordinates')} />
+                <Button label="Cancelar" onPress={goBack} />
+              </Panel>
+            ) : null}
+
+            {screen === 'coordinates' ? (
+              <CoordinatesPanel onSubmit={goTo} onCancel={goBack} />
+            ) : null}
+
+            {screen === 'start' ? (
+              <Panel title="¿De dónde sales?">
+                <Button
+                  label="Mi ubicación"
+                  onPress={() => {
+                    startFromGps()
+                    setScreen('preview')
+                  }}
+                  primary
+                />
+                <Button label="Marcar en el mapa" onPress={() => pick('pick-start')} />
+                <Button label="Cancelar" onPress={goBack} />
+              </Panel>
+            ) : null}
+
+            {isPicking ? (
+              <Panel
+                title={
+                  screen === 'pick-start'
+                    ? 'Mueve el mapa hasta tu salida'
+                    : 'Mueve el mapa hasta tu destino'
+                }
+                hint="También puedes mantener presionado un punto."
+              >
+                <Button
+                  label={screen === 'pick-start' ? 'Salir de aquí' : 'Ir aquí'}
+                  onPress={confirmPick}
+                  primary
+                />
+                <Button label="Cancelar" onPress={goBack} />
+              </Panel>
+            ) : null}
+
+            {screen === 'preview' ? (
+              <PreviewPanel
+                plan={plan}
+                isLocationDenied={permission === 'denied'}
+                onStart={ride}
+                onPickStart={() => pick('pick-start')}
+                onPickDestination={() => pick('pick-destination')}
+                onQuit={goHome}
+              />
+            ) : null}
+
+            {screen === 'riding' && route ? (
+              <Panel>
+                <Text className="text-[20px] font-bold text-foreground">
+                  {formatDistance(route.distanceM)} · {formatDuration(route.durationS)}
+                </Text>
+                <Button label="Terminar" onPress={goBack} />
+              </Panel>
+            ) : null}
+
+            {screen === 'ending' ? (
+              <Panel title="¿Terminar el paseo?" hint="La voz se apaga.">
+                <Button label="Seguir pedaleando" onPress={goBack} primary />
+                <Button label="Terminar" onPress={goHome} />
+              </Panel>
+            ) : null}
           </View>
         </View>
       </KeyboardAvoidingView>

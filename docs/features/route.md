@@ -1,13 +1,35 @@
 # Ruta en bici entre dos puntos
 
-Se elige un destino en el mapa o pegando coordenadas, y la app dibuja la ruta (0028, 0029, 0040).
+Se elige un destino en el mapa o pegando coordenadas, se mira la ruta entera y se toca «Empezar»
+(0028, 0029, 0040, 0047).
+
+## Los pasos
+
+```mermaid
+flowchart LR
+  inicio["¿A dónde vas?"] --> destino["Marcar en el mapa o pegar coordenadas"]
+  destino --> previa["Vista previa"]
+  previa --> paseo["Pedalear"]
+  paseo --> fin["¿Terminar el paseo?"]
+  fin --> inicio
+```
+
+| Regla | Por qué | Se comprueba |
+|---|---|---|
+| La voz empieza con «Empezar», no al llegar la ruta | Mirar una ruta no es salir a pedalear | Emulador, 2026-12-24 |
+| «Empezar» solo aparece cuando la ruta está lista | | Emulador, 2026-12-24 |
+| Al empezar, el mapa se centra en el ciclista y gira con él | | El centro, emulador, 2026-12-24; el giro, sin verificar |
+| «Terminar» pregunta antes: «¿Terminar el paseo?» | Un toque sin querer apagaría la voz | Emulador, 2026-12-24 |
+| «Atrás» de Android vuelve al paso anterior; pedaleando, pregunta si terminar | Cerraría la app a medio elegir | El paso, prueba; el botón, emulador, 2026-12-24 |
+| Volver al inicio borra la salida, el destino y el trazado, y centra el mapa en el ciclista | | Emulador, 2026-12-24 |
 
 ## Elegir los puntos
 
 | Regla | Por qué | Se comprueba |
 |---|---|---|
-| Un toque largo marca el punto y ofrece «Ir aquí», «Salir de aquí» y «Cancelar» | Sin buscador, es la forma de señalar un lugar | Sin verificar |
-| «Cancelar» quita el punto sin cambiar el inicio ni el destino | | Sin verificar |
+| Marcar en el mapa: el marcador queda fijo al centro y se mueve el mapa; «Ir aquí» toma ese punto | Es más exacto que el dedo, que tapa lo que señala | Emulador, 2026-12-24 |
+| Un toque largo abre lo mismo, con el mapa centrado en ese punto. Pedaleando no hace nada | Es un atajo, y se puede corregir antes de confirmar | Emulador, 2026-12-24; pedaleando, sin verificar |
+| «Cancelar» vuelve al paso anterior sin cambiar la salida ni el destino | | El paso, prueba |
 | «Pegar coordenadas» acepta `-12.1211, -77.0301`, sin espacio o sin coma | Es lo que copia Google Maps | Prueba |
 | Un par invertido, `-77.0301, -12.1211`, se voltea solo | En Perú los rangos no se cruzan | Prueba |
 | Un punto fuera de Perú, la coma decimal y el texto suelto se rechazan con aviso | El grafo es solo de Perú | Prueba; el aviso, sin verificar |
@@ -19,7 +41,9 @@ Se elige un destino en el mapa o pegando coordenadas, y la app dibuja la ruta (0
 | Sin inicio fijado, elegir el destino toma la posición de ese momento | Lo normal es salir de donde uno está | Sin verificar |
 | Moverse después no recalcula la ruta; elegir otro destino vuelve a tomar la posición | Sería una ruta nueva cada 5 m | Sin verificar |
 | Un inicio fijado a mano se conserva al cambiar el destino | | Sin verificar |
-| Sin permiso de ubicación ni inicio, el panel pide fijarlo en el mapa | | Sin verificar |
+| En la vista previa se tocan la salida y el destino para cambiarlos | Para planear desde otro lugar | La salida, emulador, 2026-12-24; el destino, sin verificar |
+| «Mi ubicación» vuelve a tomar la posición de ese momento | | Sin verificar |
+| Sin permiso de ubicación ni inicio, la vista previa ofrece «Marcar mi salida» | | Sin verificar |
 
 ## Lo que responde el API
 
@@ -38,8 +62,7 @@ Se elige un destino en el mapa o pegando coordenadas, y la app dibuja la ruta (0
 
 | Regla | Por qué | Se comprueba |
 |---|---|---|
-| Con ruta: el trazado en granate, `3,4 km · 13 min` y «Quitar ruta» | | Los textos, prueba; el resto, sin verificar |
-| Al llegar la ruta, la cámara pasa a `free` y la encuadra | Para verla entera antes de salir | Sin verificar |
-| Con 422: «No hay ruta en bici hasta ahí», sin reintentar | | Sin verificar |
+| Con ruta: el trazado en granate, `13 min`, `3,4 km` y «Empezar» | | Los textos, prueba; el resto, emulador, 2026-12-24 |
+| La vista previa pasa la cámara a `free` y encuadra la ruta | Para verla entera antes de salir | Emulador, 2026-12-24 |
+| Con 422: «No hay ruta en bici hasta ahí» y «Mover el destino», sin reintentar | | Emulador, 2026-12-24 |
 | Con 503, sin señal o con una respuesta fuera del contrato: tres reintentos, y después el aviso con «Reintentar» | | Sin verificar |
-| «Quitar ruta» borra el inicio, el destino y el trazado | | Sin verificar |

@@ -9,7 +9,7 @@ Actualizado el 2026-12-24.
 | Pieza | Estado |
 |---|---|
 | Ciclovías en el mapa | Hecho. La red entera en una petición (0041) |
-| Ruta en bici entre dos puntos | Hecho en código: toque largo o coordenadas, y el trazado en el mapa (0028). Falta probarla en la calle |
+| Ruta en bici entre dos puntos | Hecho: elegir destino y salida, vista previa y «Empezar» ([route.md](features/route.md)). Probado en el emulador; falta la calle |
 | Voz en cada giro | Hecho en código con la app abierta ([voice.md](features/voice.md)). Falta probarla en la calle, la pantalla apagada y recalcular (0040) |
 | Grabación del recorrido | Por hacer (0013, 0015) |
 | Brújula y cámara que te sigue | Hecho y probado en la calle el 2026-09-10 (0025, 0039) |
@@ -19,12 +19,17 @@ Actualizado el 2026-12-24.
 
 ## En curso
 
-- Voz: la app dice los giros con la pantalla encendida. Próximo paso: compilar la app contra
-  el API de desarrollo, que ya trae las frases, y probarla en la calle para afinar las distancias.
-  `expo-speech` es nativo: pide una build nueva. Después, la pantalla apagada.
-- Diseño (0047): los colores, la letra y el mapa claro y oscuro ya están en la app. Próximo paso:
-  elegir destino, ver la ruta y «Empezar», como en [flows.html](design/flows.html). Después, la
-  pantalla de pedaleo con la flecha tejida.
+Próximo paso, en este orden:
+
+1. **Probar en la calle** el APK contra desarrollo: si la voz se oye y avisa a tiempo (80 y 25 m), si el
+   mapa se lee al sol, si el cono apunta bien. Anotar el resultado en cada regla de
+   [`features/`](features/README.md).
+2. **La pantalla de pedaleo** ([flows.html](design/flows.html), 0047): la flecha tejida, la distancia al
+   giro, el avance, «Volver a mí», «Ver toda la ruta» y la llegada. Hoy ese paso solo muestra la
+   distancia, el tiempo y «Terminar». Antes hay que decidir el modo con el norte arriba (abajo).
+3. **Lo que falta en la vista previa**: el relieve y «90 % por ciclovía, 8 % entre autos». Piden que el
+   API devuelva la altitud y el tipo de vía de cada tramo; Valhalla los sabe.
+4. La voz con la pantalla apagada (0040).
 
 ## Pendientes sin decisión
 

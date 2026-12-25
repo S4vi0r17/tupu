@@ -40,7 +40,8 @@ export function CameraModeButton({ mode, onPress }: CameraModeButtonProps) {
       onPress={onPress}
     >
       <View className="h-12 w-12 items-center justify-center rounded-md border border-border bg-card">
-        <ModeIcon mode={mode} />
+        {/* Sin `key`, el círculo hereda los bordes transparentes del triángulo */}
+        <ModeIcon key={mode} mode={mode} />
       </View>
     </Pressable>
   )

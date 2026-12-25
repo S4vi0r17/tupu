@@ -9,7 +9,7 @@ import type { RoutePlan } from '../lib/route.ts'
 const ROUTE_SOURCE = 'tupu-route'
 const ENDPOINTS_SOURCE = 'tupu-route-endpoints'
 
-type Role = 'start' | 'destination' | 'pending'
+type Role = 'start' | 'destination'
 
 function endpoint(role: Role, { lat, lng }: Point) {
   return {
@@ -23,26 +23,22 @@ type RouteLayersProps = {
   plan: RoutePlan
   start: Point | null
   destination: Point | null
-  /** El punto del toque largo, mientras se elige qué hacer con él. */
-  pending: Point | null
 }
 
-export function RouteLayers({ plan, start, destination, pending }: RouteLayersProps) {
+export function RouteLayers({ plan, start, destination }: RouteLayersProps) {
   const route = useColor('map-route')
   const casing = useColor('map-ground')
-  const ink = useColor('foreground')
 
   const endpoints = useMemo(() => {
     const marks: [Role, Point | null][] = [
       ['start', start],
       ['destination', destination],
-      ['pending', pending],
     ]
     return {
       type: 'FeatureCollection' as const,
       features: marks.flatMap(([role, point]) => (point ? [endpoint(role, point)] : [])),
     }
-  }, [start, destination, pending])
+  }, [start, destination])
 
   return (
     <>
@@ -73,8 +69,8 @@ export function RouteLayers({ plan, start, destination, pending }: RouteLayersPr
           type="circle"
           source={ENDPOINTS_SOURCE}
           paint={{
-            'circle-radius': ['match', ['get', 'role'], 'pending', 6, 7],
-            'circle-color': ['match', ['get', 'role'], 'start', casing, 'destination', route, ink],
+            'circle-radius': 7,
+            'circle-color': ['match', ['get', 'role'], 'start', casing, route],
             'circle-stroke-width': 3,
             'circle-stroke-color': ['match', ['get', 'role'], 'start', route, casing],
             'circle-pitch-alignment': 'map',

@@ -20,7 +20,7 @@ Hoy `opposite_track` cae en `shared` ([`roadmap.md`](../roadmap.md)).
 |---|---|---|
 | Un tramo con `cycleway:right=track` y `cycleway:left=lane` es `track` | Gana la clase más protegida | Lectura del código, 2026-10-16 |
 | Un tramo con `bicycle=designated` y nada más es `shared` | | Lectura del código, 2026-10-16 |
-| La leyenda muestra las tres clases con el color y el trazo del mapa | | Teléfono |
+| Un botón abre la leyenda: las tres clases con el color y el trazo del mapa | | Emulador, 2026-12-24 |
 | Una ingesta que deja menos de la mitad de los tramos se revierte: de 2338, 1168 no pasa y 1169 sí | Es una ingesta rota, no una ciudad que borró ciclovías | Lectura del código, 2026-10-16 |
 | `GET /v1/cycleways` devuelve la red entera, simplificada a unos dos metros y con cinco decimales | Pedirla por partes la hacía parpadear | Medido para 0041 |
 | Con gzip pesa menos de 100 KB: 84 KB con 2338 tramos | Se baja con datos móviles | Medido para 0041 |

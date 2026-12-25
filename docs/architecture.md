@@ -136,18 +136,21 @@ animaciones; lo que distingue al dedo es `animated: false`.
 
 ## La ruta
 
-Un toque largo en el mapa deja un punto y pregunta: «Ir aquí» o «Salir de aquí» (0028). También
-se puede pegar el destino como `-12.1211, -77.0301`. Si el par viene al revés se voltea solo: en
-Perú los rangos de latitud y longitud no se cruzan.
+La pantalla está siempre en un paso: `Screen`, en `lib/screen.ts`. `previousScreen` dice a dónde
+vuelven «Cancelar» y el botón «Atrás» de Android. Cada paso cambia el panel de abajo; el mapa es el
+mismo. Los pasos, en [`features/route.md`](features/route.md).
+
+Marcar un punto toma el centro del mapa con `getCenter()`. Las coordenadas pegadas al revés se
+voltean solas: en Perú los rangos de latitud y longitud no se cruzan.
 
 Sin inicio fijado, la ruta sale del GPS. La posición se congela al elegir el destino; si no,
 cada cinco metros sería una ruta nueva. Elegir otro destino la vuelve a tomar.
 
-Inicio y destino viven en un store de Zustand, `useRouteEndpoints`, para que la voz los encuentre
-después. La ruta es una consulta de TanStack Query: la polilínea se decodifica dentro, así una
+Inicio y destino viven en un store de Zustand, `useRouteEndpoints`, fuera de la
+pantalla. La ruta es una consulta de TanStack Query: la polilínea se decodifica dentro, así una
 mal formada es un error de la consulta y no tumba la pantalla. «No hay ruta» no se reintenta.
 
-Cuando llega, la cámara pasa a `free` y encuadra el trazado. Va en granate, debajo del ciclista.
+La vista previa pasa la cámara a `free` y encuadra el trazado. Va en granate, debajo del ciclista.
 Qué ve el usuario en cada respuesta, en [`features/route.md`](features/route.md).
 
 ## La voz
@@ -157,7 +160,7 @@ así se prueba y se simula sola. Con cada posición ubica al ciclista sobre el t
 donde iba, y si no está, en el resto de la ruta. Cuándo habla, en
 [`features/voice.md`](features/voice.md).
 
-La guía recuerda lo que ya dijo. Por eso se crea al mostrar la ruta y no en la consulta: la caché
+La guía recuerda lo que ya dijo. Por eso se crea al tocar «Empezar» y no en la consulta: la caché
 devolvería una que ya habló.
 
 ## El API

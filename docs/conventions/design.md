@@ -43,7 +43,7 @@ Nada menor a 15, salvo la hora, a 14.
 
 - Flechas, avance, relieve y botón principal salen de la misma cuadrícula de bloques.
 - Esquinas en escalón o de 4 px. Lo redondo es solo el ciclista: su punto y su cono.
-- Controles de 48 px o más; el principal, 54.
+- Controles de 48 px o más; el principal, 54. `Button`, `Panel` y `Text` ya lo cumplen.
 - Sin soles, llamas ni símbolos con significado inventado. Cada bloque informa algo.
 
 ## Al pedalear

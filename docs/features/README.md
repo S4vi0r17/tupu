@@ -19,7 +19,7 @@ Una fila: qué garantiza, por qué y cómo se comprueba.
 
 - Concreta: «2,9° no mueve la cámara, 3° sí», no «la cámara es estable».
 - Con el texto real que ve el usuario, si lo hay.
-- La columna «Se comprueba» dice «prueba», «teléfono» o «calle» con su fecha, o «sin verificar».
+- La columna «Se comprueba» dice «prueba», «emulador», «teléfono» o «calle» con su fecha, o «sin verificar».
 - Se escribe antes que el código. Si contradice otra regla o una decisión, se pregunta.
 - Una regla que ya no vale se borra: queda en git.
 

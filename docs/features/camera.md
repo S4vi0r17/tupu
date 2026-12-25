@@ -18,4 +18,4 @@ Un botón cicla tres modos (0039).
 | Siguiendo, una posición nueva mueve la cámara en 300 ms | | Calle, 2026-09-10 |
 | En `follow-heading`, un giro de 2,9° no la mueve; uno de 3° sí | Serían veinte animaciones por segundo | Calle, 2026-09-10 |
 | Un gesto con el dedo pasa a `free`; las animaciones propias, no | | Calle, 2026-09-10 |
-| Llegar a una ruta pasa a `free` y encuadra el trazado | Para verla entera antes de salir | Sin verificar |
+| La vista previa y marcar un punto pasan a `free`; «Empezar» pasa a `follow-heading` | | Emulador, 2026-12-24 |

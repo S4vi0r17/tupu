@@ -1,7 +1,6 @@
 import { useUnstableNativeVariable } from 'react-native-css/native'
 
 type ColorToken =
-  | 'foreground'
   | 'muted-foreground'
   | 'map-ground'
   | 'map-road'

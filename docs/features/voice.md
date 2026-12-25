@@ -38,7 +38,8 @@ con 6 m de ruido en el GPS se perdieron 7 giros de 2200, y con 10 m, 39 (2026-12
 | Un «Continúe.» a secas no se dice | No pide hacer nada | Prueba |
 | A más de 40 m del trazado, calla; al volver, sigue desde ahí | Fuera de la ruta las frases son falsas | Prueba |
 | Si la ruta pasa dos veces por la misma calle, no se confunde de pasada | | Prueba |
-| Quitar una ruta y volver a pedirla la dice desde el principio | | Sin verificar |
+| Habla solo entre «Empezar» y «Terminar» ([route.md](route.md)) | Mirar una ruta no es salir a pedalear | Emulador, 2026-12-24 |
+| Terminar y volver a empezar la dice desde el principio | | Sin verificar |
 | Una frase nueva corta a la anterior | Encoladas, el giro llegaría tarde | Sin verificar |
-| Quitar o cambiar la ruta la calla | | Sin verificar |
+| Terminar el paseo la calla | | Sin verificar |
 | Habla en español aunque el teléfono esté en otro idioma, si tiene la voz instalada | Las frases son en español | Sin verificar |
