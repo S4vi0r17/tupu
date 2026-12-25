@@ -20,7 +20,7 @@ export type CurrentLocation = {
   fix: Fix | null
 }
 
-/** Abre el diálogo de permisos en el primer render. */
+// Abre el diálogo de permisos en el primer render
 export function useCurrentLocation(): CurrentLocation {
   const [permission, setPermission] = useState<LocationPermission>('pending')
   const [fix, setFix] = useState<Fix | null>(null)

@@ -1,12 +1,12 @@
 import { Camera, Map as MapView } from '@maplibre/maplibre-react-native'
-import { formatClock, formatDistance, formatDuration } from '@tupu/geo'
+import { formatClock } from '@tupu/geo'
 import { router, useLocalSearchParams } from 'expo-router'
 import { useState } from 'react'
 import { StyleSheet, View } from 'react-native'
 import { Button } from '../../components/button.tsx'
 import { Panel } from '../../components/panel.tsx'
+import { RideFigures } from '../../components/ride-figures.tsx'
 import { RouteLayers } from '../../components/route-layers.tsx'
-import { Text } from '../../components/text.tsx'
 import { useBaseMap } from '../../lib/base-map.ts'
 import { db } from '../../lib/db.ts'
 import { formatDay } from '../../lib/ride-date.ts'
@@ -39,14 +39,14 @@ export default function RideScreen() {
     return (
       <View className="flex-1 justify-end bg-background p-3.5 pb-safe">
         <Panel title="Este recorrido no tiene trazo">
-          <Button label="Volver" onPress={() => router.back()} primary />
+          <Button label="Volver" onPress={() => router.back()} variant="primary" />
           <Button label="Borrar" onPress={remove} />
         </Panel>
       </View>
     )
   }
 
-  const { startedAt, endedAt, distanceM, start, end, line, bounds } = ride
+  const { startedAt, start, end, line, bounds } = ride
 
   return (
     <View className="flex-1">
@@ -59,20 +59,13 @@ export default function RideScreen() {
         <View className="m-3.5">
           {isDeleting ? (
             <Panel title="¿Borrar este recorrido?" hint="No se puede recuperar.">
-              <Button label="Conservar" onPress={() => setIsDeleting(false)} primary />
+              <Button label="Conservar" onPress={() => setIsDeleting(false)} variant="primary" />
               <Button label="Borrar" onPress={remove} />
             </Panel>
           ) : (
             <Panel title={formatDay(startedAt)} hint={`Salida ${formatClock(new Date(startedAt))}`}>
-              <View className="flex-row items-end justify-between">
-                <Text isNumber className="text-[36px] leading-[40px] font-bold text-foreground">
-                  {formatDistance(distanceM)}
-                </Text>
-                <Text className="text-[20px] font-semibold text-foreground">
-                  {formatDuration(((endedAt ?? startedAt) - startedAt) / 1000)}
-                </Text>
-              </View>
-              <Button label="Volver" onPress={() => router.back()} primary />
+              <RideFigures ride={ride} />
+              <Button label="Volver" onPress={() => router.back()} variant="primary" />
               <Button label="Borrar" onPress={() => setIsDeleting(true)} />
             </Panel>
           )}

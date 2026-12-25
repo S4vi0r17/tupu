@@ -10,7 +10,7 @@ const pointInPeruSchema = z.object({
 // `-12.1211, -77.0301`, el formato que copia Google Maps (0028)
 const PAIR = /^\s*(-?\d+(?:\.\d+)?)\s*[,;\s]\s*(-?\d+(?:\.\d+)?)\s*$/
 
-/** Lee `lat, lng`; si viene al revés lo voltea, porque en Perú los dos rangos no se cruzan. */
+// Un par al revés se voltea: en Perú los dos rangos no se cruzan
 export function parseCoordinates(text: string): Point | null {
   const match = PAIR.exec(text)
   if (!match) return null

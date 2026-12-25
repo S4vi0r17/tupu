@@ -12,7 +12,7 @@ const ZOOM_EASE_MS = 900
 // La brújula da un valor cada 50 ms: sin umbral serían veinte animaciones por segundo
 const MIN_BEARING_DELTA_DEG = 3
 
-/** `follow` centra con el norte arriba; `follow-heading` además gira el mapa (0039). */
+// `follow` centra con el norte arriba; `follow-heading` además gira el mapa (0039)
 export type CameraMode = 'free' | 'follow' | 'follow-heading'
 
 const NEXT: Record<CameraMode, CameraMode> = {
@@ -24,18 +24,16 @@ const NEXT: Record<CameraMode, CameraMode> = {
 type FollowCamera = {
   mode: CameraMode
   cycleMode: () => void
-  /** Pasa a `free` si el mapa lo movió un dedo. */
   releaseOnGesture: (event: ViewStateChangeEvent) => void
-  /** `free` antes de un encuadre nuestro, para que la cámara no pelee con él. */
+  // `free` antes de un encuadre nuestro, para que la cámara no pelee con él
   changeMode: (next: CameraMode) => void
 }
 
 type FollowCameraOptions = {
   cameraRef: RefObject<CameraRef | null>
   point: Point | null
-  /** Ya suavizado (0025). */
+  // Ya suavizado (0025)
   headingDegrees: number | null
-  /** En `follow-heading`. */
   headingZoom?: number
 }
 

@@ -12,7 +12,16 @@ export type Screen =
   | 'overview'
   | 'arrived'
 
-/** A dónde lleva «Atrás» o «Cancelar»; `null` sale de la app. */
+// Con «¿Terminar el paseo?» abierto, el viaje sigue
+export function isRideActive(screen: Screen): boolean {
+  return isRidePanelShown(screen) || screen === 'ending'
+}
+
+export function isRidePanelShown(screen: Screen): boolean {
+  return screen === 'riding' || screen === 'overview'
+}
+
+// `null` sale de la app
 export function previousScreen(screen: Screen, hasDestination: boolean): Screen | null {
   switch (screen) {
     case 'home':

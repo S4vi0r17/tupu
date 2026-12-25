@@ -12,7 +12,7 @@ type ColorToken =
   | 'map-done'
   | 'map-rider'
 
-/** Para lo que no acepta clases, como las capas de MapLibre. */
+// Para lo que no acepta clases, como las capas de MapLibre
 export function useColor(token: ColorToken): string {
   return useUnstableNativeVariable(`--${token}`)
 }

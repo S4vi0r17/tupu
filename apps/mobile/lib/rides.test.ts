@@ -3,7 +3,8 @@ import { beforeEach, expect, it } from 'bun:test'
 import { resolve } from 'node:path'
 import { drizzle } from 'drizzle-orm/bun-sqlite'
 import { migrate } from 'drizzle-orm/bun-sqlite/migrator'
-import { closeInterruptedRides, deleteRide, listRides, ridePath, startRide } from './rides.ts'
+import { startRide } from './ride-recorder.ts'
+import { closeInterruptedRides, deleteRide, listRides, ridePath } from './rides.ts'
 import { ridePoints, rides } from './rides-schema.ts'
 
 const DESTINATION = { lat: -12.05, lng: -77.04 }

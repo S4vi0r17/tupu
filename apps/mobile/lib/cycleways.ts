@@ -4,7 +4,7 @@ import { api } from './api.ts'
 
 const EMPTY: CyclewayCollection = { type: 'FeatureCollection', features: [] }
 
-/** La red entera, pedida una vez por sesión: solo cambia cuando corre osm:update (0041). */
+// La red entera, una vez por sesión: solo cambia cuando corre osm:update (0041)
 export function useCycleways() {
   const query = useQuery({
     queryKey: ['cycleways'],

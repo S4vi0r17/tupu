@@ -10,18 +10,16 @@ const STEP_MS = 36
 
 type DrawnRouteProps = ComponentProps<typeof RouteLayers> & {
   path: Point[] | null
-  /** Pedaleando, una ruta nueva entra de golpe. */
-  isStill: boolean
+  isDrawnAtOnce: boolean
 }
 
-/** La ruta, trazada por tramos la primera vez que aparece. */
-export function DrawnRoute({ path, isStill, ...layers }: DrawnRouteProps) {
+export function DrawnRoute({ path, isDrawnAtOnce, ...layers }: DrawnRouteProps) {
   const isMotionReduced = useReducedMotion()
   const [drawn, setDrawn] = useState<{ path: Point[] | null; step: number }>({
     path: null,
     step: 0,
   })
-  const isDone = isStill || isMotionReduced || (drawn.path === path && drawn.step >= STEPS)
+  const isDone = isDrawnAtOnce || isMotionReduced || (drawn.path === path && drawn.step >= STEPS)
 
   useEffect(() => {
     // Al quitar la ruta se olvida: elegir el mismo destino la traza otra vez

@@ -10,7 +10,6 @@ const COLOR: Record<WayKind, string> = {
   footway: 'bg-border',
 }
 
-/** El viaje entero en orden, con el tipo de vía de cada tramo. */
 export function WayStrip({ ways }: { ways: Way[] }) {
   const summary = summarizeWays(ways)
   if (!summary) return null
@@ -22,7 +21,7 @@ export function WayStrip({ ways }: { ways: Way[] }) {
           <View key={startM} style={{ flex: endM - startM }} className={COLOR[kind]} />
         ))}
       </View>
-      <Text className="text-[20px] leading-[26px] text-foreground">{summary}</Text>
+      <Text variant="body">{summary}</Text>
     </View>
   )
 }

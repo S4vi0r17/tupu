@@ -1,7 +1,7 @@
 import type { WayKind } from '@tupu/contracts'
 import { View } from 'react-native'
 
-/** El corte de la calle visto desde arriba, con tu carril lleno. */
+// La calle vista desde arriba, con tu carril lleno
 export function StreetSection({ kind }: { kind: WayKind }) {
   return (
     <View className="h-14 w-[92px] flex-row gap-0.5">

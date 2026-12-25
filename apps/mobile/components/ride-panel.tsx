@@ -1,15 +1,16 @@
 import { formatTurnDistance } from '@tupu/geo'
 import { Pressable, View } from 'react-native'
-import { slopeLabel } from '../lib/elevation.ts'
+import { slopePercent } from '../lib/elevation.ts'
 import type { RideStep } from '../lib/guide.ts'
 import { filledFraction } from '../lib/turn-blocks.ts'
 import type { Way } from '../lib/ways.ts'
 import { Button } from './button.tsx'
 import { Panel } from './panel.tsx'
-import { RideProgressBar, WaitingSteps } from './ride-progress.tsx'
+import { RideProgressBar } from './ride-progress-bar.tsx'
 import { SlopeMark } from './slope-mark.tsx'
 import { Text } from './text.tsx'
 import { TurnArrow } from './turn-arrow.tsx'
+import { WaitingSteps } from './waiting-steps.tsx'
 import { WayRow } from './way-row.tsx'
 
 type RidePanelProps = {
@@ -20,7 +21,7 @@ type RidePanelProps = {
   isWayShown: boolean
   onToggleWay: () => void
   isRerouting: boolean
-  /** En la vista de toda la ruta: más chico y con «Volver a mí». */
+  // Solo en la vista de toda la ruta, que es más chica
   onReturn?: () => void
 }
 
@@ -34,7 +35,7 @@ export function RidePanel({
   isRerouting,
   onReturn,
 }: RidePanelProps) {
-  const back = onReturn ? <Button label="Volver a mí" onPress={onReturn} primary /> : null
+  const back = onReturn ? <Button label="Volver a mí" onPress={onReturn} variant="primary" /> : null
 
   if (!step) {
     return (
@@ -58,9 +59,9 @@ export function RidePanel({
     )
   }
 
-  const { turn, turnInM, fraction, remainingM } = step.progress
+  const { turn, turnInM, riddenFraction, remainingM } = step.progress
   const isCompact = onReturn !== undefined
-  const slope = isCompact ? null : slopeLabel(elevationM, step.riddenM)
+  const slope = isCompact ? null : slopePercent(elevationM, step.riddenM)
 
   return (
     <Panel>
@@ -68,22 +69,16 @@ export function RidePanel({
         <TurnArrow
           key={turn.shapeIndex}
           sign={turn.sign}
-          filled={filledFraction(turnInM)}
+          filledFraction={filledFraction(turnInM)}
           size={isCompact ? 'small' : 'large'}
-          exit={turn.roundaboutExit}
+          roundaboutExit={turn.roundaboutExit}
         />
         <View className="flex-1 gap-1">
-          <Text
-            isNumber
-            className={`font-bold text-foreground ${isCompact ? 'text-[36px] leading-[40px]' : 'text-[64px] leading-[66px]'}`}
-          >
+          <Text variant={isCompact ? 'distance' : 'turnDistance'}>
             {formatTurnDistance(turnInM)}
           </Text>
-          {slope ? <SlopeMark label={slope} /> : null}
-          <Text
-            numberOfLines={3}
-            className="text-[26px] leading-[30px] font-semibold text-foreground"
-          >
+          {slope !== null ? <SlopeMark percent={slope} /> : null}
+          <Text numberOfLines={3} variant="street">
             {turn.street ?? turn.alert ?? turn.instruction}
           </Text>
         </View>
@@ -96,9 +91,9 @@ export function RidePanel({
         className="min-h-12 justify-center"
       >
         <RideProgressBar
-          fraction={fraction}
+          riddenFraction={riddenFraction}
           remainingM={remainingM}
-          remainingS={durationS * (1 - fraction)}
+          remainingS={durationS * (1 - riddenFraction)}
         />
       </Pressable>
       {back}

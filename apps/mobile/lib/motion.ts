@@ -1,4 +1,3 @@
-import { useEffect, useState } from 'react'
 import {
   Easing,
   type EntryExitAnimationFunction,
@@ -14,7 +13,6 @@ const RISE_MS = 500
 const RISE_FROM = 60
 const LEAVE_TO = 24
 
-/** Sube con resorte después de esperar `delayMs`, sin verse antes. */
 export function rise(delayMs: number): EntryExitAnimationFunction {
   return () => {
     'worklet'
@@ -40,7 +38,7 @@ export const appear: EntryExitAnimationFunction = () => {
   }
 }
 
-/** De golpe, cuando ya se fue lo anterior. */
+// De golpe, cuando ya se fue lo anterior
 export const cut: EntryExitAnimationFunction = () => {
   'worklet'
   return {
@@ -59,16 +57,4 @@ export const leave: EntryExitAnimationFunction = () => {
       transform: [{ translateY: withTiming(LEAVE_TO, config) }],
     },
   }
-}
-
-/** Pasa a `true` cuando el componente lleva montado ese tiempo. */
-export function useHasWaited(ms: number): boolean {
-  const [hasWaited, setHasWaited] = useState(false)
-
-  useEffect(() => {
-    const timer = setTimeout(() => setHasWaited(true), ms)
-    return () => clearTimeout(timer)
-  }, [ms])
-
-  return hasWaited
 }

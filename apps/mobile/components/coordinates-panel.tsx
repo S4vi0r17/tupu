@@ -44,16 +44,14 @@ export function CoordinatesPanel({ onSubmit, onCancel }: CoordinatesPanelProps) 
         placeholder="-12.1211, -77.0301"
         keyboardType="numbers-and-punctuation"
         returnKeyType="go"
-        className="min-h-12 rounded-md border border-input bg-background pr-3 pl-3 font-sans text-[16px] text-foreground placeholder:text-muted-foreground"
+        className="min-h-12 rounded-md border border-input bg-background pr-3 pl-3 font-sans text-[17px] text-foreground placeholder:text-muted-foreground"
       />
-      <Text
-        className={`text-[15px] leading-5 ${isInvalid ? 'text-foreground' : 'text-muted-foreground'}`}
-      >
+      <Text variant="help" tone={isInvalid ? 'default' : 'muted'}>
         {isInvalid
           ? 'No se entiende. Usa latitud y longitud de un punto en Perú.'
           : 'Como las copia Google Maps.'}
       </Text>
-      <Button label="Ir ahí" onPress={submit} primary />
+      <Button label="Ir ahí" onPress={submit} variant="primary" />
       <Button label="Cancelar" onPress={cancel} />
     </Panel>
   )

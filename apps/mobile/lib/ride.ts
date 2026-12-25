@@ -1,20 +1,11 @@
 import { type Point, pathUntil } from '@tupu/geo'
-import * as Speech from 'expo-speech'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { createGuide, type RideStep } from './guide.ts'
 import type { Fix } from './location.ts'
 import { createOffRouteWatch } from './off-route.ts'
-import { fetchRoute, type PlannedRoute } from './route.ts'
+import { fetchRoute, type PlannedRoute } from './planned-route.ts'
 import { lineOf, type RouteLine } from './route-line.ts'
-
-// Solo el idioma: expo-speech no entiende la región y con `es-ES` usaría el del teléfono
-const LANGUAGE = 'es'
-
-function say(phrase: string) {
-  // Las frases se encolan: sin cortar la anterior, el giro llegaría tarde
-  Speech.stop()
-  Speech.speak(phrase, { language: LANGUAGE })
-}
+import { say, stopTalking } from './voice.ts'
 
 type RideOptions = {
   isActive: boolean
@@ -24,15 +15,14 @@ type RideOptions = {
 }
 
 type Ride = {
-  /** La planeada, o la última que se recalculó. */
+  // La planeada, o la última que se recalculó
   route: PlannedRoute | null
-  /** `null` hasta la primera posición. */
+  // `null` hasta la primera posición
   step: RideStep | null
   doneLine: RouteLine | null
   isRerouting: boolean
 }
 
-/** Dice cada giro, mide el avance y busca otra ruta si el ciclista se sale. */
 export function useRide({ isActive, planned, destination, fix }: RideOptions): Ride {
   const [rerouted, setRerouted] = useState<PlannedRoute | null>(null)
   const [isRerouting, setIsRerouting] = useState(false)
@@ -56,7 +46,7 @@ export function useRide({ isActive, planned, destination, fix }: RideOptions): R
   useEffect(() => {
     if (!isActive) return
     return () => {
-      Speech.stop()
+      stopTalking()
       isLost.current = false
       setRerouted(null)
       setIsRerouting(false)

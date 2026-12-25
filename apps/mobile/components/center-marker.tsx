@@ -1,6 +1,6 @@
 import { View } from 'react-native'
 
-/** La punta queda en el centro exacto del mapa: el margen de abajo compensa el alto. */
+// El margen de abajo compensa el alto: la punta queda en el centro exacto del mapa
 export function CenterMarker() {
   return (
     <View className="absolute inset-0 items-center justify-center" pointerEvents="none">

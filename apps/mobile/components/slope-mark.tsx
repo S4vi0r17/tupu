@@ -1,9 +1,10 @@
 import { View } from 'react-native'
+import { slopeLabel } from '../lib/elevation.ts'
 import { Text } from './text.tsx'
 
-export function SlopeMark({ label }: { label: string }) {
-  const isDown = label.startsWith('Baja')
-  const isFlat = label === 'Plano'
+export function SlopeMark({ percent }: { percent: number }) {
+  const isDown = percent < 0
+  const isFlat = percent === 0
 
   return (
     <View className="flex-row items-center gap-2">
@@ -12,7 +13,7 @@ export function SlopeMark({ label }: { label: string }) {
         <View className={`w-[9px] bg-primary ${isFlat ? 'h-[7px]' : 'h-[14px]'}`} />
         <View className={`w-[9px] bg-primary ${isFlat ? 'h-[7px]' : 'h-[21px]'}`} />
       </View>
-      <Text className="text-[22px] leading-[26px] font-semibold text-foreground">{label}</Text>
+      <Text variant="upcoming">{slopeLabel(percent)}</Text>
     </View>
   )
 }

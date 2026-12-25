@@ -1,6 +1,6 @@
 import { GeoJSONSource, Layer } from '@maplibre/maplibre-react-native'
 import type { CyclewayCollection } from '@tupu/contracts'
-import { useColor } from '../lib/colors.ts'
+import { useColor } from '../lib/color.ts'
 import {
   CASING_WIDTH,
   CYCLEWAYS_SOURCE,
@@ -11,7 +11,7 @@ import {
   SHARED_DASH,
   THIN_WIDTH,
   TRACK_WIDTH,
-} from '../lib/map.ts'
+} from '../lib/map-layers.ts'
 import { FIRST_LABEL_LAYER } from '../lib/map-style.ts'
 
 export function CyclewayLayers({ collection }: { collection: CyclewayCollection }) {

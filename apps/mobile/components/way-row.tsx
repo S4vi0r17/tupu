@@ -12,8 +12,8 @@ export function WayRow({ ways, riddenM }: { ways: Way[]; riddenM: number }) {
     <View className="flex-row items-center gap-3 border-t border-border pt-3">
       <StreetSection kind={way.kind} />
       <View className="flex-1">
-        <Text className="text-[26px] leading-[30px] font-bold text-foreground">{way.title}</Text>
-        <Text className="text-[22px] leading-[26px] font-semibold text-foreground">{way.hint}</Text>
+        <Text variant="way">{way.title}</Text>
+        <Text variant="upcoming">{way.hint}</Text>
       </View>
       {way.isWarning ? <AlertSign /> : null}
     </View>

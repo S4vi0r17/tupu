@@ -15,13 +15,13 @@ const MIN_TRUSTED_ACCURACY = 2
 const SENSOR_TIMEOUT_MS = 6_000
 
 export type Heading = {
-  /** Grados desde el norte, ya suavizados. */
+  // Desde el norte, ya suavizados
   degrees: number | null
   hasCompass: boolean
   needsCalibration: boolean
 }
 
-/** Sin permiso de ubicación Android no arranca el sensor: por eso `enabled` (0025). */
+// Sin permiso de ubicación Android no arranca el sensor: por eso `enabled` (0025)
 export function useHeading(enabled: boolean): Heading {
   const [degrees, setDegrees] = useState<number | null>(null)
   const [hasCompass, setHasCompass] = useState(true)

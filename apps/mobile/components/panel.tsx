@@ -6,7 +6,6 @@ import { Text } from './text.tsx'
 type PanelProps = {
   title?: string
   hint?: string
-  /** Un aviso: lleva el signo al lado del título. */
   isAlert?: boolean
   children?: ReactNode
 }
@@ -18,10 +17,8 @@ export function Panel({ title, hint, isAlert = false, children }: PanelProps) {
         <View className="flex-row gap-3">
           {isAlert ? <AlertSign /> : null}
           <View className="flex-1 gap-1">
-            <Text className="text-[24px] leading-[28px] font-bold text-foreground">{title}</Text>
-            {hint ? (
-              <Text className="text-[20px] leading-[26px] text-foreground">{hint}</Text>
-            ) : null}
+            <Text variant="title">{title}</Text>
+            {hint ? <Text variant="body">{hint}</Text> : null}
           </View>
         </View>
       ) : null}

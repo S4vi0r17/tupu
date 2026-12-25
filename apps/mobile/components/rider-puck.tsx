@@ -5,7 +5,7 @@ import { useMemo } from 'react'
 import { useColorScheme } from 'react-native'
 import coneIcon from '../assets/heading-cone.png'
 import darkConeIcon from '../assets/heading-cone-dark.png'
-import { useColor } from '../lib/colors.ts'
+import { useColor } from '../lib/color.ts'
 
 const RIDER_SOURCE = 'tupu-rider'
 const CONE_IMAGE = 'tupu-heading-cone'

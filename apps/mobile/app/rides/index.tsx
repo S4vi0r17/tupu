@@ -1,38 +1,12 @@
-import { formatClock, formatDistance, formatDuration } from '@tupu/geo'
 import { router, useFocusEffect } from 'expo-router'
 import { useCallback, useState } from 'react'
 import { FlatList, View } from 'react-native'
 import { Button } from '../../components/button.tsx'
-import { Tap } from '../../components/tap.tsx'
+import { Panel } from '../../components/panel.tsx'
+import { RideRow } from '../../components/ride-row.tsx'
 import { Text } from '../../components/text.tsx'
 import { db } from '../../lib/db.ts'
-import { formatDay } from '../../lib/ride-date.ts'
-import { listRides } from '../../lib/rides.ts'
-
-type SavedRide = ReturnType<typeof listRides>[number]
-
-function RideRow({ ride }: { ride: SavedRide }) {
-  const durationS = ((ride.endedAt ?? ride.startedAt) - ride.startedAt) / 1000
-
-  return (
-    <Tap
-      onPress={() => router.push(`/rides/${ride.id}`)}
-      className="gap-1 rounded-md border border-border bg-card p-4"
-    >
-      <Text className="text-[15px] text-muted-foreground">
-        {formatDay(ride.startedAt)}, {formatClock(new Date(ride.startedAt))}
-      </Text>
-      <View className="flex-row items-end justify-between">
-        <Text isNumber className="text-[36px] leading-[40px] font-bold text-foreground">
-          {formatDistance(ride.distanceM)}
-        </Text>
-        <Text className="text-[20px] font-semibold text-foreground">
-          {formatDuration(durationS)}
-        </Text>
-      </View>
-    </Tap>
-  )
-}
+import { listRides, type SavedRide } from '../../lib/rides.ts'
 
 export default function RidesScreen() {
   const [rides, setRides] = useState<SavedRide[]>([])
@@ -44,24 +18,20 @@ export default function RidesScreen() {
       <FlatList
         data={rides}
         keyExtractor={(ride) => ride.id}
-        renderItem={({ item }) => <RideRow ride={item} />}
+        renderItem={({ item }) => (
+          <RideRow ride={item} onPress={() => router.push(`/rides/${item.id}`)} />
+        )}
         contentContainerStyle={{ gap: 10, padding: 14 }}
-        ListHeaderComponent={
-          <Text className="text-[24px] leading-[28px] font-bold text-foreground">Mis rutas</Text>
-        }
+        ListHeaderComponent={<Text variant="title">Mis rutas</Text>}
         ListEmptyComponent={
-          <View className="gap-1 rounded-md border border-border bg-card p-4">
-            <Text className="text-[24px] leading-[28px] font-bold text-foreground">
-              Todavía no hay rutas
-            </Text>
-            <Text className="text-[20px] leading-[26px] text-foreground">
-              Al llegar a tu destino, el recorrido se guarda aquí.
-            </Text>
-          </View>
+          <Panel
+            title="Todavía no hay rutas"
+            hint="Al llegar a tu destino, el recorrido se guarda aquí."
+          />
         }
       />
       <View className="m-3.5">
-        <Button label="Volver al mapa" onPress={() => router.back()} primary />
+        <Button label="Volver al mapa" onPress={() => router.back()} variant="primary" />
       </View>
     </View>
   )

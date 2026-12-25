@@ -9,7 +9,6 @@ const NEAR_M = 100
 // Más que NEAR_M: parado en ese punto, el GPS salta y el mapa iría y vendría
 const FAR_M = 120
 
-/** Acerca el mapa al llegar a un cruce y lo aleja al pasarlo. */
 export function followZoom(junctionInM: number | null, currentZoom: number): number {
   if (junctionInM === null) return HEADING_ZOOM
 

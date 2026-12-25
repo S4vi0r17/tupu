@@ -1,5 +1,7 @@
 import { expect, it } from 'bun:test'
+import type { Maneuver } from '@tupu/contracts'
 import { createGuide } from './guide.ts'
+import type { Way } from './ways.ts'
 
 const METER = 1 / 111_195
 
@@ -9,24 +11,24 @@ const north = (meters: number, eastM = 0) => ({
   lng: -77 + (eastM * METER) / Math.cos((12 * Math.PI) / 180),
 })
 
-const START = {
-  sign: 'straight' as const,
+const START: Maneuver = {
+  sign: 'straight',
   roundaboutExit: null,
   street: null,
   shapeIndex: 0,
   alert: null,
   instruction: 'Vaya hacia el norte.',
 }
-const LEFT = {
-  sign: 'left' as const,
+const LEFT: Maneuver = {
+  sign: 'left',
   roundaboutExit: null,
   street: null,
   shapeIndex: 1,
   alert: 'Gire a la izquierda.',
   instruction: 'Gire a la izquierda. Después Gire a la derecha.',
 }
-const ARRIVAL = {
-  sign: 'arrival' as const,
+const ARRIVAL: Maneuver = {
+  sign: 'arrival',
   roundaboutExit: null,
   street: null,
   shapeIndex: 2,
@@ -134,7 +136,7 @@ it('el giro sigue a la vista hasta pasarlo, aunque la voz ya lo haya dicho', () 
 
 it('el avance se mide por la ruta', () => {
   const progress = createGuide(PATH, [START, LEFT, ARRIVAL]).next(north(100)).progress
-  expect(progress?.fraction).toBeCloseTo(0.25, 2)
+  expect(progress?.riddenFraction).toBeCloseTo(0.25, 2)
   expect(progress?.remainingM).toBeCloseTo(300, 0)
 })
 
@@ -156,7 +158,7 @@ it('llega a 25 m del destino, cuando la voz lo dice', () => {
   })
 })
 
-const road = (startM: number, endM: number) => ({ kind: 'road' as const, startM, endM })
+const road = (startM: number, endM: number): Way => ({ kind: 'road', startM, endM })
 
 it('ir entre autos desde un giro se dice en la frase del giro, una sola vez', () => {
   const guide = createGuide(PATH, [START, LEFT, ARRIVAL], [road(210, 350)])

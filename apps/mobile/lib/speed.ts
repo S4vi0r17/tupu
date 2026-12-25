@@ -16,7 +16,7 @@ export function speedKmh(speedMps: number): number {
   return kmh < STANDING_KMH ? 0 : Math.round(kmh)
 }
 
-/** En km/h; `null` si el GPS lleva cinco segundos callado. */
+// `null` si el GPS lleva cinco segundos callado
 export function useSpeed(fix: Fix | null): number | null {
   const [speedMps, setSpeedMps] = useState<number | null>(null)
 

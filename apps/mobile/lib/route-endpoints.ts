@@ -3,7 +3,7 @@ import { create } from 'zustand'
 
 type RouteStart = {
   point: Point
-  /** Tomado del GPS al fijar el destino; se vuelve a tomar si cambia el destino. */
+  // Se vuelve a tomar si cambia el destino
   fromGps: boolean
 }
 

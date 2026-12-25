@@ -41,12 +41,12 @@ export function waysInMeters(path: readonly Point[], ways: readonly RouteWay[]):
 }
 
 // El espacio duro no deja la unidad sola en otra línea
-const inTens = (meters: number) =>
+const roundedDistance = (meters: number) =>
   formatDistance(Math.max(10, Math.round(meters / 10) * 10)).replace(' ', '\u00a0')
 
 type WayDescription = { kind: WayKind; title: string; hint: string; isWarning: boolean }
 
-/** Por dónde va y qué viene; `null` si Valhalla no dio el tipo de vía. */
+// `null` si Valhalla no dio el tipo de vía
 export function describeWay(ways: readonly Way[], riddenM: number): WayDescription | null {
   const index = ways.findIndex(({ endM }) => riddenM < endM)
   const way = ways.at(index)
@@ -61,16 +61,16 @@ export function describeWay(ways: readonly Way[], riddenM: number): WayDescripti
     return {
       kind,
       title,
-      hint: `En ${inTens(remainingM)}, ${NAME[next.kind]}`,
+      hint: `En ${roundedDistance(remainingM)}, ${NAME[next.kind]}`,
       isWarning: next.kind === 'road',
     }
   }
 
-  const hint = remainingM < 10 ? 'Ya casi termina' : `${inTens(remainingM)} más así`
+  const hint = remainingM < 10 ? 'Ya casi termina' : `${roundedDistance(remainingM)} más así`
   return { kind, title, hint, isWarning: false }
 }
 
-/** `90 % por ciclovía, 8 % entre autos (790 m)`; el carril pintado cuenta como ciclovía. */
+// El carril pintado cuenta como ciclovía
 export function summarizeWays(ways: readonly Way[]): string | null {
   const total = ways.at(-1)?.endM
   if (!total) return null
@@ -83,5 +83,7 @@ export function summarizeWays(ways: readonly Way[]): string | null {
 
   const roadM = lengthOf('road')
   const cycleway = `${percent(lengthOf('cycleway', 'lane'))} por ciclovía`
-  return roadM === 0 ? cycleway : `${cycleway}, ${percent(roadM)} entre autos (${inTens(roadM)})`
+  return roadM === 0
+    ? cycleway
+    : `${cycleway}, ${percent(roadM)} entre autos (${roundedDistance(roadM)})`
 }

@@ -43,6 +43,8 @@ su teléfono.
 | Campos | 17 |
 | Ayuda | 15 |
 
+Cada uso es una variante de `Text`, y `tone` da el color. Un tamaño nuevo entra primero en esta tabla.
+
 Pedaleando, el teléfono está en el manubrio, a unos 70 cm: nada menor a 20 y nada en color apagado
 (0052). En las demás pantallas, nada menor a 15.
 
@@ -50,7 +52,8 @@ Pedaleando, el teléfono está en el manubrio, a unos 70 cm: nada menor a 20 y n
 
 - Flechas, avance, relieve y botón principal salen de la misma cuadrícula de bloques.
 - Esquinas en escalón o de 4 px. Lo redondo es solo el ciclista: su punto y su cono.
-- Controles de 48 px o más; el principal, 54. `Button`, `Panel` y `Text` ya lo cumplen.
+- Controles de 48 px o más; el principal, 54. `Button` tiene tres variantes:
+  `primary`, uno por pantalla; `secondary`, dentro de un panel; `map`, suelto sobre el mapa.
 - Sin soles, llamas ni símbolos con significado inventado. Cada bloque informa algo.
 
 ## Al pedalear

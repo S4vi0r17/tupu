@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { useColor } from './colors.ts'
+import { useColor } from './color.ts'
 import { mapStyle } from './map-style.ts'
 
 export function useBaseMap() {

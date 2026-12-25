@@ -27,7 +27,6 @@ export function boundsOf(path: readonly Point[]): LngLatBounds {
   return [west, south, east, north]
 }
 
-/** Los tramos entre autos y con peatones, para marcarlos sobre la ruta. */
 export function wayMarksOf(path: readonly Point[], ways: readonly RouteWay[]) {
   return {
     type: 'FeatureCollection' as const,

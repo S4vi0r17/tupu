@@ -17,7 +17,7 @@ export function EndpointField({ endpoint, value, onPress }: EndpointFieldProps) 
       <View
         className={`h-3.5 w-3.5 ${endpoint === 'start' ? 'rounded-full bg-map-rider' : 'bg-primary'}`}
       />
-      <Text className="text-[17px] font-semibold text-foreground">{value}</Text>
+      <Text variant="field">{value}</Text>
     </Tap>
   )
 }

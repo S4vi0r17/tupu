@@ -1,7 +1,7 @@
 import { GeoJSONSource, Layer } from '@maplibre/maplibre-react-native'
 import type { Point } from '@tupu/geo'
 import { useMemo } from 'react'
-import { useColor } from '../lib/colors.ts'
+import { useColor } from '../lib/color.ts'
 import {
   IS_DONE,
   IS_FOOTWAY,
@@ -13,7 +13,7 @@ import {
   ROUTE_ROAD_MARK_DASH,
   ROUTE_ROAD_MARK_WIDTH,
   ROUTE_WIDTH,
-} from '../lib/map.ts'
+} from '../lib/map-layers.ts'
 import { FIRST_LABEL_LAYER } from '../lib/map-style.ts'
 import type { RouteLine, WayMarks } from '../lib/route-line.ts'
 
@@ -33,7 +33,6 @@ function endpoint(role: Role, { lat, lng }: Point) {
 type RouteLayersProps = {
   line: RouteLine | null
   wayMarks?: WayMarks | null
-  /** Lo ya recorrido, encima y apagado. */
   doneLine: RouteLine | null
   start: Point | null
   destination: Point | null

@@ -1,8 +1,5 @@
 import type { FilterSpecification, LineLayerSpecification } from '@maplibre/maplibre-react-native'
 
-// Parque Kennedy, hasta que llegue la ubicación
-export const LIMA_CENTER: [number, number] = [-77.0297, -12.1219]
-
 // Desde el API y no del tile, que no sabe de carriles pintados (0038)
 export const CYCLEWAYS_SOURCE = 'tupu-cycleways'
 

@@ -7,7 +7,7 @@ type NoticeState = {
   needsCalibration: boolean
 }
 
-type Notice = { title: string; hint: string }
+export type Notice = { title: string; hint: string }
 
 export function noticeFor({
   isRiding,

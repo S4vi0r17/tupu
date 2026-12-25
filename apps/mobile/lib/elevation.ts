@@ -5,22 +5,24 @@ const LEVELS = 8
 const MIN_RANGE_M = 40
 const CLIMB_M = 4
 
-/** `Sube 2 %`, `Baja 1 %` o `Plano`, en los 90 m alrededor; `null` sin altitud. */
-export function slopeLabel(elevationM: readonly number[], riddenM: number): string | null {
+// En los 90 m alrededor; `null` sin altitud
+export function slopePercent(elevationM: readonly number[], riddenM: number): number | null {
   const index = Math.floor(riddenM / ELEVATION_INTERVAL_M)
   const from = Math.max(0, index - 1)
   const to = Math.min(elevationM.length - 1, index + 2)
   const [start, end] = [elevationM[from], elevationM[to]]
   if (start === undefined || end === undefined || to <= from) return null
 
-  const percent = Math.round(((end - start) / ((to - from) * ELEVATION_INTERVAL_M)) * 100)
+  return Math.round(((end - start) / ((to - from) * ELEVATION_INTERVAL_M)) * 100)
+}
+
+export function slopeLabel(percent: number): string {
   if (percent === 0) return 'Plano'
   return `${percent > 0 ? 'Sube' : 'Baja'} ${Math.abs(percent)} %`
 }
 
 export type ReliefColumn = { level: number; isClimb: boolean }
 
-/** El relieve en columnas de 1 a 8 bloques. */
 export function reliefColumns(elevationM: readonly number[], count: number): ReliefColumn[] {
   const lowest = Math.min(...elevationM)
   const range = Math.max(MIN_RANGE_M, Math.max(...elevationM) - lowest)

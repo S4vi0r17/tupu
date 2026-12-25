@@ -1,6 +1,6 @@
 import { View } from 'react-native'
-import type { CameraMode } from '../lib/camera.ts'
-import { Tap } from './tap.tsx'
+import type { CameraMode } from '../lib/follow-camera.ts'
+import { MapIconButton } from './map-icon-button.tsx'
 
 // Lo que hará el toque, no el modo actual
 const NEXT_ACTION_LABEL: Record<CameraMode, string> = {
@@ -35,13 +35,9 @@ type CameraModeButtonProps = {
 
 export function CameraModeButton({ mode, onPress }: CameraModeButtonProps) {
   return (
-    <Tap
-      accessibilityLabel={NEXT_ACTION_LABEL[mode]}
-      onPress={onPress}
-      className="h-12 w-12 items-center justify-center rounded-md border border-border bg-card"
-    >
+    <MapIconButton accessibilityLabel={NEXT_ACTION_LABEL[mode]} onPress={onPress}>
       {/* Sin `key`, el círculo hereda los bordes transparentes del triángulo */}
       <ModeIcon key={mode} mode={mode} />
-    </Tap>
+    </MapIconButton>
   )
 }

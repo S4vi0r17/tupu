@@ -7,7 +7,7 @@ const FILL_M = 200
 
 type Shape = {
   rows: string[]
-  /** Cuándo se llena cada bloque, de 0 a 1 sin llegar a 1. */
+  // Cuándo se llena cada bloque, de 0 a 1 sin llegar a 1
   order: (x: number, y: number) => number
 }
 
@@ -52,7 +52,7 @@ const SHAPES: Record<Sign, Shape> = {
 
 type Block = { order: number } | null
 
-/** La señal en 7 × 7, por filas; `null` donde no hay bloque. */
+// 7 × 7, por filas; `null` donde no hay bloque
 export function turnBlocks(sign: Sign): Block[] {
   const { rows, order } = SHAPES[sign]
   return rows.flatMap((row, y) =>

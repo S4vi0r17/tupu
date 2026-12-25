@@ -7,7 +7,6 @@ type TapProps = Omit<PressableProps, 'children' | 'style'> & {
   children: ReactNode
 }
 
-/** Lo que se toca: se encoge bajo el dedo. */
 export function Tap({ className, children, ...props }: TapProps) {
   const [isPressed, setIsPressed] = useState(false)
   const isMotionReduced = useReducedMotion()

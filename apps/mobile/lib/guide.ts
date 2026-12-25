@@ -21,23 +21,22 @@ const SAME_PLACE_M = 30
 const NOTHING_TO_DO = 'Continúe.'
 
 type RideProgress = {
-  /** El giro que viene: sigue siendo este hasta pasarlo, aunque la voz ya lo haya dicho. */
+  // Sigue siendo este hasta pasarlo, aunque la voz ya lo haya dicho
   turn: Maneuver
   turnInM: number
-  /** Hasta el próximo lugar donde no se sigue derecho; `null` si no queda ninguno. */
+  // Hasta el próximo lugar donde no se sigue derecho; `null` si no queda ninguno
   junctionInM: number | null
   remainingM: number
-  /** De 0 a 1. */
-  fraction: number
+  riddenFraction: number
   hasArrived: boolean
 }
 
 export type RideStep = {
-  /** La frase que toca en esa posición, o `null`. Cada una sale una sola vez. */
+  // Cada una sale una sola vez
   phrase: string | null
-  /** Fuera de la ruta, hasta donde se siguió. */
+  // Fuera de la ruta, hasta donde se siguió
   riddenM: number
-  /** `null` fuera de la ruta. */
+  // `null` fuera de la ruta
   progress: RideProgress | null
 }
 
@@ -71,7 +70,6 @@ export function createGuide(
 
   const pending = ways.filter((way) => isExposed(way) && way.endM - way.startM >= MIN_EXPOSED_M)
 
-  /** El aviso de vía que toca decir junto a ese giro. */
   function takeWayNote(atM: number): string {
     const index = pending.findIndex(({ startM }) => Math.abs(startM - atM) <= SAME_PLACE_M)
     const [way] = index === -1 ? [] : pending.splice(index, 1)
@@ -146,7 +144,7 @@ export function createGuide(
       turnInM: Math.max(0, next.atM - alongM),
       junctionInM: junction ? junction.atM - alongM : null,
       remainingM,
-      fraction: total === 0 ? 1 : alongM / total,
+      riddenFraction: total === 0 ? 1 : alongM / total,
       hasArrived: remainingM <= TURN_M,
     }
   }

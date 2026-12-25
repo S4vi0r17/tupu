@@ -13,15 +13,13 @@ const ROW_DELAY_MS = 50
 
 type TurnArrowProps = {
   sign: Sign
-  /** De 0 a 1. */
-  filled: number
+  filledFraction: number
   size: keyof typeof SIZES
-  /** El número dentro del óvalo. */
-  exit?: number | null
+  roundaboutExit?: number | null
 }
 
-/** Se teje al montarse: con otro `key` por giro, se teje en cada uno. */
-export function TurnArrow({ sign, filled, size, exit = null }: TurnArrowProps) {
+// Se teje al montarse: con otro `key` por giro, se teje en cada uno
+export function TurnArrow({ sign, filledFraction, size, roundaboutExit = null }: TurnArrowProps) {
   const blocks = turnBlocks(sign)
 
   return (
@@ -34,18 +32,15 @@ export function TurnArrow({ sign, filled, size, exit = null }: TurnArrowProps) {
         >
           {CELLS.map((x) => {
             const block = blocks[y * CELLS.length + x]
-            const color = block && (block.order < filled ? 'bg-primary' : 'bg-border')
+            const color = block && (block.order < filledFraction ? 'bg-primary' : 'bg-border')
             return <View key={x} className={`flex-1 ${color ?? ''}`} />
           })}
         </Animated.View>
       ))}
-      {exit !== null ? (
+      {roundaboutExit !== null ? (
         <View className="absolute inset-0 items-center justify-center">
-          <Text
-            isNumber
-            className={`font-bold text-foreground ${size === 'large' ? 'text-[44px] leading-[48px]' : 'text-[20px] leading-[24px]'}`}
-          >
-            {exit}
+          <Text variant={size === 'large' ? 'roundaboutExit' : 'smallRoundaboutExit'}>
+            {roundaboutExit}
           </Text>
         </View>
       ) : null}
