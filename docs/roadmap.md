@@ -33,7 +33,23 @@ Próximo paso, en este orden:
    - la velocidad y la pendiente se parecen a la realidad;
    - salirse una cuadra a propósito: otra ruta en unos 8 segundos (40 m y 8 s, a ojo);
    - el recorrido queda en «Mis rutas» con una distancia creíble.
-2. **Voz y grabación con la pantalla apagada** (0015, 0050).
+2. **Corregir lo que falle** en esa salida, si algo falla.
+3. **Terminar el diseño en la app.** Está dibujado en [system.html](design/system.html) y
+   [flows.html](design/flows.html), y falta en el código:
+   - el loader: la greca que se llena en ola mientras se busca la ruta. Hoy «Buscando tu ruta» es solo
+     texto. También al buscar otra ruta tras desviarse;
+   - la leyenda de la ruta: línea lisa, rayas entre autos y puntos con peatones. La de hoy solo explica
+     la red ciclista. Decidir si van en la misma y cómo se abre desde la vista previa;
+   - el icono, ya dibujado: falta exportarlo. La app sale con el de Android;
+   - el splash: no hay uno propio ni está diseñado;
+   - las animaciones de [design.md](conventions/design.md): solo está «Tejer». Faltan «Subir», «Salir» y
+     «Esperar», y respetar «reducir movimiento» en todas;
+   - el botón principal con esquinas en escalón: hoy son de 4 px.
+
+   Todo con los papeles de color de `design.md` y las medidas de 0052.
+4. **Voz y grabación con la pantalla apagada** (0015, 0050).
+
+El API de desarrollo ya tiene lo que la app pide. El APK del 2026-12-25 apunta a él.
 
 Producción sigue en la versión del 2026-10-16, sin `maneuvers`: la app de hoy no funciona contra ella.
 Cuando desarrollo pase la prueba de la calle, PR de `develop` a `main`
@@ -49,7 +65,6 @@ Cuando desarrollo pase la prueba de la calle, PR de `develop` a `main`
 - Cada despliegue corta el API unos 10 segundos (medido el 2026-12-24). Mientras tanto responde 502 o 404.
 - Confirmar que el tupu medía el esfuerzo, como dice 0034, antes de contarlo en público: solo se
   encontraron fuentes de que era una medida de distancia.
-- Exportar el icono, ya dibujado en [system.html](design/system.html).
 - `opposite_track` cae en `shared` y no en `track`: falta en la clasificación de la ingesta
   ([cycleways.md](features/cycleways.md)). Arreglarlo pide correr `osm:update`.
 - Etiquetas del mapa horizontales cuando el mapa gira (0039).
