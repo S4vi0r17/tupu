@@ -57,6 +57,7 @@ const valhallaManeuverSchema = z.object({
   type: z.number(),
   begin_shape_index: z.number(),
   roundabout_exit_count: z.number().optional(),
+  street_names: z.array(z.string().min(1)).optional(),
   verbal_transition_alert_instruction: z.string().min(1).optional(),
   verbal_pre_transition_instruction: z.string().min(1),
 })
@@ -168,6 +169,7 @@ function toManeuver(
     sign,
     roundaboutExit: sign === 'roundabout' ? (exit ?? null) : null,
     shapeIndex: maneuver.begin_shape_index,
+    street: maneuver.street_names?.[0] ?? null,
     alert: maneuver.verbal_transition_alert_instruction ?? null,
     instruction: maneuver.verbal_pre_transition_instruction,
   }

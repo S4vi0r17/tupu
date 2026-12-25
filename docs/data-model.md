@@ -124,6 +124,7 @@ type RoutePlanResponse = {
   maneuvers: {
     sign: 'straight' | 'left' | 'right' | 'slight-left' | 'slight-right' | 'roundabout' | 'arrival'
     roundaboutExit: number | null
+    street: string | null
     shapeIndex: number
     alert: string | null
     instruction: string

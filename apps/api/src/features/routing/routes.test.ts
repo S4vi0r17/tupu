@@ -7,6 +7,7 @@ const SAN_ISIDRO = { lat: -12.0977, lng: -77.0365 }
 const DEPARTURE = {
   type: 2,
   begin_shape_index: 0,
+  street_names: ['Avenida Larco', 'Ruta 1'],
   instruction: 'Vaya en bicicleta hacia el sureste.',
   verbal_pre_transition_instruction:
     'Vaya en bicicleta hacia el sureste. Después Llegará a su destino.',
@@ -90,6 +91,7 @@ describe('POST /v1/routing/plan', () => {
           sign: 'straight',
           shapeIndex: 0,
           roundaboutExit: null,
+          street: 'Avenida Larco',
           alert: null,
           instruction: 'Vaya en bicicleta hacia el sureste. Después Llegará a su destino.',
         },
@@ -97,6 +99,7 @@ describe('POST /v1/routing/plan', () => {
           sign: 'arrival',
           shapeIndex: 1,
           roundaboutExit: null,
+          street: null,
           alert: 'Llegará a su destino.',
           instruction: 'Ha llegado a su destino.',
         },

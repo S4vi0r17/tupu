@@ -23,6 +23,8 @@ const maneuverSchema = z.object({
   shapeIndex: z.number().int().nonnegative(),
   // Qué salida tomar; `null` fuera de un óvalo
   roundaboutExit: z.number().int().positive().nullable(),
+  // La calle a la que se entra; `null` si no tiene nombre
+  street: z.string().min(1).nullable(),
   // Para avisar antes de llegar; la salida no tiene
   alert: z.string().min(1).nullable(),
   // Para el momento del giro
