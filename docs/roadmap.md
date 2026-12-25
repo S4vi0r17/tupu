@@ -32,7 +32,8 @@ Próximo paso, en este orden:
    - las rayas y los puntos coinciden con la calle de verdad;
    - la velocidad y la pendiente se parecen a la realidad;
    - salirse una cuadra a propósito: otra ruta en unos 8 segundos (40 m y 8 s, a ojo);
-   - el recorrido queda en «Mis rutas» con una distancia creíble.
+   - el recorrido queda en «Mis rutas» con una distancia creíble, y al tocarlo sale su mapa (con el APK,
+     sin verificar).
 2. **Corregir lo que falle** en esa salida, si algo falla.
 3. **Terminar el diseño en la app.** Está dibujado en [system.html](design/system.html) y
    [flows.html](design/flows.html), y falta en el código:
