@@ -3,7 +3,7 @@ import type { Point } from './point.ts'
 
 const EARTH_RADIUS_M = 6_371_008.8
 
-/** Haversine: Tierra esférica, con error de centímetros a escala de ciudad. */
+// Haversine: error de centímetros a escala de ciudad
 export function distanceMeters(from: Point, to: Point): number {
   const dLat = toRadians(to.lat - from.lat)
   const dLng = toRadians(to.lng - from.lng)

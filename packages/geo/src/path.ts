@@ -18,7 +18,7 @@ export function cumulativeMeters(path: readonly Point[]): number[] {
   })
 }
 
-/** El punto más cercano entre `fromM` y `toM`; sin ese límite, una calle de ida y vuelta se confunde. */
+// Sin el límite de `fromM` a `toM`, una calle de ida y vuelta se confunde
 export function locateOnPath(
   path: readonly Point[],
   cumulative: readonly number[],
@@ -55,7 +55,6 @@ export function locateOnPath(
   return best
 }
 
-/** El tramo ya recorrido, cortado justo en `meters`. */
 export function pathUntil(path: readonly Point[], meters: number): Point[] {
   const done: Point[] = []
   let total = 0

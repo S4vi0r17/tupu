@@ -199,7 +199,7 @@ features/cycleways/
 En SRID 4326, `geometry` mide en grados: las distancias se calculan con `::geography`. El índice
 GiST está sobre esa expresión; sobre la columna, el planificador hacía `Seq Scan`.
 
-`features/routing/service.ts` lleva el perfil ciclista:
+`features/routing/valhalla.ts` lleva el perfil ciclista:
 
 ```ts
 bicycle_type: 'Hybrid', cycling_speed: 18,

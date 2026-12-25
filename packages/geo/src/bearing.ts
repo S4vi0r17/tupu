@@ -1,12 +1,11 @@
 export const toRadians = (degrees: number): number => (degrees * Math.PI) / 180
 const toDegrees = (radians: number): number => (radians * 180) / Math.PI
 
-/** Normaliza un ángulo a [0, 360). */
 function normalizeDegrees(degrees: number): number {
   return ((degrees % 360) + 360) % 360
 }
 
-/** Diferencia más corta, en [-180, 180]: cruzar el norte no da la vuelta entera. */
+// En [-180, 180]: cruzar el norte no da la vuelta entera
 export function angleDeltaDegrees(from: number, to: number): number {
   return ((to - from + 540) % 360) - 180
 }
@@ -14,7 +13,7 @@ export function angleDeltaDegrees(from: number, to: number): number {
 // Peso de la lectura nueva, de 0 a 1: más tiembla, menos va con retraso
 const HEADING_SMOOTHING = 0.2
 
-/** Filtro paso bajo sobre seno y coseno: la media de 359° y 1° en grados daría 180°. */
+// Sobre seno y coseno: la media de 359° y 1° en grados daría 180°
 export function smoothHeadingDegrees(previous: number | null, next: number): number {
   if (previous === null) return normalizeDegrees(next)
 

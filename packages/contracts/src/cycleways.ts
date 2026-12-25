@@ -17,7 +17,7 @@ const cyclewayFeatureSchema = z.object({
   }),
 })
 
-/** GeoJSON tal cual, para que el mapa lo consuma sin traducir nada. */
+// GeoJSON tal cual: el mapa lo consume sin traducir
 export const cyclewayCollectionSchema = z.object({
   type: z.literal('FeatureCollection'),
   features: z.array(cyclewayFeatureSchema),

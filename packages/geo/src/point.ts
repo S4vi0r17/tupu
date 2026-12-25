@@ -1,4 +1,4 @@
-/** EPSG:4326, como todo el proyecto. */
+// EPSG:4326
 export type Point = {
   lat: number
   lng: number

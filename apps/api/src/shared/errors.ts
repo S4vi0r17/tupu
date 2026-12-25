@@ -1,8 +1,7 @@
 import type { Context } from 'hono'
 import { HTTPException } from 'hono/http-exception'
-import type { ContentfulStatusCode } from 'hono/utils/http-status'
 
-/** Valhalla o PostGIS fallaron. Sale como 503, para distinguirlo de «no hay ruta». */
+// Sale como 503, para distinguirlo de «no hay ruta»
 export class UpstreamError extends Error {
   constructor(
     readonly upstream: string,
@@ -13,7 +12,6 @@ export class UpstreamError extends Error {
   }
 }
 
-/** Valhalla respondió, pero no hay camino en bici entre los dos puntos. Sale como 422. */
 export class NoRouteError extends Error {
   constructor(override readonly cause?: unknown) {
     super('No hay ruta entre los puntos pedidos')
@@ -38,7 +36,7 @@ export function toErrorResponse(error: Error, c: Context) {
     const body: ErrorBody = {
       error: { code: 'no_route', message: 'No hay ruta en bici entre esos puntos.' },
     }
-    return c.json(body, 422 satisfies ContentfulStatusCode)
+    return c.json(body, 422)
   }
 
   if (error instanceof UpstreamError) {
@@ -46,12 +44,12 @@ export function toErrorResponse(error: Error, c: Context) {
     const body: ErrorBody = {
       error: { code: 'upstream_unavailable', message: 'Servicio no disponible. Intenta de nuevo.' },
     }
-    return c.json(body, 503 satisfies ContentfulStatusCode)
+    return c.json(body, 503)
   }
 
   console.error('Error no controlado', error)
   const body: ErrorBody = {
     error: { code: 'internal', message: 'Algo salió mal' },
   }
-  return c.json(body, 500 satisfies ContentfulStatusCode)
+  return c.json(body, 500)
 }

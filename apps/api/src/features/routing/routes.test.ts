@@ -23,14 +23,15 @@ const LEG = { shape: '~~xbVxkp|qC|AmD', maneuvers: [DEPARTURE, ARRIVAL], elevati
 const TRIP = { summary: { length: 3.27, time: 778.864 }, legs: [LEG] }
 
 let respond: () => Response
-let received: { language?: string } = {}
+const receivedSchema = z.object({ language: z.string().optional() })
+let received: z.infer<typeof receivedSchema> = {}
 let respondTrace: () => Response
 
 const valhalla = Bun.serve({
   port: 0,
   async fetch(request) {
     if (new URL(request.url).pathname === '/trace_attributes') return respondTrace()
-    received = (await request.json()) as typeof received
+    received = receivedSchema.parse(await request.json())
     return respond()
   },
 })

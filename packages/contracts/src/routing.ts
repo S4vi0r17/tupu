@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { pointSchema } from './geo.ts'
+import { pointSchema } from './point.ts'
 
 export const routePlanRequestSchema = z.object({
   from: pointSchema,
@@ -17,7 +17,6 @@ const signSchema = z.enum([
 ])
 
 const maneuverSchema = z.object({
-  // La flecha que se dibuja
   sign: signSchema,
   // Posición en `shape` ya decodificado
   shapeIndex: z.number().int().nonnegative(),
