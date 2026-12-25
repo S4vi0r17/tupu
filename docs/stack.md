@@ -15,6 +15,7 @@
 | Ruteo | Valhalla propio | OSRM, Google, Mapbox | 0006 |
 | Posición | `expo-location`, con Google Play Services | el `LocationManager` de MapLibre | 0015, 0040 |
 | Voz | `expo-speech`, el sintetizador del teléfono | un servicio de voz en la nube | 0040 |
+| Arranque | `expo-splash-screen` | | 0047 |
 | Pantalla encendida | `expo-keep-awake` | | 0040, 0050 |
 | Guardado local | SQLite con `expo-sqlite` | AsyncStorage | 0013 |
 | Despliegue | Dokploy en un VPS, sin CI | | 0009, 0023 |

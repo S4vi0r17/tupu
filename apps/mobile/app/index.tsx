@@ -8,6 +8,7 @@ import {
 } from '@maplibre/maplibre-react-native'
 import type { Point } from '@tupu/geo'
 import { router } from 'expo-router'
+import * as SplashScreen from 'expo-splash-screen'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import {
   BackHandler,
@@ -186,6 +187,7 @@ export default function MapScreen() {
         logo={false}
         onRegionWillChange={onRegionWillChange}
         onLongPress={onLongPress}
+        onDidFinishLoadingStyle={SplashScreen.hide}
       >
         <Camera ref={cameraRef} initialViewState={{ center: LIMA_CENTER, zoom: INITIAL_ZOOM }} />
 
