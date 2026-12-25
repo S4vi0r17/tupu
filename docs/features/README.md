@@ -8,6 +8,7 @@ Lo que la app garantiza, un archivo por área (0045). Cómo funciona por dentro,
 | [`route.md`](route.md) | Inicio y destino, el API de ruteo y lo que ve el usuario |
 | [`voice.md`](voice.md) | Las frases de cada giro |
 | [`riding.md`](riding.md) | La pantalla al pedalear y la llegada |
+| [`ways.md`](ways.md) | Ciclovía, carril, entre autos o con peatones |
 | [`rides.md`](rides.md) | Lo que se graba y «Mis rutas» |
 | [`cycleways.md`](cycleways.md) | Las clases de la red, la ingesta y cómo viaja |
 | [`compass.md`](compass.md) | El cono y los avisos de la brújula |

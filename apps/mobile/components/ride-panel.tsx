@@ -1,25 +1,39 @@
 import { formatTurnDistance } from '@tupu/geo'
-import { View } from 'react-native'
+import { Pressable, View } from 'react-native'
 import { slopeLabel } from '../lib/elevation.ts'
 import type { RideStep } from '../lib/guide.ts'
 import { filledFraction } from '../lib/turn-blocks.ts'
+import type { Way } from '../lib/ways.ts'
 import { Button } from './button.tsx'
 import { Panel } from './panel.tsx'
 import { RideProgressBar } from './ride-progress.tsx'
 import { SlopeMark } from './slope-mark.tsx'
 import { Text } from './text.tsx'
 import { TurnArrow } from './turn-arrow.tsx'
+import { WayRow } from './way-row.tsx'
 
 type RidePanelProps = {
   step: RideStep | null
   durationS: number
   elevationM: number[]
+  ways: Way[]
+  isWayShown: boolean
+  onToggleWay: () => void
   isRerouting: boolean
   /** En la vista de toda la ruta: más chico y con «Volver a mí». */
   onReturn?: () => void
 }
 
-export function RidePanel({ step, durationS, elevationM, isRerouting, onReturn }: RidePanelProps) {
+export function RidePanel({
+  step,
+  durationS,
+  elevationM,
+  ways,
+  isWayShown,
+  onToggleWay,
+  isRerouting,
+  onReturn,
+}: RidePanelProps) {
   const back = onReturn ? <Button label="Volver a mí" onPress={onReturn} primary /> : null
 
   if (!step) return <Panel title="Buscando tu ubicación">{back}</Panel>
@@ -66,11 +80,19 @@ export function RidePanel({ step, durationS, elevationM, isRerouting, onReturn }
           </Text>
         </View>
       </View>
-      <RideProgressBar
-        fraction={fraction}
-        remainingM={remainingM}
-        remainingS={durationS * (1 - fraction)}
-      />
+      {isWayShown ? <WayRow ways={ways} riddenM={step.riddenM} /> : null}
+      <Pressable
+        accessibilityRole="button"
+        accessibilityHint={isWayShown ? 'Oculta el tipo de vía' : 'Muestra el tipo de vía'}
+        onPress={onToggleWay}
+        className="min-h-12 justify-center"
+      >
+        <RideProgressBar
+          fraction={fraction}
+          remainingM={remainingM}
+          remainingS={durationS * (1 - fraction)}
+        />
+      </Pressable>
       {back}
     </Panel>
   )

@@ -5,6 +5,7 @@ import { Button } from './button.tsx'
 import { Panel } from './panel.tsx'
 import { Relief } from './relief.tsx'
 import { Text } from './text.tsx'
+import { WayStrip } from './way-strip.tsx'
 
 type PreviewPanelProps = {
   plan: RoutePlan
@@ -81,6 +82,7 @@ export function PreviewPanel({
             </Text>
           </View>
           {plan.elevationM.length > 1 ? <Relief elevationM={plan.elevationM} /> : null}
+          <WayStrip ways={plan.ways} />
           <Button label="Empezar" onPress={onStart} primary />
           {quit}
         </Panel>

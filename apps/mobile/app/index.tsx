@@ -49,7 +49,7 @@ import { useSpeed } from '../lib/speed.ts'
 const INITIAL_ZOOM = 14
 
 // Deja libres los dos puntos arriba y el panel abajo
-const ROUTE_PADDING = { top: 190, right: 40, bottom: 330, left: 40 }
+const ROUTE_PADDING = { top: 190, right: 40, bottom: 385, left: 40 }
 
 type NoticeState = {
   isUnsaved: boolean
@@ -120,6 +120,7 @@ export default function MapScreen() {
 
   // Antes que la llegada: el último punto se guarda y después se cierra el recorrido
   const recording = useRecording(fix)
+  const [isWayShown, setIsWayShown] = useState(true)
   const [summary, setSummary] = useState<RideSummary | null>(null)
   const hasArrived = step?.progress?.hasArrived ?? false
   useEffect(() => {
@@ -224,6 +225,7 @@ export default function MapScreen() {
 
         <RouteLayers
           line={route?.line ?? null}
+          wayMarks={route?.wayMarks}
           doneLine={doneLine}
           start={start?.point ?? null}
           destination={destination}
@@ -365,6 +367,9 @@ export default function MapScreen() {
                 step={step}
                 durationS={route.durationS}
                 elevationM={route.elevationM}
+                ways={route.ways}
+                isWayShown={isWayShown}
+                onToggleWay={() => setIsWayShown((isShown) => !isShown)}
                 isRerouting={isRerouting}
                 onReturn={screen === 'overview' ? returnToRider : undefined}
               />

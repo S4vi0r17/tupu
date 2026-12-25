@@ -1,4 +1,5 @@
 import type { LngLatBounds } from '@maplibre/maplibre-react-native'
+import type { RouteWay } from '@tupu/contracts'
 import type { Point } from '@tupu/geo'
 
 export type RouteLine = {
@@ -25,3 +26,18 @@ export function boundsOf(path: readonly Point[]): LngLatBounds {
   }
   return [west, south, east, north]
 }
+
+/** Los tramos entre autos y con peatones, para marcarlos sobre la ruta. */
+export function wayMarksOf(path: readonly Point[], ways: readonly RouteWay[]) {
+  return {
+    type: 'FeatureCollection' as const,
+    features: ways
+      .filter(({ kind }) => kind === 'road' || kind === 'footway')
+      .map(({ kind, startIndex, endIndex }) => ({
+        ...lineOf(path.slice(startIndex, endIndex + 1)),
+        properties: { part: kind },
+      })),
+  }
+}
+
+export type WayMarks = ReturnType<typeof wayMarksOf>

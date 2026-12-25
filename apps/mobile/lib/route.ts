@@ -5,16 +5,19 @@ import { decodePolyline, type Point } from '@tupu/geo'
 import { useEffect } from 'react'
 import { api } from './api.ts'
 import { useRouteEndpoints } from './route-endpoints.ts'
-import { boundsOf, lineOf, type RouteLine } from './route-line.ts'
+import { boundsOf, lineOf, type RouteLine, type WayMarks, wayMarksOf } from './route-line.ts'
+import { type Way, waysInMeters } from './ways.ts'
 
 export type PlannedRoute = {
   line: RouteLine
+  wayMarks: WayMarks
   bounds: LngLatBounds
   distanceM: number
   durationS: number
   path: Point[]
   maneuvers: Maneuver[]
   elevationM: number[]
+  ways: Way[]
 }
 
 export type RoutePlan =
@@ -47,7 +50,14 @@ export async function fetchRoute(from: Point, to: Point): Promise<PlannedRoute> 
   const { shape, ...rest } = plan.data
   const path = decodePolyline(shape)
 
-  return { ...rest, path, line: lineOf(path), bounds: boundsOf(path) }
+  return {
+    ...rest,
+    path,
+    ways: waysInMeters(path, rest.ways),
+    wayMarks: wayMarksOf(path, rest.ways),
+    line: lineOf(path),
+    bounds: boundsOf(path),
+  }
 }
 
 /** Sin inicio fijado sale de la posición del GPS, congelada para no recalcular cada 5 m. */

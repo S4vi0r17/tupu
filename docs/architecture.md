@@ -157,6 +157,12 @@ mal formada es un error de la consulta y no tumba la pantalla. «No hay ruta» n
 La vista previa pasa la cámara a `free` y encuadra el trazado. Va en granate, debajo del ciclista.
 Qué ve el usuario en cada respuesta, en [`features/route.md`](features/route.md).
 
+El API hace dos peticiones a Valhalla: `/route` da el trazado y `/trace_attributes` el tipo de vía de cada
+tramo (0051). Si la segunda falla, la ruta sale sin él.
+
+Línea, marcas y parte recorrida comparten una sola fuente de MapLibre. Al cambiar de tema, la librería
+repone las fuentes en cualquier orden; las capas de una misma fuente conservan el suyo.
+
 ## La voz
 
 `lib/guide.ts` decide qué frase toca y mide lo que falta; `lib/ride.ts` dice la frase y le pasa el

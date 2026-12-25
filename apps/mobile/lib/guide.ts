@@ -1,5 +1,6 @@
 import type { Maneuver } from '@tupu/contracts'
 import { cumulativeMeters, locateOnPath, type Point } from '@tupu/geo'
+import { isExposed, type Way } from './ways.ts'
 
 // A ojo, para unos 18 km/h: se afinan en la calle
 const ALERT_M = 80
@@ -12,6 +13,10 @@ const OFF_ROUTE_M = 40
 // Primero se busca cerca de la última posición: la ruta puede volver por la misma calle
 const LOOK_BACK_M = 30
 const LOOK_AHEAD_M = 200
+
+const MIN_EXPOSED_M = 100
+// Más cerca que esto de un giro, se dice en la misma frase
+const SAME_PLACE_M = 30
 
 const NOTHING_TO_DO = 'Continúe.'
 
@@ -38,17 +43,51 @@ export type Guide = {
   next: (point: Point) => RideStep
 }
 
-function alertPhrase(alert: string, remainingM: number): string {
-  const meters = Math.round(remainingM / 10) * 10
-  return `En ${meters} metros, ${alert.charAt(0).toLowerCase()}${alert.slice(1)}`
+const inTens = (meters: number) => Math.round(meters / 10) * 10
+
+function exposedPhrase({ kind, startM, endM }: Way): string {
+  const length = `${inTens(endM - startM)} metros`
+  return kind === 'road'
+    ? `vas entre autos, ${length}.`
+    : `vas con peatones, ${length}: ve despacio.`
 }
 
-export function createGuide(path: readonly Point[], maneuvers: readonly Maneuver[]): Guide {
+function alertPhrase(alert: string, remainingM: number): string {
+  return `En ${inTens(remainingM)} metros, ${alert.charAt(0).toLowerCase()}${alert.slice(1)}`
+}
+
+export function createGuide(
+  path: readonly Point[],
+  maneuvers: readonly Maneuver[],
+  ways: readonly Way[] = [],
+): Guide {
   const cumulative = cumulativeMeters(path)
   const total = cumulative.at(-1) ?? 0
   const turns = maneuvers
     .filter(({ instruction }) => instruction !== NOTHING_TO_DO)
     .map((maneuver) => ({ maneuver, atM: cumulative[maneuver.shapeIndex] ?? total }))
+
+  const pending = ways.filter((way) => isExposed(way) && way.endM - way.startM >= MIN_EXPOSED_M)
+
+  /** El aviso de vía que toca decir junto a ese giro. */
+  function takeWayNote(atM: number): string {
+    const index = pending.findIndex(({ startM }) => Math.abs(startM - atM) <= SAME_PLACE_M)
+    const [way] = index === -1 ? [] : pending.splice(index, 1)
+    if (!way) return ''
+
+    const phrase = exposedPhrase(way)
+    return atM === 0 ? ` V${phrase.slice(1)}` : ` Desde ahí ${phrase}`
+  }
+
+  function wayPhraseAt(alongM: number): string | null {
+    const index = pending.findIndex(({ startM }) => {
+      const aheadM = startM - alongM
+      const isWithTurn = turns.some(({ atM }) => Math.abs(startM - atM) <= SAME_PLACE_M)
+      return !isWithTurn && aheadM >= MIN_ALERT_M && aheadM <= ALERT_M
+    })
+    const [way] = index === -1 ? [] : pending.splice(index, 1)
+    return way ? `En ${inTens(way.startM - alongM)} metros ${exposedPhrase(way)}` : null
+  }
 
   let riddenM = 0
   let upcoming = 0
@@ -82,13 +121,13 @@ export function createGuide(path: readonly Point[], maneuvers: readonly Maneuver
     const remainingM = turn.atM - alongM
     if (remainingM <= TURN_M) {
       advance()
-      return turn.maneuver.instruction
+      return turn.maneuver.instruction + takeWayNote(turn.atM)
     }
 
     const { alert } = turn.maneuver
     if (alert && !isAlerted && remainingM <= ALERT_M && remainingM >= MIN_ALERT_M) {
       isAlerted = true
-      return alertPhrase(alert, remainingM)
+      return alertPhrase(alert, remainingM) + takeWayNote(turn.atM)
     }
 
     return null
@@ -114,7 +153,11 @@ export function createGuide(path: readonly Point[], maneuvers: readonly Maneuver
       if (alongM === null) return { phrase: null, riddenM, progress: null }
 
       riddenM = alongM
-      return { phrase: phraseAt(alongM), riddenM, progress: progressAt(alongM) }
+      return {
+        phrase: phraseAt(alongM) ?? wayPhraseAt(alongM),
+        riddenM,
+        progress: progressAt(alongM),
+      }
     },
   }
 }

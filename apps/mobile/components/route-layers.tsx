@@ -2,12 +2,22 @@ import { GeoJSONSource, Layer } from '@maplibre/maplibre-react-native'
 import type { Point } from '@tupu/geo'
 import { useMemo } from 'react'
 import { useColor } from '../lib/colors.ts'
-import { ROUTE_HALO_WIDTH, ROUTE_WIDTH } from '../lib/map.ts'
+import {
+  IS_DONE,
+  IS_FOOTWAY,
+  IS_ROAD,
+  IS_ROUTE,
+  ROUTE_FOOTWAY_MARK_DASH,
+  ROUTE_FOOTWAY_MARK_WIDTH,
+  ROUTE_HALO_WIDTH,
+  ROUTE_ROAD_MARK_DASH,
+  ROUTE_ROAD_MARK_WIDTH,
+  ROUTE_WIDTH,
+} from '../lib/map.ts'
 import { FIRST_LABEL_LAYER } from '../lib/map-style.ts'
-import type { RouteLine } from '../lib/route-line.ts'
+import type { RouteLine, WayMarks } from '../lib/route-line.ts'
 
 const ROUTE_SOURCE = 'tupu-route'
-const DONE_SOURCE = 'tupu-route-done'
 const ENDPOINTS_SOURCE = 'tupu-route-endpoints'
 
 type Role = 'start' | 'destination'
@@ -22,16 +32,36 @@ function endpoint(role: Role, { lat, lng }: Point) {
 
 type RouteLayersProps = {
   line: RouteLine | null
+  wayMarks?: WayMarks | null
   /** Lo ya recorrido, encima y apagado. */
   doneLine: RouteLine | null
   start: Point | null
   destination: Point | null
 }
 
-export function RouteLayers({ line, doneLine, start, destination }: RouteLayersProps) {
+export function RouteLayers({
+  line,
+  wayMarks = null,
+  doneLine,
+  start,
+  destination,
+}: RouteLayersProps) {
   const route = useColor('map-route')
   const done = useColor('map-done')
   const casing = useColor('map-ground')
+
+  // Todo en una fuente: al cambiar de tema, el mapa repone las fuentes en cualquier orden
+  const parts = useMemo(
+    () => ({
+      type: 'FeatureCollection' as const,
+      features: [
+        ...(line ? [{ ...line, properties: { part: 'route' } }] : []),
+        ...(wayMarks?.features ?? []),
+        ...(doneLine ? [{ ...doneLine, properties: { part: 'done' } }] : []),
+      ],
+    }),
+    [line, wayMarks, doneLine],
+  )
 
   const endpoints = useMemo(() => {
     const marks: [Role, Point | null][] = [
@@ -46,39 +76,61 @@ export function RouteLayers({ line, doneLine, start, destination }: RouteLayersP
 
   return (
     <>
-      {line ? (
-        <GeoJSONSource id={ROUTE_SOURCE} data={line}>
-          <Layer
-            id="tupu-route-halo"
-            beforeId={FIRST_LABEL_LAYER}
-            type="line"
-            source={ROUTE_SOURCE}
-            layout={{ 'line-cap': 'round', 'line-join': 'round' }}
-            paint={{ 'line-color': casing, 'line-width': ROUTE_HALO_WIDTH }}
-          />
-          <Layer
-            id="tupu-route-line"
-            beforeId={FIRST_LABEL_LAYER}
-            type="line"
-            source={ROUTE_SOURCE}
-            layout={{ 'line-cap': 'round', 'line-join': 'round' }}
-            paint={{ 'line-color': route, 'line-width': ROUTE_WIDTH }}
-          />
-        </GeoJSONSource>
-      ) : null}
-
-      {doneLine ? (
-        <GeoJSONSource id={DONE_SOURCE} data={doneLine}>
-          <Layer
-            id="tupu-route-done-line"
-            beforeId={FIRST_LABEL_LAYER}
-            type="line"
-            source={DONE_SOURCE}
-            layout={{ 'line-cap': 'round', 'line-join': 'round' }}
-            paint={{ 'line-color': done, 'line-width': ROUTE_WIDTH }}
-          />
-        </GeoJSONSource>
-      ) : null}
+      <GeoJSONSource id={ROUTE_SOURCE} data={parts}>
+        <Layer
+          id="tupu-route-halo"
+          beforeId={FIRST_LABEL_LAYER}
+          type="line"
+          source={ROUTE_SOURCE}
+          filter={IS_ROUTE}
+          layout={{ 'line-cap': 'round', 'line-join': 'round' }}
+          paint={{ 'line-color': casing, 'line-width': ROUTE_HALO_WIDTH }}
+        />
+        <Layer
+          id="tupu-route-line"
+          beforeId={FIRST_LABEL_LAYER}
+          type="line"
+          source={ROUTE_SOURCE}
+          filter={IS_ROUTE}
+          layout={{ 'line-cap': 'round', 'line-join': 'round' }}
+          paint={{ 'line-color': route, 'line-width': ROUTE_WIDTH }}
+        />
+        <Layer
+          id="tupu-route-road-marks"
+          beforeId={FIRST_LABEL_LAYER}
+          type="line"
+          source={ROUTE_SOURCE}
+          filter={IS_ROAD}
+          layout={{ 'line-cap': 'butt' }}
+          paint={{
+            'line-color': casing,
+            'line-width': ROUTE_ROAD_MARK_WIDTH,
+            'line-dasharray': ROUTE_ROAD_MARK_DASH,
+          }}
+        />
+        <Layer
+          id="tupu-route-footway-marks"
+          beforeId={FIRST_LABEL_LAYER}
+          type="line"
+          source={ROUTE_SOURCE}
+          filter={IS_FOOTWAY}
+          layout={{ 'line-cap': 'round' }}
+          paint={{
+            'line-color': casing,
+            'line-width': ROUTE_FOOTWAY_MARK_WIDTH,
+            'line-dasharray': ROUTE_FOOTWAY_MARK_DASH,
+          }}
+        />
+        <Layer
+          id="tupu-route-done-line"
+          beforeId={FIRST_LABEL_LAYER}
+          type="line"
+          source={ROUTE_SOURCE}
+          filter={IS_DONE}
+          layout={{ 'line-cap': 'round', 'line-join': 'round' }}
+          paint={{ 'line-color': done, 'line-width': ROUTE_WIDTH }}
+        />
+      </GeoJSONSource>
 
       <GeoJSONSource id={ENDPOINTS_SOURCE} data={endpoints}>
         <Layer

@@ -151,3 +151,39 @@ it('llega a 25 m del destino, cuando la voz lo dice', () => {
     progress: { hasArrived: true },
   })
 })
+
+const road = (startM: number, endM: number) => ({ kind: 'road' as const, startM, endM })
+
+it('ir entre autos desde un giro se dice en la frase del giro, una sola vez', () => {
+  const guide = createGuide(PATH, [START, LEFT, ARRIVAL], [road(210, 350)])
+  expect(ride(guide, every5m(0, 200))).toEqual([
+    'Vaya hacia el norte.',
+    'En 80 metros, gire a la izquierda. Desde ahí vas entre autos, 140 metros.',
+    'Gire a la izquierda. Después Gire a la derecha.',
+  ])
+})
+
+it('salir con peatones se dice con la primera frase', () => {
+  const guide = createGuide(
+    PATH,
+    [START, LEFT, ARRIVAL],
+    [{ kind: 'footway', startM: 0, endM: 150 }],
+  )
+  expect(ride(guide, every5m(0, 100))).toEqual([
+    'Vaya hacia el norte. Vas con peatones, 150 metros: ve despacio.',
+  ])
+})
+
+it('ir entre autos lejos de un giro tiene su propia frase', () => {
+  const path = [north(0), north(1000)]
+  const guide = createGuide(path, [START, { ...ARRIVAL, shapeIndex: 1 }], [road(400, 850)])
+  expect(ride(guide, every5m(0, 800))).toEqual([
+    'Vaya hacia el norte.',
+    'En 80 metros vas entre autos, 450 metros.',
+  ])
+})
+
+it('un tramo de menos de 100 m entre autos no se dice', () => {
+  const guide = createGuide(PATH, [START, LEFT, ARRIVAL], [road(50, 149)])
+  expect(ride(guide, every5m(0, 110))).toEqual(['Vaya hacia el norte.'])
+})

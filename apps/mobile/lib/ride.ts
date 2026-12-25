@@ -42,14 +42,15 @@ export function useRide({ isActive, planned, destination, fix }: RideOptions): R
   const route = rerouted ?? planned
   const path = route?.path
   const maneuvers = route?.maneuvers
+  const ways = route?.ways
 
   // Aquí y no en la consulta: su caché devolvería una guía que ya dijo sus frases
   const session = useMemo(
     () =>
-      isActive && path && maneuvers
-        ? { guide: createGuide(path, maneuvers), shouldReroute: createOffRouteWatch() }
+      isActive && path && maneuvers && ways
+        ? { guide: createGuide(path, maneuvers, ways), shouldReroute: createOffRouteWatch() }
         : null,
-    [isActive, maneuvers, path],
+    [isActive, maneuvers, path, ways],
   )
 
   useEffect(() => {

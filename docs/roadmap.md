@@ -10,6 +10,7 @@ Actualizado el 2026-12-25.
 |---|---|
 | Ciclovías en el mapa | Hecho. La red entera en una petición (0041) |
 | Ruta en bici entre dos puntos | Hecho: elegir destino y salida, vista previa y «Empezar» ([route.md](features/route.md)). Probado en el emulador; falta la calle |
+| Tipo de vía de cada tramo | Hecho y probado en el emulador ([ways.md](features/ways.md)); falta la calle |
 | Voz en cada giro | Hecho en código con la app abierta ([voice.md](features/voice.md)). Falta la calle, y la pantalla apagada (0050) |
 | Pantalla de pedaleo, velocímetro y llegada | Hecho y probado en el emulador ([riding.md](features/riding.md)); falta la calle |
 | Recalcular al salirse de la ruta | Hecho y probado en el emulador; falta la calle |
@@ -22,8 +23,8 @@ Actualizado el 2026-12-25.
 
 Próximo paso, en este orden:
 
-1. **Desplegar el API en desarrollo antes de instalar el APK**: la app pide `elevationM` y
-   `roundaboutExit`.
+1. **Desplegar el API en desarrollo antes de instalar el APK**: la app pide `elevationM`,
+   `roundaboutExit` y `ways`.
 2. **Probar todo en la calle, en una sola salida.** Anotar el resultado en cada regla de
    [`features/`](features/README.md):
    - la voz se oye, avisa a tiempo (80 y 25 m) y dice completo «Ha llegado a su destino»;
@@ -31,9 +32,7 @@ Próximo paso, en este orden:
    - la velocidad y la pendiente se parecen a la realidad;
    - salirse una cuadra a propósito: otra ruta en unos 8 segundos (40 m y 8 s, a ojo);
    - el recorrido queda en «Mis rutas» con una distancia creíble.
-3. **«90 % por ciclovía, 8 % entre autos»** en la vista previa. Pide el tipo de vía de cada tramo, que
-   Valhalla da en otra petición, y decidir qué cuenta como «entre autos».
-4. **Voz y grabación con la pantalla apagada** (0015, 0050).
+3. **Voz y grabación con la pantalla apagada** (0015, 0050).
 
 Producción sigue en la versión del 2026-10-16, sin `maneuvers`: la app de hoy no funciona contra ella.
 Cuando desarrollo pase la prueba de la calle, PR de `develop` a `main`
@@ -42,8 +41,9 @@ Cuando desarrollo pase la prueba de la calle, PR de `develop` a `main`
 ## Pendientes sin decisión
 
 - Licencia del repositorio.
-- Avisar los tramos entre autos y los óvalos ([street-cases.html](design/street-cases.html)). El API
-  no dice el tipo de vía. En la ruta de Miraflores al Centro son unos 790 m de 9,3 km (2026-12-24).
+- La app se cierra a veces al abrir, dentro de React Native (`MountingCoordinator::pullTransaction`): 6 de
+  14 arranques en el emulador, compilada en modo desarrollo y reabierta a la fuerza (2026-12-25). Ver si
+  le pasa al APK de verdad.
 - Mejorar las frases de Valhalla que suenan raro: «Incorpórese a Plaza 2 de Mayo y tome la salida 4.º».
 - Cada despliegue corta el API unos 10 segundos (medido el 2026-12-24). Mientras tanto responde 502 o 404.
 - Confirmar que el tupu medía el esfuerzo, como dice 0034, antes de contarlo en público: solo se
