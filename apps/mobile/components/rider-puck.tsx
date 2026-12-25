@@ -2,13 +2,14 @@ import type { CircleLayerSpecification } from '@maplibre/maplibre-react-native'
 import { GeoJSONSource, Images, Layer } from '@maplibre/maplibre-react-native'
 import type { Point } from '@tupu/geo'
 import { useMemo } from 'react'
+import { useColorScheme } from 'react-native'
 import coneIcon from '../assets/heading-cone.png'
+import darkConeIcon from '../assets/heading-cone-dark.png'
+import { useColor } from '../lib/colors.ts'
 
 const RIDER_SOURCE = 'tupu-rider'
 const CONE_IMAGE = 'tupu-heading-cone'
-
-// Azul porque el verde y el ámbar ya son la red ciclista
-const RIDER_COLOR = '#2563EB'
+const DARK_CONE_IMAGE = 'tupu-heading-cone-dark'
 
 // En la latitud de Lima
 const METERS_PER_PIXEL_AT_ZOOM_0 = 153_054
@@ -35,6 +36,10 @@ type RiderPuckProps = {
 }
 
 export function RiderPuck({ point, headingDegrees, accuracyM }: RiderPuckProps) {
+  const isDark = useColorScheme() === 'dark'
+  const rider = useColor('map-rider')
+  const halo = useColor('map-ground')
+
   const data = useMemo(
     () => ({
       type: 'Feature' as const,
@@ -46,7 +51,7 @@ export function RiderPuck({ point, headingDegrees, accuracyM }: RiderPuckProps) 
 
   return (
     <>
-      <Images images={{ [CONE_IMAGE]: coneIcon }} />
+      <Images images={{ [CONE_IMAGE]: coneIcon, [DARK_CONE_IMAGE]: darkConeIcon }} />
 
       <GeoJSONSource id={RIDER_SOURCE} data={data}>
         {accuracyM === null ? null : (
@@ -55,7 +60,7 @@ export function RiderPuck({ point, headingDegrees, accuracyM }: RiderPuckProps) 
             type="circle"
             source={RIDER_SOURCE}
             paint={{
-              'circle-color': RIDER_COLOR,
+              'circle-color': rider,
               'circle-opacity': 0.12,
               'circle-pitch-alignment': 'map',
               'circle-radius': accuracyRadius(accuracyM),
@@ -69,7 +74,7 @@ export function RiderPuck({ point, headingDegrees, accuracyM }: RiderPuckProps) 
             type="symbol"
             source={RIDER_SOURCE}
             layout={{
-              'icon-image': CONE_IMAGE,
+              'icon-image': isDark ? DARK_CONE_IMAGE : CONE_IMAGE,
               'icon-allow-overlap': true,
               'icon-ignore-placement': true,
               'icon-pitch-alignment': 'map',
@@ -86,7 +91,7 @@ export function RiderPuck({ point, headingDegrees, accuracyM }: RiderPuckProps) 
           source={RIDER_SOURCE}
           paint={{
             'circle-radius': 8,
-            'circle-color': '#FFFFFF',
+            'circle-color': halo,
             'circle-pitch-alignment': 'map',
           }}
         />
@@ -97,7 +102,7 @@ export function RiderPuck({ point, headingDegrees, accuracyM }: RiderPuckProps) 
           source={RIDER_SOURCE}
           paint={{
             'circle-radius': 5.5,
-            'circle-color': RIDER_COLOR,
+            'circle-color': rider,
             'circle-pitch-alignment': 'map',
           }}
         />

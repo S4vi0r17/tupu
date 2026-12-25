@@ -14,7 +14,8 @@ Muestran la meta, no lo que ya hace la app. Lo que la app garantiza está en
 ## Color
 
 Tres capas: el material (`grana-600`), su papel (`primary`) y la pieza que lo usa. Las pantallas usan
-solo papeles, nunca un material ni un color suelto.
+solo papeles, nunca un material ni un color suelto. Los valores viven en `apps/mobile/global.css`;
+MapLibre los pide con `useColor`.
 
 - `primary`, granate, es la acción: la flecha, la ruta y un solo botón por pantalla.
 - No hay rojo de error. Un aviso lleva `accent`, un signo y texto.

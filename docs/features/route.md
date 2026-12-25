@@ -38,7 +38,7 @@ Se elige un destino en el mapa o pegando coordenadas, y la app dibuja la ruta (0
 
 | Regla | Por qué | Se comprueba |
 |---|---|---|
-| Con ruta: el trazado en violeta, `3,4 km · 13 min` y «Quitar ruta» | | Los textos, prueba; el resto, sin verificar |
+| Con ruta: el trazado en granate, `3,4 km · 13 min` y «Quitar ruta» | | Los textos, prueba; el resto, sin verificar |
 | Al llegar la ruta, la cámara pasa a `free` y la encuadra | Para verla entera antes de salir | Sin verificar |
 | Con 422: «No hay ruta en bici hasta ahí», sin reintentar | | Sin verificar |
 | Con 503, sin señal o con una respuesta fuera del contrato: tres reintentos, y después el aviso con «Reintentar» | | Sin verificar |

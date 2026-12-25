@@ -1,10 +1,11 @@
 import { formatDistance, formatDuration, type Point } from '@tupu/geo'
 import { type ReactNode, useState } from 'react'
-import { Pressable, Text, TextInput, View } from 'react-native'
+import { Keyboard, Pressable, TextInput, View } from 'react-native'
+import { useColor } from '../lib/colors.ts'
 import { parseCoordinates } from '../lib/coordinates.ts'
-import { ROUTE_COLOR } from '../lib/map.ts'
 import type { RoutePlan } from '../lib/route.ts'
 import { useRouteEndpoints } from '../lib/route-endpoints.ts'
+import { Text } from './text.tsx'
 
 type ActionProps = {
   label: string
@@ -17,26 +18,36 @@ function Action({ label, onPress, primary = false }: ActionProps) {
     <Pressable
       accessibilityRole="button"
       onPress={onPress}
-      className="rounded-full bg-neutral-800 px-4 py-2.5"
-      style={primary ? { backgroundColor: ROUTE_COLOR } : undefined}
+      className={`min-h-12 justify-center rounded-md px-4 ${primary ? 'bg-primary' : 'bg-muted'}`}
     >
-      <Text className="text-[13px] font-medium text-neutral-100">{label}</Text>
+      <Text
+        className={`text-[17px] font-semibold ${primary ? 'text-primary-foreground' : 'text-foreground'}`}
+      >
+        {label}
+      </Text>
     </Pressable>
   )
 }
 
 function Card({ children }: { children: ReactNode }) {
-  return <View className="gap-3 rounded-2xl bg-neutral-950/90 px-4 py-3">{children}</View>
+  return <View className="gap-3 rounded-md border border-border bg-card px-4 py-3">{children}</View>
 }
 
 function Message({ children }: { children: ReactNode }) {
-  return <Text className="text-[13px] leading-5 text-neutral-200">{children}</Text>
+  return <Text className="text-[16px] leading-6 text-foreground">{children}</Text>
 }
 
 function CoordinatesForm({ onDone }: { onDone: () => void }) {
   const setDestination = useRouteEndpoints((state) => state.setDestination)
+  const placeholderColor = useColor('muted-foreground')
   const [text, setText] = useState('')
   const [isInvalid, setIsInvalid] = useState(false)
+
+  const close = () => {
+    // Android lo deja abierto aunque el campo ya no esté
+    Keyboard.dismiss()
+    onDone()
+  }
 
   const submit = () => {
     const point = parseCoordinates(text)
@@ -45,7 +56,7 @@ function CoordinatesForm({ onDone }: { onDone: () => void }) {
       return
     }
     setDestination(point)
-    onDone()
+    close()
   }
 
   return (
@@ -59,18 +70,18 @@ function CoordinatesForm({ onDone }: { onDone: () => void }) {
         }}
         onSubmitEditing={submit}
         placeholder="-12.1211, -77.0301"
-        placeholderTextColor="#737373"
+        placeholderTextColor={placeholderColor}
         keyboardType="numbers-and-punctuation"
         returnKeyType="go"
-        className="rounded-xl bg-neutral-800 px-3 py-2.5 text-[15px] text-neutral-100"
+        className="min-h-12 rounded-md border border-input bg-background pr-3 pl-3 font-sans text-[16px] text-foreground"
       />
       {isInvalid ? (
-        <Text className="text-[12px] leading-4 text-amber-400">
+        <Text className="text-[15px] leading-5 text-foreground">
           No se entiende. Pega latitud y longitud de un punto en Perú, como las copia Google Maps.
         </Text>
       ) : null}
       <View className="flex-row justify-end gap-2">
-        <Action label="Cancelar" onPress={onDone} />
+        <Action label="Cancelar" onPress={close} />
         <Action label="Ir ahí" onPress={submit} primary />
       </View>
     </Card>
@@ -148,7 +159,7 @@ export function RoutePanel({ plan, pending, onPendingDone, isLocationDenied }: R
   return (
     <Card>
       {plan.status === 'ready' ? (
-        <Text className="text-[17px] font-semibold text-neutral-100">
+        <Text className="text-[20px] font-bold text-foreground">
           {formatDistance(plan.distanceM)} · {formatDuration(plan.durationS)}
         </Text>
       ) : (

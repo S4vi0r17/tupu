@@ -6,20 +6,22 @@ import {
   type ViewStateChangeEvent,
 } from '@maplibre/maplibre-react-native'
 import type { Point } from '@tupu/geo'
-import { useEffect, useRef, useState } from 'react'
-import { type NativeSyntheticEvent, StyleSheet, Text, View } from 'react-native'
-import { SafeAreaView } from 'react-native-safe-area-context'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { KeyboardAvoidingView, type NativeSyntheticEvent, StyleSheet, View } from 'react-native'
 import { CameraModeButton } from '../components/camera-mode-button.tsx'
 import { CyclewayLayers } from '../components/cycleway-layers.tsx'
 import { MapLegend } from '../components/map-legend.tsx'
 import { RiderPuck } from '../components/rider-puck.tsx'
 import { RouteLayers } from '../components/route-layers.tsx'
 import { RoutePanel } from '../components/route-panel.tsx'
+import { Text } from '../components/text.tsx'
 import { useFollowCamera } from '../lib/camera.ts'
+import { useColor } from '../lib/colors.ts'
 import { useCycleways } from '../lib/cycleways.ts'
 import { useHeading } from '../lib/heading.ts'
 import { useCurrentLocation } from '../lib/location.ts'
-import { LIMA_CENTER, MAP_STYLE_URL } from '../lib/map.ts'
+import { LIMA_CENTER } from '../lib/map.ts'
+import { mapStyle } from '../lib/map-style.ts'
 import { useRoutePlan } from '../lib/route.ts'
 import { useRouteEndpoints } from '../lib/route-endpoints.ts'
 import { useVoice } from '../lib/voice.ts'
@@ -49,7 +51,21 @@ function noticeFor({
   return null
 }
 
+function useBaseMap() {
+  const ground = useColor('map-ground')
+  const road = useColor('map-road')
+  const park = useColor('map-park')
+  const water = useColor('map-water')
+  const label = useColor('muted-foreground')
+
+  return useMemo(
+    () => mapStyle({ ground, road, park, water, label }),
+    [ground, road, park, water, label],
+  )
+}
+
 export default function MapScreen() {
+  const baseMap = useBaseMap()
   const { collection, isError } = useCycleways()
 
   const { permission, point, accuracyM } = useCurrentLocation()
@@ -95,7 +111,7 @@ export default function MapScreen() {
     <View className="flex-1">
       <MapView
         style={StyleSheet.absoluteFill}
-        mapStyle={MAP_STYLE_URL}
+        mapStyle={baseMap}
         attribution
         logo={false}
         onRegionWillChange={onRegionWillChange}
@@ -115,30 +131,38 @@ export default function MapScreen() {
         {point ? <RiderPuck point={point} headingDegrees={degrees} accuracyM={accuracyM} /> : null}
       </MapView>
 
-      <SafeAreaView className="absolute inset-x-0 top-0" pointerEvents="none">
+      <View className="absolute inset-x-0 top-0 pt-safe" pointerEvents="none">
         <MapLegend />
-      </SafeAreaView>
+      </View>
 
-      <SafeAreaView className="absolute inset-x-0 bottom-0" pointerEvents="box-none">
-        <View className="m-3.5 gap-2.5">
-          {notice ? (
-            <View className="rounded-2xl bg-neutral-950/90 px-4 py-3" pointerEvents="none">
-              <Text className="text-[12px] leading-4 text-neutral-300">{notice}</Text>
+      <KeyboardAvoidingView
+        behavior="padding"
+        className="absolute inset-x-0 bottom-0"
+        pointerEvents="box-none"
+      >
+        <View className="pb-safe" pointerEvents="box-none">
+          <View className="m-3.5 gap-2.5" pointerEvents="box-none">
+            {notice ? (
+              <View className="rounded-md bg-accent px-4 py-3" pointerEvents="none">
+                <Text className="text-[15px] leading-5 font-semibold text-accent-foreground">
+                  {notice}
+                </Text>
+              </View>
+            ) : null}
+
+            <View className="self-end">
+              <CameraModeButton mode={mode} onPress={cycleMode} />
             </View>
-          ) : null}
 
-          <View className="self-end">
-            <CameraModeButton mode={mode} onPress={cycleMode} />
+            <RoutePanel
+              plan={plan}
+              pending={pending}
+              onPendingDone={() => setPending(null)}
+              isLocationDenied={permission === 'denied'}
+            />
           </View>
-
-          <RoutePanel
-            plan={plan}
-            pending={pending}
-            onPendingDone={() => setPending(null)}
-            isLocationDenied={permission === 'denied'}
-          />
         </View>
-      </SafeAreaView>
+      </KeyboardAvoidingView>
     </View>
   )
 }

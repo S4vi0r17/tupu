@@ -10,7 +10,45 @@
     "android": {
       "package": "pe.tupu.app"
     },
-    "plugins": ["expo-router", "@maplibre/maplibre-react-native"],
+    "plugins": [
+      "expo-router",
+      "@maplibre/maplibre-react-native",
+      [
+        "expo-font",
+        {
+          "android": {
+            "fonts": [
+              {
+                "fontFamily": "Saira",
+                "fontDefinitions": [
+                  {
+                    "path": "./assets/fonts/Saira_400Regular.ttf",
+                    "weight": 400
+                  },
+                  {
+                    "path": "./assets/fonts/Saira_600SemiBold.ttf",
+                    "weight": 600
+                  },
+                  {
+                    "path": "./assets/fonts/Saira_700Bold.ttf",
+                    "weight": 700
+                  }
+                ]
+              },
+              {
+                "fontFamily": "Saira Condensed",
+                "fontDefinitions": [
+                  {
+                    "path": "./assets/fonts/SairaCondensed_700Bold.ttf",
+                    "weight": 700
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    ],
     "experiments": {
       "typedRoutes": true
     }

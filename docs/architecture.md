@@ -64,13 +64,17 @@ Cada corrida deja en `osm_imports` la fecha del extracto y cuántos tramos entra
 
 | `kind` | Qué es | Cómo se dibuja |
 |---|---|---|
-| `track` | Vía propia, separada del tráfico | Verde continuo con halo blanco |
-| `lane` | Carril pintado en la calzada | Verde punteado, más fino |
-| `shared` | Asfalto compartido con autos | Ámbar punteado |
+| `track` | Vía propia, separada del tráfico | Turquesa continuo con borde |
+| `lane` | Carril pintado en la calzada | Turquesa punteado, más fino |
+| `shared` | Asfalto compartido con autos | Ocre punteado |
 
 ## El mapa
 
-El fondo son tiles de OpenFreeMap, una URL en `MAP_STYLE_URL` (0016). La red ciclista va encima,
+El fondo son tiles de OpenFreeMap (0016) con estilo propio, claro y oscuro: `mapStyle` (0047). Los
+colores salen de `global.css`, como los del resto de la app; `useColor` se los pasa a MapLibre, que
+no entiende clases. El estilo deja fuera comercios, edificios y flechas de sentido.
+
+La red ciclista va encima,
 desde el API: el tile no distingue carriles pintados y en el Centro traía 4 tramos donde PostGIS
 tiene 128 (0038).
 
@@ -143,7 +147,7 @@ Inicio y destino viven en un store de Zustand, `useRouteEndpoints`, para que la 
 después. La ruta es una consulta de TanStack Query: la polilínea se decodifica dentro, así una
 mal formada es un error de la consulta y no tumba la pantalla. «No hay ruta» no se reintenta.
 
-Cuando llega, la cámara pasa a `free` y encuadra el trazado. Va en violeta, debajo del ciclista.
+Cuando llega, la cámara pasa a `free` y encuadra el trazado. Va en granate, debajo del ciclista.
 Qué ve el usuario en cada respuesta, en [`features/route.md`](features/route.md).
 
 ## La voz

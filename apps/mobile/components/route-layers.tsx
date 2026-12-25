@@ -1,12 +1,13 @@
 import { GeoJSONSource, Layer } from '@maplibre/maplibre-react-native'
 import type { Point } from '@tupu/geo'
 import { useMemo } from 'react'
-import { CASING_COLOR, ROUTE_COLOR, ROUTE_HALO_WIDTH, ROUTE_WIDTH } from '../lib/map.ts'
+import { useColor } from '../lib/colors.ts'
+import { ROUTE_HALO_WIDTH, ROUTE_WIDTH } from '../lib/map.ts'
+import { FIRST_LABEL_LAYER } from '../lib/map-style.ts'
 import type { RoutePlan } from '../lib/route.ts'
 
 const ROUTE_SOURCE = 'tupu-route'
 const ENDPOINTS_SOURCE = 'tupu-route-endpoints'
-const INK_COLOR = '#0A0A0A'
 
 type Role = 'start' | 'destination' | 'pending'
 
@@ -27,6 +28,10 @@ type RouteLayersProps = {
 }
 
 export function RouteLayers({ plan, start, destination, pending }: RouteLayersProps) {
+  const route = useColor('map-route')
+  const casing = useColor('map-ground')
+  const ink = useColor('foreground')
+
   const endpoints = useMemo(() => {
     const marks: [Role, Point | null][] = [
       ['start', start],
@@ -45,17 +50,19 @@ export function RouteLayers({ plan, start, destination, pending }: RouteLayersPr
         <GeoJSONSource id={ROUTE_SOURCE} data={plan.line}>
           <Layer
             id="tupu-route-halo"
+            beforeId={FIRST_LABEL_LAYER}
             type="line"
             source={ROUTE_SOURCE}
             layout={{ 'line-cap': 'round', 'line-join': 'round' }}
-            paint={{ 'line-color': CASING_COLOR, 'line-width': ROUTE_HALO_WIDTH }}
+            paint={{ 'line-color': casing, 'line-width': ROUTE_HALO_WIDTH }}
           />
           <Layer
             id="tupu-route-line"
+            beforeId={FIRST_LABEL_LAYER}
             type="line"
             source={ROUTE_SOURCE}
             layout={{ 'line-cap': 'round', 'line-join': 'round' }}
-            paint={{ 'line-color': ROUTE_COLOR, 'line-width': ROUTE_WIDTH }}
+            paint={{ 'line-color': route, 'line-width': ROUTE_WIDTH }}
           />
         </GeoJSONSource>
       ) : null}
@@ -67,17 +74,9 @@ export function RouteLayers({ plan, start, destination, pending }: RouteLayersPr
           source={ENDPOINTS_SOURCE}
           paint={{
             'circle-radius': ['match', ['get', 'role'], 'pending', 6, 7],
-            'circle-color': [
-              'match',
-              ['get', 'role'],
-              'start',
-              CASING_COLOR,
-              'destination',
-              ROUTE_COLOR,
-              INK_COLOR,
-            ],
+            'circle-color': ['match', ['get', 'role'], 'start', casing, 'destination', route, ink],
             'circle-stroke-width': 3,
-            'circle-stroke-color': ['match', ['get', 'role'], 'start', ROUTE_COLOR, CASING_COLOR],
+            'circle-stroke-color': ['match', ['get', 'role'], 'start', route, casing],
             'circle-pitch-alignment': 'map',
           }}
         />

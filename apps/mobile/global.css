@@ -1,2 +1,110 @@
 @import "tailwindcss";
 @import "nativewind/theme";
+
+/* Materiales: solo se usan en este archivo (0047) */
+:root {
+  --algodon-0: oklch(0.99 0.005 85);
+  --algodon-50: oklch(0.98 0.01 85);
+  --algodon-100: oklch(0.92 0.018 85);
+  --algodon-300: oklch(0.82 0.02 85);
+  --anil-300: oklch(0.77 0.03 285);
+  --anil-400: oklch(0.62 0.04 285);
+  --anil-500: oklch(0.57 0.045 285);
+  --anil-600: oklch(0.45 0.05 285);
+  --anil-650: oklch(0.36 0.04 285);
+  --anil-700: oklch(0.34 0.045 285);
+  --anil-800: oklch(0.24 0.06 285);
+  --anil-900: oklch(0.22 0.04 285);
+  --anil-950: oklch(0.18 0.035 285);
+  --grana-400: oklch(0.71 0.17 12);
+  --grana-600: oklch(0.43 0.16 12);
+  --grana-950: oklch(0.17 0.05 10);
+  --molle-400: oklch(0.75 0.11 190);
+  --molle-600: oklch(0.5 0.1 190);
+  --maiz-300: oklch(0.82 0.14 82);
+  --maiz-400: oklch(0.78 0.14 80);
+  --maiz-700: oklch(0.53 0.11 65);
+  --cielo-300: oklch(0.75 0.12 255);
+  --cielo-600: oklch(0.45 0.17 268);
+  --parque-100: oklch(0.86 0.04 130);
+  --parque-900: oklch(0.28 0.04 170);
+  --mar-100: oklch(0.85 0.035 230);
+  --mar-900: oklch(0.27 0.05 245);
+}
+
+:root {
+  --background: var(--algodon-100);
+  --foreground: var(--anil-800);
+  --card: var(--algodon-50);
+  --muted: var(--algodon-100);
+  --muted-foreground: var(--anil-600);
+  --primary: var(--grana-600);
+  --primary-foreground: var(--algodon-50);
+  --accent: var(--maiz-400);
+  --accent-foreground: var(--anil-800);
+  --border: var(--algodon-300);
+  --input: var(--anil-500);
+  --map-ground: var(--algodon-100);
+  --map-road: var(--algodon-0);
+  --map-park: var(--parque-100);
+  --map-water: var(--mar-100);
+  --map-cycleway: var(--molle-600);
+  --map-shared: var(--maiz-700);
+  --map-route: var(--grana-600);
+  --map-done: var(--anil-600);
+  --map-rider: var(--cielo-600);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: var(--anil-900);
+    --foreground: var(--algodon-100);
+    --card: var(--anil-950);
+    --muted: var(--anil-700);
+    --muted-foreground: var(--anil-300);
+    --primary: var(--grana-400);
+    --primary-foreground: var(--grana-950);
+    --accent: var(--maiz-300);
+    --accent-foreground: var(--anil-950);
+    --border: var(--anil-650);
+    --input: var(--anil-400);
+    --map-ground: var(--anil-900);
+    --map-road: var(--anil-700);
+    --map-park: var(--parque-900);
+    --map-water: var(--mar-900);
+    --map-cycleway: var(--molle-400);
+    --map-shared: var(--maiz-400);
+    --map-route: var(--grana-400);
+    --map-done: var(--anil-300);
+    --map-rider: var(--cielo-300);
+  }
+}
+
+/* `inline`: sin él, la letra del tema de NativeWind en Android pisa la nuestra */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-map-ground: var(--map-ground);
+  --color-map-road: var(--map-road);
+  --color-map-park: var(--map-park);
+  --color-map-water: var(--map-water);
+  --color-map-cycleway: var(--map-cycleway);
+  --color-map-shared: var(--map-shared);
+  --color-map-route: var(--map-route);
+  --color-map-done: var(--map-done);
+  --color-map-rider: var(--map-rider);
+  --font-sans: "Saira";
+  --font-number: "Saira Condensed";
+  --radius-md: 4px;
+  /* En rem, NativeWind lo cuenta sobre 14 y un botón de 48 sale de 42 */
+  --spacing: 4px;
+}
