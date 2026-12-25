@@ -10,8 +10,8 @@ COPY apps/mobile/package.json apps/mobile/
 COPY packages/contracts/package.json packages/contracts/
 COPY packages/geo/package.json packages/geo/
 
-# --filter deja fuera las dependencias del móvil
-RUN bun install --frozen-lockfile --filter '@tupu/api'
+# Sin --omit peer, drizzle-orm arrastra expo-sqlite y con él todo Expo
+RUN bun install --frozen-lockfile --filter '@tupu/api' --omit peer
 
 COPY packages packages
 COPY apps/api apps/api
