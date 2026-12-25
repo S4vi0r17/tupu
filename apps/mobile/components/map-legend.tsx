@@ -1,30 +1,30 @@
 import { View } from 'react-native'
 import { Button } from './button.tsx'
-import { LaneLine, SharedLine, TrackLine } from './cycleway-lines.tsx'
+import { CyclewayLegend } from './cycleway-legend.tsx'
 import { Panel } from './panel.tsx'
+import { RouteLegend } from './route-legend.tsx'
 import { Text } from './text.tsx'
 
-const KINDS = [
-  { Line: TrackLine, name: 'Vía propia', meaning: 'Separada de los autos' },
-  { Line: LaneLine, name: 'Carril pintado', meaning: 'Solo una línea en la pista' },
-  { Line: SharedLine, name: 'Compartida', meaning: 'Vas con los autos' },
-]
+export function MapLegend({ hasRoute, onClose }: { hasRoute: boolean; onClose: () => void }) {
+  const close = <Button label="Cerrar" onPress={onClose} />
 
-export function MapLegend({ onClose }: { onClose: () => void }) {
+  if (!hasRoute) {
+    return (
+      <Panel title="Tipos de ciclovía">
+        <CyclewayLegend />
+        {close}
+      </Panel>
+    )
+  }
+
   return (
-    <Panel title="Tipos de ciclovía">
-      {KINDS.map(({ Line, name, meaning }) => (
-        <View key={name} className="flex-row items-center gap-3">
-          <Line />
-          <View>
-            <Text variant="field">{name}</Text>
-            <Text variant="help" tone="muted">
-              {meaning}
-            </Text>
-          </View>
-        </View>
-      ))}
-      <Button label="Cerrar" onPress={onClose} />
+    <Panel title="Tu ruta" hint="En el mapa y en la franja.">
+      <RouteLegend />
+      <View className="gap-3 border-t border-border pt-3">
+        <Text variant="title">Tipos de ciclovía</Text>
+        <CyclewayLegend />
+      </View>
+      {close}
     </Panel>
   )
 }

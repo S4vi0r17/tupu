@@ -5,7 +5,7 @@ import { Text } from './text.tsx'
 
 export function RideFigures({ ride }: { ride: SavedRide }) {
   return (
-    <View className="flex-row items-end justify-between">
+    <View className="flex-row flex-wrap items-end justify-between gap-x-3">
       <Text variant="distance">{formatDistance(ride.distanceM)}</Text>
       <Text variant="label">{formatDuration(rideDurationS(ride))}</Text>
     </View>

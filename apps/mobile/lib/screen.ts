@@ -26,10 +26,10 @@ export function previousScreen(screen: Screen, hasDestination: boolean): Screen 
   switch (screen) {
     case 'home':
       return null
-    case 'legend':
     case 'preview':
     case 'arrived':
       return 'home'
+    case 'legend':
     case 'destination':
       return hasDestination ? 'preview' : 'home'
     case 'pick-destination':

@@ -20,6 +20,10 @@ it('cambiar el destino de una ruta y arrepentirse vuelve a la vista previa', () 
   expect(previousScreen('destination', true)).toBe('preview')
 })
 
+it('la leyenda abierta desde la vista previa vuelve a ella', () => {
+  expect(previousScreen('legend', true)).toBe('preview')
+})
+
 it('atrás pedaleando pregunta si terminar, y otra vez sigue el paseo', () => {
   expect(previousScreen('riding', true)).toBe('ending')
   expect(previousScreen('ending', true)).toBe('riding')

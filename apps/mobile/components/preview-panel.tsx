@@ -13,6 +13,7 @@ type PreviewPanelProps = {
   plan: RoutePlan
   isLocationDenied: boolean
   onStart: () => void
+  onOpenLegend: () => void
   onPickStart: () => void
   onPickDestination: () => void
   onQuit: () => void
@@ -22,6 +23,7 @@ export function PreviewPanel({
   plan,
   isLocationDenied,
   onStart,
+  onOpenLegend,
   onPickStart,
   onPickDestination,
   onQuit,
@@ -77,7 +79,7 @@ export function PreviewPanel({
             <Text variant="label">{formatDistance(plan.distanceM)}</Text>
           </View>
           {plan.elevationM.length > 1 ? <Relief elevationM={plan.elevationM} /> : null}
-          <WayStrip ways={plan.ways} />
+          <WayStrip ways={plan.ways} onPress={onOpenLegend} />
           <Button label="Empezar" onPress={onStart} variant="primary" />
           {quit}
         </Panel>

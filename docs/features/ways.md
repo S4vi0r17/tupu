@@ -22,6 +22,7 @@ El tipo de vía de cada tramo: ciclovía, carril pintado, entre autos o con peat
 | A 300 m o menos del cambio dice qué viene: «En 80 m, entre autos». Más lejos, cuánto falta: «2,4 km más así» | El largo lo dice la voz: aquí alargaría la frase | Prueba |
 | Si lo que viene es entre autos, lleva el signo «!» | | Emulador, 2026-12-25 |
 | La vista previa trae una franja con el viaje en orden y «90 % por ciclovía, 8 % entre autos (790 m)» | Se decide antes de salir | El texto, prueba; la franja, emulador, 2026-12-25 |
+| Tocar la franja abre la leyenda: qué significan la línea lisa, las rayas, los puntos y cada color, y debajo los tipos de ciclovía. «Atrás» vuelve a la vista previa | La duda nace ahí | «Atrás», prueba; la pantalla, emulador, 2026-12-25 |
 
 ## Lo que dice la voz
 

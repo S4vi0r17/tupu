@@ -17,7 +17,7 @@ Actualizado el 2026-12-25.
 | Grabación del recorrido | Hecho con la pantalla encendida ([rides.md](features/rides.md)); falta la calle |
 | Pantalla que no se apaga sola | Hecho; falta la calle |
 | Brújula y cámara que te sigue | Hecho y probado en la calle el 2026-09-10 (0025, 0039). El giro al pedalear cambió (0049) |
-| Icono, arranque y animaciones | Hecho y probado en el emulador ([design.md](conventions/design.md), 0053, 0054); falta el teléfono |
+| Icono, arranque y animaciones | Hecho y probado en el emulador ([design.md](conventions/design.md), 0053, 0054). El arranque, probado en el teléfono; falta lo demás |
 | Servidor | Desarrollo y producción desplegados en Dokploy (0042, [infra](../infra/README.md)) |
 
 ## En curso
@@ -37,15 +37,7 @@ Próximo paso, en este orden:
      sin verificar);
    - las animaciones van fluidas en el teléfono, sobre todo la ruta que se traza (0053).
 2. **Corregir lo que falle** en esa salida, si algo falla.
-3. **Terminar el diseño en la app.** Está dibujado en [system.html](design/system.html) y
-   [flows.html](design/flows.html), y falta en el código:
-   - la leyenda de la ruta: línea lisa, rayas entre autos y puntos con peatones. La de hoy solo explica
-     la red ciclista. Decidir si van en la misma y cómo se abre desde la vista previa;
-   - «Mis rutas»: el mapa de cada recorrido sale al tocarlo, y nada en la lista lo indica. Propuesta: el
-     trazo en pequeño dentro de cada tarjeta, dibujado sin cargar un mapa por fila.
-
-   Todo con los papeles de color de `design.md` y las medidas de 0052.
-4. **Voz y grabación con la pantalla apagada** (0015, 0050).
+3. **Voz y grabación con la pantalla apagada** (0015, 0050).
 
 El API de desarrollo ya tiene lo que la app pide. El APK del 2026-12-25 apunta a él.
 

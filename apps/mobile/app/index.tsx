@@ -198,7 +198,9 @@ export default function MapScreen() {
           />
         ) : null}
 
-        {screen === 'legend' ? <MapLegend onClose={goBack} /> : null}
+        {screen === 'legend' ? (
+          <MapLegend hasRoute={destination !== null} onClose={goBack} />
+        ) : null}
 
         {screen === 'destination' ? (
           <DestinationPanel
@@ -234,6 +236,7 @@ export default function MapScreen() {
             plan={plan}
             isLocationDenied={permission === 'denied'}
             onStart={startRide}
+            onOpenLegend={() => setScreen('legend')}
             onPickStart={() => pickOnMap('pick-start')}
             onPickDestination={() => pickOnMap('pick-destination')}
             onQuit={goHome}
