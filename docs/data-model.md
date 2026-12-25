@@ -119,7 +119,12 @@ type RoutePlanResponse = {
   distanceM: number
   durationS: number
   shape: string  // polilínea, precisión 6
-  maneuvers: { shapeIndex: number; alert: string | null; instruction: string }[]
+  maneuvers: {
+    sign: 'straight' | 'left' | 'right' | 'slight-left' | 'slight-right' | 'roundabout' | 'arrival'
+    shapeIndex: number
+    alert: string | null
+    instruction: string
+  }[]
 }
 ```
 

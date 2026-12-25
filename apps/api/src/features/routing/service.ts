@@ -1,4 +1,4 @@
-import type { Maneuver, RoutePlanRequest, RoutePlanResponse } from '@tupu/contracts'
+import type { Maneuver, RoutePlanRequest, RoutePlanResponse, Sign } from '@tupu/contracts'
 import { z } from 'zod'
 import { config } from '../../shared/config.ts'
 import { NoRouteError, UpstreamError } from '../../shared/errors.ts'
@@ -15,9 +15,35 @@ const BICYCLE_COSTING_OPTIONS = {
 // Más de 500 km (154), sin calle cerca (170-172), sin camino (442, 443); otro código es bug nuestro
 const NO_ROUTE_ERROR_CODES = new Set([154, 170, 171, 172, 442, 443])
 
+// Los tipos de Valhalla que no están, como seguir o salir, son «derecho»
+const SIGNS: Record<number, Sign> = {
+  4: 'arrival',
+  5: 'arrival',
+  6: 'arrival',
+  9: 'slight-right',
+  10: 'right',
+  11: 'right',
+  12: 'right',
+  13: 'left',
+  14: 'left',
+  15: 'left',
+  16: 'slight-left',
+  18: 'slight-right',
+  19: 'slight-left',
+  20: 'slight-right',
+  21: 'slight-left',
+  23: 'slight-right',
+  24: 'slight-left',
+  26: 'roundabout',
+  27: 'roundabout',
+  37: 'slight-right',
+  38: 'slight-left',
+}
+
 const valhallaErrorSchema = z.object({ error_code: z.number() })
 
 const valhallaManeuverSchema = z.object({
+  type: z.number(),
   begin_shape_index: z.number(),
   verbal_transition_alert_instruction: z.string().min(1).optional(),
   verbal_pre_transition_instruction: z.string().min(1),
@@ -41,6 +67,7 @@ function isNoRoute(body: unknown): boolean {
 
 function toManeuver(maneuver: z.infer<typeof valhallaManeuverSchema>): Maneuver {
   return {
+    sign: SIGNS[maneuver.type] ?? 'straight',
     shapeIndex: maneuver.begin_shape_index,
     alert: maneuver.verbal_transition_alert_instruction ?? null,
     instruction: maneuver.verbal_pre_transition_instruction,

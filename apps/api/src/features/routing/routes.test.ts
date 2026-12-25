@@ -5,12 +5,14 @@ const MIRAFLORES = { lat: -12.1211, lng: -77.0301 }
 const SAN_ISIDRO = { lat: -12.0977, lng: -77.0365 }
 
 const DEPARTURE = {
+  type: 2,
   begin_shape_index: 0,
   instruction: 'Vaya en bicicleta hacia el sureste.',
   verbal_pre_transition_instruction:
     'Vaya en bicicleta hacia el sureste. Después Llegará a su destino.',
 }
 const ARRIVAL = {
+  type: 6,
   begin_shape_index: 1,
   instruction: 'Ha llegado a su destino.',
   verbal_transition_alert_instruction: 'Llegará a su destino.',
@@ -73,17 +75,32 @@ describe('POST /v1/routing/plan', () => {
       shape: '~~xbVxkp|qC|AmD',
       maneuvers: [
         {
+          sign: 'straight',
           shapeIndex: 0,
           alert: null,
           instruction: 'Vaya en bicicleta hacia el sureste. Después Llegará a su destino.',
         },
         {
+          sign: 'arrival',
           shapeIndex: 1,
           alert: 'Llegará a su destino.',
           instruction: 'Ha llegado a su destino.',
         },
       ],
     })
+  })
+
+  it.each([
+    [9, 'slight-right'],
+    [10, 'right'],
+    [15, 'left'],
+    [24, 'slight-left'],
+    [26, 'roundabout'],
+    [8, 'straight'],
+  ])('la maniobra %d de Valhalla lleva la señal «%s»', async (type, sign) => {
+    const leg = { ...LEG, maneuvers: [{ ...ARRIVAL, type }] }
+    respond = () => Response.json({ trip: { ...TRIP, legs: [leg] } })
+    expect(await (await plan(ROUTE)).json()).toMatchObject({ maneuvers: [{ sign }] })
   })
 
   it('pide las frases en español', async () => {
