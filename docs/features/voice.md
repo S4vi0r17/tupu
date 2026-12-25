@@ -7,6 +7,7 @@ con la app abierta y la pantalla encendida; con la pantalla apagada, todavía no
 
 | Campo | Qué es |
 |---|---|
+| `sign` | La flecha que se dibuja ([riding.md](riding.md)) |
 | `shapeIndex` | El punto de `shape`, ya decodificado, donde ocurre |
 | `alert` | La frase para avisar antes de llegar |
 | `instruction` | La frase para el momento del giro |

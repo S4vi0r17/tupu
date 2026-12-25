@@ -13,6 +13,7 @@ Actualizado el 2026-12-25.
 | Voz en cada giro | Hecho en código con la app abierta ([voice.md](features/voice.md)). Falta probarla en la calle, la pantalla apagada y recalcular (0040) |
 | Grabación del recorrido | Por hacer (0013, 0015) |
 | Brújula y cámara que te sigue | Hecho y probado en la calle el 2026-09-10 (0025, 0039) |
+| Pantalla de pedaleo y llegada | Hecho y probado en el emulador ([riding.md](features/riding.md)); falta la calle |
 | Velocímetro | Por hacer (0040) |
 | Pantalla que no se apaga sola | Por hacer (0040) |
 | Servidor | Desarrollo y producción desplegados en Dokploy (0042, [infra](../infra/README.md)) |
@@ -24,12 +25,15 @@ Próximo paso, en este orden:
 1. **Probar en la calle** el APK contra desarrollo: si la voz se oye y avisa a tiempo (80 y 25 m), si el
    mapa se lee al sol, si el cono apunta bien. Anotar el resultado en cada regla de
    [`features/`](features/README.md).
-2. **La pantalla de pedaleo** ([flows.html](design/flows.html), 0047): la flecha tejida, la distancia al
-   giro, el avance, «Volver a mí», «Ver toda la ruta» y la llegada. Hoy ese paso solo muestra la
-   distancia, el tiempo y «Terminar». Antes hay que decidir el modo con el norte arriba (abajo).
+2. **Desplegar el API en desarrollo antes de instalar el APK nuevo**: la pantalla de pedaleo
+   ([riding.md](features/riding.md)) pide `sign` en cada maniobra. Después, probarla en la calle: si la
+   flecha vacía se distingue al sol y si el mapa que gira se lee.
 3. **Lo que falta en la vista previa**: el relieve y «90 % por ciclovía, 8 % entre autos». Piden que el
    API devuelva la altitud y el tipo de vía de cada tramo; Valhalla los sabe.
 4. La voz con la pantalla apagada (0040).
+5. Lo que falta de la pantalla de pedaleo ([flows.html](design/flows.html)): apagar lo ya recorrido en
+   el mapa, el número de salida dentro del óvalo, la pendiente y la flecha que se teje al cambiar de
+   giro.
 
 Producción sigue en la versión del 2026-10-16, sin `maneuvers`: la app de hoy no funciona contra ella.
 Cuando desarrollo pase la prueba de la calle, PR de `develop` a `main`
@@ -40,8 +44,6 @@ Cuando desarrollo pase la prueba de la calle, PR de `develop` a `main`
 - Licencia del repositorio.
 - Avisar los tramos entre autos y los óvalos ([street-cases.html](design/street-cases.html)). El API
   no dice el tipo de vía. En la ruta de Miraflores al Centro son unos 790 m de 9,3 km (2026-12-24).
-- Si al pedalear queda el modo con el norte arriba (0039): en el diseño, «Volver a mí» regresa siempre
-  al mapa que gira.
 - Mejorar las frases de Valhalla que suenan raro: «Incorpórese a Plaza 2 de Mayo y tome la salida 4.º».
 - Cada despliegue corta el API unos 10 segundos (medido el 2026-12-24). Mientras tanto responde 502 o 404.
 - Confirmar que el tupu medía el esfuerzo, como dice 0034, antes de contarlo en público: solo se
@@ -51,7 +53,7 @@ Cuando desarrollo pase la prueba de la calle, PR de `develop` a `main`
   ([cycleways.md](features/cycleways.md)). Arreglarlo pide correr `osm:update`.
 - Etiquetas del mapa horizontales cuando el mapa gira (0039).
 - La pantalla que explica el permiso de ubicación «siempre». Mal escrita, la gente lo niega (0015).
-- Detectar que el ciclista se salió de la ruta y recalcularla (0040).
+- Recalcular cuando el ciclista se sale de la ruta (0040). Hoy la pantalla solo lo avisa.
 - Fijar versiones de imagen: Valhalla usa `latest` (lo medido fue 3.8.3) y la imagen de
   `infra/osm` usa `oven/bun:1-debian`. Un `latest` puede cambiar el grafo sin aviso.
 

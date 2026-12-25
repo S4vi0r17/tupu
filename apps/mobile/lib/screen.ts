@@ -9,6 +9,8 @@ export type Screen =
   | 'pick-start'
   | 'riding'
   | 'ending'
+  | 'overview'
+  | 'arrived'
 
 /** A dónde lleva «Atrás» o «Cancelar»; `null` sale de la app. */
 export function previousScreen(screen: Screen, hasDestination: boolean): Screen | null {
@@ -17,6 +19,7 @@ export function previousScreen(screen: Screen, hasDestination: boolean): Screen 
       return null
     case 'legend':
     case 'preview':
+    case 'arrived':
       return 'home'
     case 'destination':
       return hasDestination ? 'preview' : 'home'
@@ -30,6 +33,7 @@ export function previousScreen(screen: Screen, hasDestination: boolean): Screen 
     case 'riding':
       return 'ending'
     case 'ending':
+    case 'overview':
       return 'riding'
   }
 }

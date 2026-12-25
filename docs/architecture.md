@@ -128,6 +128,9 @@ voz y la grabación necesitan la pantalla apagada. Por eso la app requiere Googl
 | `follow` | El ciclista | Norte arriba |
 | `follow-heading` | El ciclista | El de la brújula |
 
+El botón que los cicla está solo en el inicio; al pedalear se usa `follow-heading` y, si un dedo mueve
+el mapa, `free` (0049).
+
 `useFollowCamera` solo mueve la cámara si el punto cambió o el rumbo giró 3° o más. Sin umbral
 serían veinte animaciones por segundo.
 
@@ -155,8 +158,9 @@ Qué ve el usuario en cada respuesta, en [`features/route.md`](features/route.md
 
 ## La voz
 
-`lib/guide.ts` decide qué frase toca y `lib/voice.ts` la dice; la guía no conoce React ni el teléfono,
-así se prueba y se simula sola. Con cada posición ubica al ciclista sobre el trazado: primero cerca de
+`lib/guide.ts` decide qué frase toca y mide lo que falta; `lib/ride.ts` dice la frase y le pasa el
+avance a la pantalla, así las dos salen de la misma cuenta. La guía no conoce React ni el teléfono:
+se prueba y se simula sola. Con cada posición ubica al ciclista sobre el trazado: primero cerca de
 donde iba, y si no está, en el resto de la ruta. Cuándo habla, en
 [`features/voice.md`](features/voice.md).
 
@@ -191,7 +195,8 @@ Están puestos a ojo (0029). `use_hills` solo funciona si el grafo se construyó
 no, se ignora sin avisar.
 
 Cada maniobra viaja con dos frases de Valhalla, pedidas en `es-ES`: una para avisar antes y otra para
-el momento del giro ([`features/voice.md`](features/voice.md)). `shapeIndex` la ubica en el trazado.
+el momento del giro ([`features/voice.md`](features/voice.md)). `shapeIndex` la ubica en el trazado y `sign` dice qué flecha
+dibujar: el servicio reduce los tipos de Valhalla a siete.
 
 | Código | HTTP | Cuándo |
 |---|---|---|

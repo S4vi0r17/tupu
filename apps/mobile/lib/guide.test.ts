@@ -9,13 +9,20 @@ const north = (meters: number, eastM = 0) => ({
   lng: -77 + (eastM * METER) / Math.cos((12 * Math.PI) / 180),
 })
 
-const START = { shapeIndex: 0, alert: null, instruction: 'Vaya hacia el norte.' }
+const START = {
+  sign: 'straight' as const,
+  shapeIndex: 0,
+  alert: null,
+  instruction: 'Vaya hacia el norte.',
+}
 const LEFT = {
+  sign: 'left' as const,
   shapeIndex: 1,
   alert: 'Gire a la izquierda.',
   instruction: 'Gire a la izquierda. Después Gire a la derecha.',
 }
 const ARRIVAL = {
+  sign: 'arrival' as const,
   shapeIndex: 2,
   alert: 'Llegará a su destino.',
   instruction: 'Ha llegado a su destino.',
@@ -24,7 +31,7 @@ const ARRIVAL = {
 const PATH = [north(0), north(200), north(400)]
 
 function ride(guide: ReturnType<typeof createGuide>, meters: number[], eastM = 0) {
-  return meters.map((m) => guide.next(north(m, eastM))).filter((phrase) => phrase !== null)
+  return meters.map((m) => guide.next(north(m, eastM)).phrase).filter((phrase) => phrase !== null)
 }
 
 const every5m = (from: number, to: number) =>
@@ -80,7 +87,7 @@ it('un giro que quedó atrás no se dice tarde', () => {
 it('un «Continúe.» a secas no se dice', () => {
   const guide = createGuide(PATH, [
     START,
-    { shapeIndex: 1, alert: 'Continúe.', instruction: 'Continúe.' },
+    { sign: 'straight', shapeIndex: 1, alert: 'Continúe.', instruction: 'Continúe.' },
     ARRIVAL,
   ])
   expect(ride(guide, every5m(0, 300))).toEqual(['Vaya hacia el norte.'])
@@ -97,4 +104,38 @@ it('en una calle de ida y vuelta no salta a la vuelta', () => {
   const path = [north(0), north(300), north(0)]
   const guide = createGuide(path, [START, LEFT, ARRIVAL])
   expect(ride(guide, every5m(0, 100))).toEqual(['Vaya hacia el norte.'])
+})
+
+it('el giro sigue a la vista hasta pasarlo, aunque la voz ya lo haya dicho', () => {
+  const guide = createGuide(PATH, [START, LEFT, ARRIVAL])
+  ride(guide, every5m(0, 180))
+
+  const before = guide.next(north(190)).progress
+  expect(before?.turn).toEqual(LEFT)
+  expect(before?.turnInM).toBeCloseTo(10, 0)
+
+  const after = guide.next(north(205)).progress
+  expect(after?.turn).toEqual(ARRIVAL)
+  expect(after?.turnInM).toBeCloseTo(195, 0)
+})
+
+it('el avance se mide por la ruta', () => {
+  const progress = createGuide(PATH, [START, LEFT, ARRIVAL]).next(north(100)).progress
+  expect(progress?.fraction).toBeCloseTo(0.25, 2)
+  expect(progress?.remainingM).toBeCloseTo(300, 0)
+})
+
+it('fuera de la ruta no hay giro ni avance', () => {
+  const guide = createGuide(PATH, [START, LEFT, ARRIVAL])
+  expect(guide.next(north(100, 45)).progress).toBeNull()
+})
+
+it('llega a 25 m del destino, cuando la voz lo dice', () => {
+  const guide = createGuide(PATH, [START, LEFT, ARRIVAL])
+  ride(guide, every5m(0, 370))
+  expect(guide.next(north(370)).progress?.hasArrived).toBe(false)
+  expect(guide.next(north(376))).toMatchObject({
+    phrase: 'Ha llegado a su destino.',
+    progress: { hasArrived: true },
+  })
 })

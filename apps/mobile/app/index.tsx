@@ -6,7 +6,7 @@ import {
   type PressEvent,
   type ViewStateChangeEvent,
 } from '@maplibre/maplibre-react-native'
-import { formatDistance, formatDuration, type Point } from '@tupu/geo'
+import type { Point } from '@tupu/geo'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   BackHandler,
@@ -15,15 +15,18 @@ import {
   StyleSheet,
   View,
 } from 'react-native'
+import { ArrivalPanel } from '../components/arrival-panel.tsx'
 import { Button } from '../components/button.tsx'
 import { CameraModeButton } from '../components/camera-mode-button.tsx'
 import { CenterMarker } from '../components/center-marker.tsx'
 import { CoordinatesPanel } from '../components/coordinates-panel.tsx'
 import { CyclewayLayers } from '../components/cycleway-layers.tsx'
 import { EndpointField } from '../components/endpoint-field.tsx'
+import { MapButton } from '../components/map-button.tsx'
 import { LegendButton, MapLegend } from '../components/map-legend.tsx'
 import { Panel } from '../components/panel.tsx'
 import { PreviewPanel } from '../components/preview-panel.tsx'
+import { RidePanel } from '../components/ride-panel.tsx'
 import { RiderPuck } from '../components/rider-puck.tsx'
 import { RouteLayers } from '../components/route-layers.tsx'
 import { Text } from '../components/text.tsx'
@@ -34,10 +37,10 @@ import { useHeading } from '../lib/heading.ts'
 import { useCurrentLocation } from '../lib/location.ts'
 import { LIMA_CENTER } from '../lib/map.ts'
 import { mapStyle } from '../lib/map-style.ts'
+import { useRide } from '../lib/ride.ts'
 import { useRoutePlan } from '../lib/route.ts'
 import { useRouteEndpoints } from '../lib/route-endpoints.ts'
 import { previousScreen, type Screen } from '../lib/screen.ts'
-import { useVoice } from '../lib/voice.ts'
 
 const INITIAL_ZOOM = 14
 
@@ -96,10 +99,20 @@ export default function MapScreen() {
   const plan = useRoutePlan(point)
 
   const [screen, setScreen] = useState<Screen>('home')
-  const isRiding = screen === 'riding' || screen === 'ending'
+  const isRiding = screen === 'riding' || screen === 'ending' || screen === 'overview'
   const isPicking = screen === 'pick-destination' || screen === 'pick-start'
   const route = plan.status === 'ready' ? plan : null
-  useVoice(isRiding ? route : null, point)
+  // También al llegar: apagarla cortaría «Ha llegado a su destino»
+  const step = useRide(isRiding || screen === 'arrived' ? route : null, point)
+
+  const startedAt = useRef(0)
+  const [rideS, setRideS] = useState(0)
+  const hasArrived = step?.progress?.hasArrived ?? false
+  useEffect(() => {
+    if (!hasArrived || (screen !== 'riding' && screen !== 'overview')) return
+    setRideS((Date.now() - startedAt.current) / 1000)
+    setScreen('arrived')
+  }, [hasArrived, screen])
 
   const goHome = useCallback(() => {
     clear()
@@ -107,13 +120,19 @@ export default function MapScreen() {
     setScreen('home')
   }, [changeMode, clear])
 
+  const returnToRider = useCallback(() => {
+    changeMode('follow-heading')
+    setScreen('riding')
+  }, [changeMode])
+
   const goBack = useCallback(() => {
     const previous = previousScreen(screen, destination !== null)
     if (previous === null) return false
     if (previous === 'home') goHome()
+    else if (screen === 'overview') returnToRider()
     else setScreen(previous)
     return true
-  }, [destination, goHome, screen])
+  }, [destination, goHome, returnToRider, screen])
 
   useEffect(() => {
     const subscription = BackHandler.addEventListener('hardwareBackPress', goBack)
@@ -122,9 +141,9 @@ export default function MapScreen() {
 
   const routeBounds = route?.bounds ?? null
   useEffect(() => {
-    if (screen !== 'preview' || !routeBounds) return
+    if ((screen !== 'preview' && screen !== 'overview') || !routeBounds) return
     changeMode('free')
-    cameraRef.current?.fitBounds(routeBounds, { padding: ROUTE_PADDING, duration: 600 })
+    cameraRef.current?.fitBounds(routeBounds, { bearing: 0, padding: ROUTE_PADDING, duration: 600 })
   }, [changeMode, routeBounds, screen])
 
   const pick = (next: 'pick-start' | 'pick-destination') => {
@@ -151,8 +170,8 @@ export default function MapScreen() {
   }
 
   const ride = () => {
-    changeMode('follow-heading')
-    setScreen('riding')
+    startedAt.current = Date.now()
+    returnToRider()
   }
 
   const onRegionWillChange = (event: NativeSyntheticEvent<ViewStateChangeEvent>) => {
@@ -160,7 +179,7 @@ export default function MapScreen() {
   }
 
   const onLongPress = (event: NativeSyntheticEvent<PressEvent>) => {
-    if (isRiding) return
+    if (isRiding || screen === 'arrived') return
     pick(screen === 'pick-start' ? 'pick-start' : 'pick-destination')
     cameraRef.current?.easeTo({ center: event.nativeEvent.lngLat, duration: 300 })
   }
@@ -211,6 +230,14 @@ export default function MapScreen() {
         </View>
       ) : null}
 
+      {screen === 'riding' ? (
+        <View className="absolute top-0 right-0 pt-safe" pointerEvents="box-none">
+          <View className="m-3.5">
+            <MapButton label="Terminar" onPress={goBack} />
+          </View>
+        </View>
+      ) : null}
+
       <KeyboardAvoidingView
         behavior="padding"
         className="absolute inset-x-0 bottom-0"
@@ -226,10 +253,20 @@ export default function MapScreen() {
               </View>
             ) : null}
 
-            {screen === 'home' || isRiding ? (
+            {screen === 'home' ? (
               <View className="gap-2.5 self-end">
-                {screen === 'home' ? <LegendButton onPress={() => setScreen('legend')} /> : null}
+                <LegendButton onPress={() => setScreen('legend')} />
                 <CameraModeButton mode={mode} onPress={cycleMode} />
+              </View>
+            ) : null}
+
+            {screen === 'riding' ? (
+              <View className="self-end">
+                {mode === 'free' ? (
+                  <MapButton label="Volver a mí" onPress={returnToRider} />
+                ) : (
+                  <MapButton label="Ver toda la ruta" onPress={() => setScreen('overview')} />
+                )}
               </View>
             ) : null}
 
@@ -304,12 +341,15 @@ export default function MapScreen() {
             ) : null}
 
             {screen === 'riding' && route ? (
-              <Panel>
-                <Text className="text-[20px] font-bold text-foreground">
-                  {formatDistance(route.distanceM)} · {formatDuration(route.durationS)}
-                </Text>
-                <Button label="Terminar" onPress={goBack} />
-              </Panel>
+              <RidePanel step={step} durationS={route.durationS} />
+            ) : null}
+
+            {screen === 'overview' && route ? (
+              <RidePanel step={step} durationS={route.durationS} onReturn={returnToRider} />
+            ) : null}
+
+            {screen === 'arrived' && route ? (
+              <ArrivalPanel distanceM={route.distanceM} durationS={rideS} onDone={goHome} />
             ) : null}
 
             {screen === 'ending' ? (

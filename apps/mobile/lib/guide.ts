@@ -15,9 +15,25 @@ const LOOK_AHEAD_M = 200
 
 const NOTHING_TO_DO = 'Continúe.'
 
-export type Guide = {
+type RideProgress = {
+  /** El giro que viene: sigue siendo este hasta pasarlo, aunque la voz ya lo haya dicho. */
+  turn: Maneuver
+  turnInM: number
+  remainingM: number
+  /** De 0 a 1. */
+  fraction: number
+  hasArrived: boolean
+}
+
+export type RideStep = {
   /** La frase que toca en esa posición, o `null`. Cada una sale una sola vez. */
-  next: (point: Point) => string | null
+  phrase: string | null
+  /** `null` fuera de la ruta. */
+  progress: RideProgress | null
+}
+
+export type Guide = {
+  next: (point: Point) => RideStep
 }
 
 function alertPhrase(alert: string, remainingM: number): string {
@@ -30,7 +46,7 @@ export function createGuide(path: readonly Point[], maneuvers: readonly Maneuver
   const total = cumulative.at(-1) ?? 0
   const turns = maneuvers
     .filter(({ instruction }) => instruction !== NOTHING_TO_DO)
-    .map((maneuver) => ({ ...maneuver, atM: cumulative[maneuver.shapeIndex] ?? total }))
+    .map((maneuver) => ({ maneuver, atM: cumulative[maneuver.shapeIndex] ?? total }))
 
   let riddenM = 0
   let upcoming = 0
@@ -50,34 +66,53 @@ export function createGuide(path: readonly Point[], maneuvers: readonly Maneuver
     return null
   }
 
+  function phraseAt(alongM: number): string | null {
+    let turn = turns[upcoming]
+    while (turn && alongM - turn.atM > MISSED_M) {
+      advance()
+      turn = turns[upcoming]
+    }
+    if (!turn) return null
+
+    const previous = turns[upcoming - 1]
+    if (previous && alongM < previous.atM) return null
+
+    const remainingM = turn.atM - alongM
+    if (remainingM <= TURN_M) {
+      advance()
+      return turn.maneuver.instruction
+    }
+
+    const { alert } = turn.maneuver
+    if (alert && !isAlerted && remainingM <= ALERT_M && remainingM >= MIN_ALERT_M) {
+      isAlerted = true
+      return alertPhrase(alert, remainingM)
+    }
+
+    return null
+  }
+
+  function progressAt(alongM: number): RideProgress | null {
+    const next = turns.find(({ atM }) => atM > alongM) ?? turns.at(-1)
+    if (!next) return null
+
+    const remainingM = total - alongM
+    return {
+      turn: next.maneuver,
+      turnInM: Math.max(0, next.atM - alongM),
+      remainingM,
+      fraction: total === 0 ? 1 : alongM / total,
+      hasArrived: remainingM <= TURN_M,
+    }
+  }
+
   return {
     next(point) {
       const alongM = locate(point)
-      if (alongM === null) return null
+      if (alongM === null) return { phrase: null, progress: null }
+
       riddenM = alongM
-
-      let turn = turns[upcoming]
-      while (turn && alongM - turn.atM > MISSED_M) {
-        advance()
-        turn = turns[upcoming]
-      }
-      if (!turn) return null
-
-      const previous = turns[upcoming - 1]
-      if (previous && alongM < previous.atM) return null
-
-      const remainingM = turn.atM - alongM
-      if (remainingM <= TURN_M) {
-        advance()
-        return turn.instruction
-      }
-
-      if (turn.alert && !isAlerted && remainingM <= ALERT_M && remainingM >= MIN_ALERT_M) {
-        isAlerted = true
-        return alertPhrase(turn.alert, remainingM)
-      }
-
-      return null
+      return { phrase: phraseAt(alongM), progress: progressAt(alongM) }
     },
   }
 }

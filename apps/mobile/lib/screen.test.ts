@@ -10,6 +10,8 @@ it.each<[Screen, Screen | null]>([
   ['preview', 'home'],
   ['start', 'preview'],
   ['pick-start', 'start'],
+  ['overview', 'riding'],
+  ['arrived', 'home'],
 ])('atrás desde %s va a %s', (screen, expected) => {
   expect(previousScreen(screen, false)).toBe(expected)
 })

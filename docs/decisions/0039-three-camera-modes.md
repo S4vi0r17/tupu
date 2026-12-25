@@ -1,6 +1,6 @@
 # 0039 — La cámara del mapa tiene tres modos, y un botón los cicla
 
-Aceptada · 2026-09-10 · Reemplaza en parte a 0027
+Aceptada · 2026-09-10 · Reemplaza en parte a 0027 · Reemplazada en parte por 0049
 
 ## Contexto
 

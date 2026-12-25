@@ -1,6 +1,6 @@
 export { angleDeltaDegrees, smoothHeadingDegrees } from './bearing.ts'
 export { distanceMeters } from './distance.ts'
-export { formatDistance, formatDuration } from './format.ts'
+export { formatClock, formatDistance, formatDuration, formatTurnDistance } from './format.ts'
 export { cumulativeMeters, locateOnPath } from './path.ts'
 export type { Point } from './point.ts'
 export { decodePolyline } from './polyline.ts'

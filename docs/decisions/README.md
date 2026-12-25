@@ -43,7 +43,7 @@ Una por archivo. El formato y cuándo escribir una, en
 | [0036](0036-nativewind-for-styles.md) | NativeWind para los estilos del móvil | Reemplazada en parte por 0048 |
 | [0037](0037-bun-isolated-linker.md) | Bun se queda con el enlazador aislado | Reemplaza a 0035 |
 | [0038](0038-cycleways-drawn-from-api.md) | Las ciclovías se dibujan desde el API | Reemplaza a 0026 · Reemplazada en parte por 0041 |
-| [0039](0039-three-camera-modes.md) | La cámara del mapa tiene tres modos, y un botón los cicla | Reemplaza en parte a 0027 |
+| [0039](0039-three-camera-modes.md) | La cámara del mapa tiene tres modos, y un botón los cicla | Reemplaza en parte a 0027 · Reemplazada en parte por 0049 |
 | [0040](0040-voice-scope-requires-google.md) | El MVP suma voz, velocímetro y pantalla encendida, y requiere Google Play Services | Reemplaza en parte a 0010 |
 | [0041](0041-cycleways-in-one-request.md) | La red ciclista se pide entera, una vez | Reemplaza en parte a 0038 |
 | [0042](0042-two-branches-two-environments.md) | Dos ramas, dos entornos: `develop` despliega desarrollo, `main` producción | Reemplaza a 0018 y en parte a 0021 |
@@ -53,3 +53,4 @@ Una por archivo. El formato y cuándo escribir una, en
 | [0046](0046-validate-every-boundary-with-zod.md) | Todo lo que cruza un borde se valida con Zod | Amplía a 0032 |
 | [0047](0047-telar-design-system.md) | La app se ve como Telar: una flecha que se teje al acercarse al giro |  |
 | [0048](0048-nativewind-rc-for-expo-57.md) | NativeWind 5 en la versión candidata que corresponde a Expo 57 |  |
+| [0049](0049-riding-camera-always-turns.md) | Al pedalear, el mapa siempre gira contigo | Reemplaza en parte a 0039 |

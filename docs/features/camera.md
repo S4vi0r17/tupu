@@ -1,6 +1,7 @@
 # La cámara que te sigue
 
-Un botón cicla tres modos (0039).
+En el inicio, un botón cicla tres modos (0039). Al pedalear, el mapa siempre gira con el ciclista
+(0049).
 
 | Modo | Centro | Rumbo del mapa |
 |---|---|---|
@@ -18,4 +19,5 @@ Un botón cicla tres modos (0039).
 | Siguiendo, una posición nueva mueve la cámara en 300 ms | | Calle, 2026-09-10 |
 | En `follow-heading`, un giro de 2,9° no la mueve; uno de 3° sí | Serían veinte animaciones por segundo | Calle, 2026-09-10 |
 | Un gesto con el dedo pasa a `free`; las animaciones propias, no | | Calle, 2026-09-10 |
+| Pedaleando no está el botón que cicla. Con el mapa en `free` aparece «Volver a mí», que pasa a `follow-heading` | Se mira un segundo: no hay que recordar un modo | Emulador, 2026-12-25; el giro, sin verificar |
 | La vista previa y marcar un punto pasan a `free`; «Empezar» pasa a `follow-heading` | | Emulador, 2026-12-24 |
