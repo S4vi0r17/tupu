@@ -9,12 +9,10 @@ import { useReducedMotion } from 'react-native-reanimated'
 import migrations from '../drizzle/migrations.js'
 import { db } from '../lib/db.ts'
 import { closeInterruptedRides } from '../lib/rides.ts'
-
-// Si el mapa no avisa que está listo, o se abre en otra pantalla
-const SPLASH_LIMIT_MS = 3_000
+import { SPLASH_LIMIT_MS } from '../lib/splash-limit.ts'
 
 SplashScreen.preventAutoHideAsync()
-SplashScreen.setOptions({ duration: 200 })
+SplashScreen.setOptions({ duration: 0 })
 
 const queryClient = new QueryClient({
   defaultOptions: {

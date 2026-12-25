@@ -8,7 +8,6 @@ import {
 } from '@maplibre/maplibre-react-native'
 import type { Point } from '@tupu/geo'
 import { router } from 'expo-router'
-import * as SplashScreen from 'expo-splash-screen'
 import { useRef, useState } from 'react'
 import { type NativeSyntheticEvent, StyleSheet, View } from 'react-native'
 import { ArrivalPanel } from '../components/arrival-panel.tsx'
@@ -29,6 +28,7 @@ import { RidePanel } from '../components/ride-panel.tsx'
 import { RideViewButton } from '../components/ride-view-button.tsx'
 import { RiderPuck } from '../components/rider-puck.tsx'
 import { RouteHeader } from '../components/route-header.tsx'
+import { SplashCurtain } from '../components/splash-curtain.tsx'
 import { StartPanel } from '../components/start-panel.tsx'
 import { useArrival } from '../lib/arrival.ts'
 import { useBaseMap } from '../lib/base-map.ts'
@@ -60,6 +60,7 @@ export default function MapScreen() {
   const kmh = useSpeed(fix)
   const { degrees, hasCompass, needsCalibration } = useHeading(permission === 'granted')
 
+  const [isMapReady, setIsMapReady] = useState(false)
   const mapRef = useRef<MapRef>(null)
   const cameraRef = useRef<CameraRef>(null)
   const { start, destination, setStart, startFromGps, setDestination } = useRouteEndpoints()
@@ -153,7 +154,7 @@ export default function MapScreen() {
         logo={false}
         onRegionWillChange={onRegionWillChange}
         onLongPress={onLongPress}
-        onDidFinishLoadingStyle={SplashScreen.hide}
+        onDidFinishLoadingStyle={() => setIsMapReady(true)}
       >
         <Camera ref={cameraRef} initialViewState={{ center: INITIAL_CENTER, zoom: INITIAL_ZOOM }} />
 
@@ -276,6 +277,8 @@ export default function MapScreen() {
 
         {screen === 'arrived' ? <ArrivalPanel summary={summary} onDone={goHome} /> : null}
       </Dock>
+
+      <SplashCurtain isMapReady={isMapReady} />
     </View>
   )
 }

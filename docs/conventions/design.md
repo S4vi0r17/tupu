@@ -78,6 +78,7 @@ Se ve funcionando en [motion.html](../design/motion.html) (0053).
 | Aparecer | Vuelven los botones del inicio | 200 ms |
 | Pasar | Se va a «Mis rutas» o a un recorrido | La de Android |
 | Tejer | Cambia el giro, o se llega | 450 ms |
+| Abrir | El mapa está listo: la flecha del arranque se desteje y el fondo sube en escalera | 830 ms |
 | Subir | Entra un panel, con resorte | 500 ms |
 | Trazar | Aparece la ruta en la vista previa, en 14 tramos | 500 ms |
 | Esperar | Se busca la ruta o el GPS. Es el único bucle | 1,4 s |
@@ -91,7 +92,8 @@ Se ve funcionando en [motion.html](../design/motion.html) (0053).
 ## Icono y arranque
 
 La flecha con tres esquinas de maíz, sobre `grana-600` en los dos temas. Al abrir, el mismo dibujo queda
-quieto hasta que el mapa está listo, 3 segundos como máximo, y se desvanece en 200 ms.
+quieto hasta que el mapa está listo, 3 segundos como máximo. Android solo sabe desvanecerlo: la app pone
+encima el mismo dibujo, `splash-curtain.tsx`, y lo desteje (0054).
 
 Los dibujos son los `.svg` de `apps/mobile/assets/`. Al cambiar uno se exporta su `.png`, con
-`rsvg-convert icon.svg -o icon.png`, y se recompila.
+`rsvg-convert icon.svg -o icon.png`, y se recompila. Si cambia `splash.svg`, también `splash-curtain.tsx`.

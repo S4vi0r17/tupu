@@ -17,7 +17,7 @@ Actualizado el 2026-12-25.
 | Grabación del recorrido | Hecho con la pantalla encendida ([rides.md](features/rides.md)); falta la calle |
 | Pantalla que no se apaga sola | Hecho; falta la calle |
 | Brújula y cámara que te sigue | Hecho y probado en la calle el 2026-09-10 (0025, 0039). El giro al pedalear cambió (0049) |
-| Icono, arranque y animaciones | Hecho y probado en el emulador ([design.md](conventions/design.md), 0053); falta el teléfono |
+| Icono, arranque y animaciones | Hecho y probado en el emulador ([design.md](conventions/design.md), 0053, 0054); falta el teléfono |
 | Servidor | Desarrollo y producción desplegados en Dokploy (0042, [infra](../infra/README.md)) |
 
 ## En curso

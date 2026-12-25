@@ -1,6 +1,6 @@
 # 0053 — Todo movimiento avisa algo, y la única espera es la greca
 
-Aceptada · 2026-12-25 · Amplía a 0047
+Aceptada · 2026-12-25 · Amplía a 0047 · Reemplazada en parte por 0054
 
 ## Contexto
 
