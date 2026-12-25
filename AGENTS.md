@@ -46,8 +46,8 @@ Si algo quedó a medias, «En curso» en [`roadmap.md`](docs/roadmap.md) dice qu
 ## Verificar y commitear
 
 `bun install` activa los hooks. Antes de commitear, `bun run check` en verde: lint, tipos, pruebas y la
-configuración de agentes. Commits en inglés, sin coautor ni atribución de IA. Solo se commitea
-cuando se pide, el push solo si se pide de forma explícita, y nunca `--no-verify`.
+configuración de agentes. Commits en inglés, sin coautor ni atribución de IA. Se commitea
+al terminar cada cambio, el push solo si se pide de forma explícita, y nunca `--no-verify`.
 
 ## Arrancar
 
