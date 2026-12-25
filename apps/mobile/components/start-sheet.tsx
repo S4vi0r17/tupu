@@ -1,18 +1,17 @@
 import { Button } from './button.tsx'
-import { Panel } from './panel.tsx'
+import { Sheet } from './sheet.tsx'
 
-type StartPanelProps = {
+type StartSheetProps = {
   onUseLocation: () => void
   onPickOnMap: () => void
   onCancel: () => void
 }
 
-export function StartPanel({ onUseLocation, onPickOnMap, onCancel }: StartPanelProps) {
+export function StartSheet({ onUseLocation, onPickOnMap, onCancel }: StartSheetProps) {
   return (
-    <Panel title="¿De dónde sales?">
+    <Sheet title="¿De dónde sales?" slideLabel="Volver" onSlide={onCancel}>
       <Button label="Mi ubicación" onPress={onUseLocation} variant="primary" />
       <Button label="Marcar en el mapa" onPress={onPickOnMap} />
-      <Button label="Cancelar" onPress={onCancel} />
-    </Panel>
+    </Sheet>
   )
 }

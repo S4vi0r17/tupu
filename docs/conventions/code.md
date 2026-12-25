@@ -28,7 +28,7 @@ Se entiende por el nombre de los archivos, las funciones y los tipos, sin abrir 
 
 ## Componentes
 
-- Antes de escribir clases se busca la pieza: `Text`, `Panel`, `Button`, `Tap`.
+- Antes de escribir clases se busca la pieza: `Text`, `Sheet`, `Panel`, `Button`, `Tap`.
 - Lo que cambia entre usos es una variante con nombre, `variant="title"`, no clases sueltas. Las clases de
   cada variante viven en el componente.
 - Una variante nueva se crea cuando la usan dos sitios o cuando está en [design.md](design.md).

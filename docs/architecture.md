@@ -141,7 +141,7 @@ animaciones; lo que distingue al dedo es `animated: false`.
 ## La ruta
 
 La pantalla está siempre en un paso: `Screen`, en `lib/screen.ts`. `previousScreen` dice a dónde
-vuelven «Cancelar» y el botón «Atrás» de Android. Cada paso cambia el panel de abajo; el mapa es el
+vuelven deslizar la hoja y el botón «Atrás» de Android. Cada paso cambia lo de abajo; el mapa es el
 mismo. Los pasos, en [`features/route.md`](features/route.md).
 
 Marcar un punto toma el centro del mapa con `getCenter()`. Las coordenadas pegadas al revés se

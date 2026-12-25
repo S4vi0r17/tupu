@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { KeyboardAvoidingView, StyleSheet, View } from 'react-native'
 import Animated from 'react-native-reanimated'
-import { appear, cut, LEAVE_MS, leave, rise } from '../lib/motion.ts'
+import { cut, LEAVE_MS, leave, rise } from '../lib/motion.ts'
 import type { Notice } from '../lib/notice.ts'
 import type { RoutePlan } from '../lib/route-plan.ts'
 import { isRidePanelShown, type Screen } from '../lib/screen.ts'
@@ -21,36 +21,31 @@ function dockKey(screen: Screen, planStatus: RoutePlan['status']): string {
   return screen === 'preview' ? `preview-${planStatus}` : screen
 }
 
-function enteringFor(screen: Screen) {
-  if (isRidePanelShown(screen)) return cut
-  return screen === 'home' ? appear : rise(LEAVE_MS)
-}
-
 export function Dock({ screen, planStatus, notice, children }: DockProps) {
   return (
     <KeyboardAvoidingView
       behavior="padding"
-      className="absolute inset-0 justify-end"
+      className="absolute inset-0 justify-end gap-2.5 pt-safe"
       pointerEvents="box-none"
     >
-      <View className="pb-safe" pointerEvents="box-none">
-        <View className="m-3.5 gap-2.5" pointerEvents="box-none">
-          {notice ? <Panel isAlert title={notice.title} hint={notice.hint} /> : null}
-
-          <Animated.View
-            key={dockKey(screen, planStatus)}
-            entering={enteringFor(screen)}
-            exiting={leave}
-            style={styles.content}
-            pointerEvents="box-none"
-          >
-            {children}
-          </Animated.View>
+      {notice ? (
+        <View className="mx-3.5">
+          <Panel isAlert title={notice.title} hint={notice.hint} />
         </View>
-      </View>
+      ) : null}
+
+      <Animated.View
+        key={dockKey(screen, planStatus)}
+        entering={isRidePanelShown(screen) ? cut : rise(LEAVE_MS)}
+        exiting={leave}
+        style={styles.content}
+        pointerEvents="box-none"
+      >
+        {children}
+      </Animated.View>
     </KeyboardAvoidingView>
   )
 }
 
 // Las clases de NativeWind no llegan a Animated.View
-const styles = StyleSheet.create({ content: { gap: 10 } })
+const styles = StyleSheet.create({ content: { flexShrink: 1, gap: 10 } })

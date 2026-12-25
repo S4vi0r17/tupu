@@ -12,7 +12,7 @@ export function Relief({ elevationM }: { elevationM: number[] }) {
     <View
       accessible
       accessibilityLabel={`Relieve de la ruta, de ${lowest} a ${highest} metros`}
-      className="h-12 flex-row items-end"
+      className="flex-row items-end"
     >
       {reliefColumns(elevationM, COLUMNS).map(({ level, isClimb }, column) => (
         <View

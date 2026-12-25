@@ -1,22 +1,21 @@
 import { Button } from './button.tsx'
-import { Panel } from './panel.tsx'
+import { Sheet } from './sheet.tsx'
 
-type DestinationPanelProps = {
+type DestinationSheetProps = {
   onPickOnMap: () => void
   onPasteCoordinates: () => void
   onCancel: () => void
 }
 
-export function DestinationPanel({
+export function DestinationSheet({
   onPickOnMap,
   onPasteCoordinates,
   onCancel,
-}: DestinationPanelProps) {
+}: DestinationSheetProps) {
   return (
-    <Panel title="¿A dónde vas?">
+    <Sheet title="¿A dónde vas?" slideLabel="Volver" onSlide={onCancel}>
       <Button label="Marcar en el mapa" onPress={onPickOnMap} variant="primary" />
       <Button label="Pegar coordenadas" onPress={onPasteCoordinates} />
-      <Button label="Cancelar" onPress={onCancel} />
-    </Panel>
+    </Sheet>
   )
 }

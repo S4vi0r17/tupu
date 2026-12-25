@@ -4,16 +4,16 @@ import { router, useLocalSearchParams } from 'expo-router'
 import { useState } from 'react'
 import { StyleSheet, View } from 'react-native'
 import { Button } from '../../components/button.tsx'
-import { Panel } from '../../components/panel.tsx'
 import { RideFigures } from '../../components/ride-figures.tsx'
 import { RouteLayers } from '../../components/route-layers.tsx'
+import { Sheet } from '../../components/sheet.tsx'
 import { useBaseMap } from '../../lib/base-map.ts'
 import { db } from '../../lib/db.ts'
 import { formatDay } from '../../lib/ride-date.ts'
 import { deleteRide, findRide, ridePath } from '../../lib/rides.ts'
 import { boundsOf, lineOf } from '../../lib/route-line.ts'
 
-const PADDING = { top: 80, right: 40, bottom: 300, left: 40 }
+const PADDING = { top: 80, right: 40, bottom: 260, left: 40 }
 
 function loadRide(id: string) {
   const ride = findRide(db, id)
@@ -37,11 +37,10 @@ export default function RideScreen() {
 
   if (!ride) {
     return (
-      <View className="flex-1 justify-end bg-background p-3.5 pb-safe">
-        <Panel title="Este recorrido no tiene trazo">
-          <Button label="Volver" onPress={() => router.back()} variant="primary" />
+      <View className="flex-1 justify-end bg-background">
+        <Sheet title="Este recorrido no tiene trazo" slideLabel="Volver" onSlide={router.back}>
           <Button label="Borrar" onPress={remove} />
-        </Panel>
+        </Sheet>
       </View>
     )
   }
@@ -55,21 +54,30 @@ export default function RideScreen() {
         <RouteLayers line={line} doneLine={null} start={start} destination={end} />
       </MapView>
 
-      <View className="absolute inset-x-0 bottom-0 pb-safe" pointerEvents="box-none">
-        <View className="m-3.5">
-          {isDeleting ? (
-            <Panel title="¿Borrar este recorrido?" hint="No se puede recuperar.">
-              <Button label="Conservar" onPress={() => setIsDeleting(false)} variant="primary" />
-              <Button label="Borrar" onPress={remove} />
-            </Panel>
-          ) : (
-            <Panel title={formatDay(startedAt)} hint={`Salida ${formatClock(new Date(startedAt))}`}>
-              <RideFigures ride={ride} />
-              <Button label="Volver" onPress={() => router.back()} variant="primary" />
-              <Button label="Borrar" onPress={() => setIsDeleting(true)} />
-            </Panel>
-          )}
-        </View>
+      <View className="absolute inset-0 justify-end pt-safe" pointerEvents="box-none">
+        {isDeleting ? (
+          <Sheet
+            key="deleting"
+            title="¿Borrar este recorrido?"
+            hint="No se puede recuperar."
+            slideLabel="Conservar"
+            onSlide={() => setIsDeleting(false)}
+          >
+            <Button label="Conservar" onPress={() => setIsDeleting(false)} variant="primary" />
+            <Button label="Borrar" onPress={remove} />
+          </Sheet>
+        ) : (
+          <Sheet
+            key="ride"
+            slideLabel="Volver"
+            onSlide={router.back}
+            title={formatDay(startedAt)}
+            hint={`Salida ${formatClock(new Date(startedAt))}`}
+          >
+            <RideFigures ride={ride} />
+            <Button label="Borrar" onPress={() => setIsDeleting(true)} />
+          </Sheet>
+        )}
       </View>
     </View>
   )

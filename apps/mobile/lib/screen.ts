@@ -32,9 +32,10 @@ export function previousScreen(screen: Screen, hasDestination: boolean): Screen 
     case 'legend':
     case 'destination':
       return hasDestination ? 'preview' : 'home'
+    // Del inicio se va directo; al cambiar un destino se pasa antes por «¿A dónde vas?»
     case 'pick-destination':
     case 'coordinates':
-      return 'destination'
+      return hasDestination ? 'destination' : 'home'
     case 'start':
       return 'preview'
     case 'pick-start':

@@ -12,24 +12,25 @@ import { useRef, useState } from 'react'
 import { type NativeSyntheticEvent, StyleSheet, View } from 'react-native'
 import { ArrivalPanel } from '../components/arrival-panel.tsx'
 import { CenterMarker } from '../components/center-marker.tsx'
-import { CoordinatesPanel } from '../components/coordinates-panel.tsx'
+import { CoordinatesSheet } from '../components/coordinates-sheet.tsx'
 import { CyclewayLayers } from '../components/cycleway-layers.tsx'
-import { DestinationPanel } from '../components/destination-panel.tsx'
+import { DestinationSheet } from '../components/destination-sheet.tsx'
 import { Dock } from '../components/dock.tsx'
+import { DockCards } from '../components/dock-cards.tsx'
 import { DrawnRoute } from '../components/drawn-route.tsx'
 import { EndRidePanel } from '../components/end-ride-panel.tsx'
-import { HomeControls } from '../components/home-controls.tsx'
+import { HomeNotice } from '../components/home-notice.tsx'
+import { HomeSheet } from '../components/home-sheet.tsx'
 import { KeepAwake } from '../components/keep-awake.tsx'
 import { MapLegend } from '../components/map-legend.tsx'
-import { PickPanel } from '../components/pick-panel.tsx'
-import { PreviewPanel } from '../components/preview-panel.tsx'
+import { PickSheet } from '../components/pick-sheet.tsx'
+import { PreviewSheet } from '../components/preview-sheet.tsx'
 import { RideHeader } from '../components/ride-header.tsx'
 import { RidePanel } from '../components/ride-panel.tsx'
 import { RideViewButton } from '../components/ride-view-button.tsx'
 import { RiderPuck } from '../components/rider-puck.tsx'
-import { RouteHeader } from '../components/route-header.tsx'
 import { SplashCurtain } from '../components/splash-curtain.tsx'
-import { StartPanel } from '../components/start-panel.tsx'
+import { StartSheet } from '../components/start-sheet.tsx'
 import { useArrival } from '../lib/arrival.ts'
 import { useBaseMap } from '../lib/base-map.ts'
 import { useCycleways } from '../lib/cycleways.ts'
@@ -99,6 +100,7 @@ export default function MapScreen() {
   // Antes que la llegada: el último punto se guarda y después se cierra el recorrido
   const recording = useRecording(fix)
   const summary = useArrival({ step, screen, setScreen, finishRecording: recording.finish })
+  const [closedNotice, setClosedNotice] = useState<string | null>(null)
   const [isWayShown, setIsWayShown] = useState(true)
 
   const goTo = (next: Point) => {
@@ -135,8 +137,9 @@ export default function MapScreen() {
     cameraRef.current?.easeTo({ center: event.nativeEvent.lngLat, duration: 300 })
   }
 
+  const isHome = screen === 'home'
   const notice = noticeFor({
-    isRiding,
+    isHome,
     isUnsaved: isRiding && recording.isFailed,
     cyclewaysFailed: isError,
     isLocationDenied: permission === 'denied',
@@ -178,23 +181,21 @@ export default function MapScreen() {
       {isPicking ? <CenterMarker /> : null}
       {isRiding ? <KeepAwake /> : null}
 
-      {screen === 'preview' ? (
-        <RouteHeader
-          isStartOnMap={start !== null && !start.fromGps}
-          onPressStart={() => setScreen('start')}
-          onPressDestination={() => setScreen('destination')}
-        />
-      ) : null}
       {screen === 'riding' ? <RideHeader kmh={kmh} onEnd={goBack} /> : null}
 
-      <Dock screen={screen} planStatus={plan.status} notice={notice}>
+      {isHome && notice && notice.title !== closedNotice ? (
+        <HomeNotice notice={notice} onClose={() => setClosedNotice(notice.title)} />
+      ) : null}
+
+      <Dock screen={screen} planStatus={plan.status} notice={isHome ? null : notice}>
         {screen === 'home' ? (
-          <HomeControls
+          <HomeSheet
             mode={mode}
             onCycleMode={cycleMode}
             onOpenRides={() => router.push('/rides')}
             onOpenLegend={() => setScreen('legend')}
-            onPickDestination={() => setScreen('destination')}
+            onPickOnMap={() => pickOnMap('pick-destination')}
+            onPasteCoordinates={() => setScreen('coordinates')}
           />
         ) : null}
 
@@ -203,17 +204,17 @@ export default function MapScreen() {
         ) : null}
 
         {screen === 'destination' ? (
-          <DestinationPanel
+          <DestinationSheet
             onPickOnMap={() => pickOnMap('pick-destination')}
             onPasteCoordinates={() => setScreen('coordinates')}
             onCancel={goBack}
           />
         ) : null}
 
-        {screen === 'coordinates' ? <CoordinatesPanel onSubmit={goTo} onCancel={goBack} /> : null}
+        {screen === 'coordinates' ? <CoordinatesSheet onSubmit={goTo} onCancel={goBack} /> : null}
 
         {screen === 'start' ? (
-          <StartPanel
+          <StartSheet
             onUseLocation={() => {
               startFromGps()
               setScreen('preview')
@@ -224,7 +225,7 @@ export default function MapScreen() {
         ) : null}
 
         {isPicking ? (
-          <PickPanel
+          <PickSheet
             endpoint={screen === 'pick-start' ? 'start' : 'destination'}
             onConfirm={confirmPick}
             onCancel={goBack}
@@ -232,53 +233,64 @@ export default function MapScreen() {
         ) : null}
 
         {screen === 'preview' ? (
-          <PreviewPanel
+          <PreviewSheet
             plan={plan}
             isLocationDenied={permission === 'denied'}
+            isStartOnMap={start !== null && !start.fromGps}
             onStart={startRide}
             onOpenLegend={() => setScreen('legend')}
+            onChangeStart={() => setScreen('start')}
+            onChangeDestination={() => setScreen('destination')}
             onPickStart={() => pickOnMap('pick-start')}
             onPickDestination={() => pickOnMap('pick-destination')}
             onQuit={goHome}
           />
         ) : null}
 
-        {screen === 'riding' ? (
-          <RideViewButton
-            isFollowing={mode !== 'free'}
-            onReturn={returnToRider}
-            onShowRoute={() => setScreen('overview')}
-          />
-        ) : null}
-
         {isRidePanelShown(screen) && route ? (
-          <RidePanel
-            step={step}
-            durationS={route.durationS}
-            elevationM={route.elevationM}
-            ways={route.ways}
-            isWayShown={isWayShown}
-            onToggleWay={() => setIsWayShown((isShown) => !isShown)}
-            isRerouting={isRerouting}
-            onReturn={screen === 'overview' ? returnToRider : undefined}
-          />
+          <DockCards>
+            {screen === 'riding' ? (
+              <RideViewButton
+                isFollowing={mode !== 'free'}
+                onReturn={returnToRider}
+                onShowRoute={() => setScreen('overview')}
+              />
+            ) : null}
+
+            <RidePanel
+              step={step}
+              durationS={route.durationS}
+              elevationM={route.elevationM}
+              ways={route.ways}
+              isWayShown={isWayShown}
+              onToggleWay={() => setIsWayShown((isShown) => !isShown)}
+              isRerouting={isRerouting}
+              onReturn={screen === 'overview' ? returnToRider : undefined}
+            />
+          </DockCards>
         ) : null}
 
         {screen === 'ending' ? (
-          <EndRidePanel
-            onContinue={goBack}
-            onSave={() => {
-              recording.finish()
-              goHome()
-            }}
-            onDiscard={() => {
-              recording.discard()
-              goHome()
-            }}
-          />
+          <DockCards>
+            <EndRidePanel
+              onContinue={goBack}
+              onSave={() => {
+                recording.finish()
+                goHome()
+              }}
+              onDiscard={() => {
+                recording.discard()
+                goHome()
+              }}
+            />
+          </DockCards>
         ) : null}
 
-        {screen === 'arrived' ? <ArrivalPanel summary={summary} onDone={goHome} /> : null}
+        {screen === 'arrived' ? (
+          <DockCards>
+            <ArrivalPanel summary={summary} onDone={goHome} />
+          </DockCards>
+        ) : null}
       </Dock>
 
       <SplashCurtain isMapReady={isMapReady} />

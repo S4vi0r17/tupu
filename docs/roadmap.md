@@ -18,6 +18,7 @@ Actualizado el 2026-12-25.
 | Pantalla que no se apaga sola | Hecho; falta la calle |
 | Brújula y cámara que te sigue | Hecho y probado en la calle el 2026-09-10 (0025, 0039). El giro al pedalear cambió (0049) |
 | Icono, arranque y animaciones | Hecho y probado en el emulador ([design.md](conventions/design.md), 0053, 0054). El arranque, probado en el teléfono; falta lo demás |
+| Hoja que sigue al dedo | Hecho y probado en el emulador ([route.md](features/route.md), 0055); falta el teléfono |
 | Servidor | Desarrollo y producción desplegados en Dokploy (0042, [infra](../infra/README.md)) |
 
 ## En curso

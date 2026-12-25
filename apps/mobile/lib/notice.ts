@@ -1,5 +1,5 @@
 type NoticeState = {
-  isRiding: boolean
+  isHome: boolean
   isUnsaved: boolean
   cyclewaysFailed: boolean
   isLocationDenied: boolean
@@ -10,7 +10,7 @@ type NoticeState = {
 export type Notice = { title: string; hint: string }
 
 export function noticeFor({
-  isRiding,
+  isHome,
   isUnsaved,
   cyclewaysFailed,
   isLocationDenied,
@@ -26,8 +26,8 @@ export function noticeFor({
       hint: 'Da permiso de ubicación para verte en el mapa.',
     }
   }
-  // Los demás no se resuelven pedaleando y taparían al ciclista (0052)
-  if (isRiding) return null
+  // Los demás no impiden seguir: en otro paso taparían el mapa o al ciclista (0052)
+  if (!isHome) return null
 
   if (cyclewaysFailed) {
     return { title: 'No se cargaron las ciclovías', hint: 'El mapa y las rutas funcionan igual.' }

@@ -21,6 +21,7 @@ flowchart LR
 | Al empezar, el mapa se centra en el ciclista y gira con él | | El centro, emulador, 2026-12-24; el giro, sin verificar |
 | «Terminar» pregunta antes: «¿Terminar el paseo?», y si guardarlo ([rides.md](rides.md)) | Un toque sin querer apagaría la voz | Emulador, 2026-12-24 |
 | «Atrás» de Android vuelve al paso anterior; pedaleando, pregunta si terminar | Cerraría la app a medio elegir | El paso, prueba; el botón, emulador, 2026-12-24 |
+| Deslizar la hoja abajo, o tocar su flecha, hace lo mismo que «Atrás»; en el inicio la pliega (0055) | No gasta un botón en cada paso | Emulador, 2026-12-25 |
 | Volver al inicio borra la salida, el destino y el trazado, y centra el mapa en el ciclista | | Emulador, 2026-12-24 |
 
 ## Elegir los puntos
@@ -29,10 +30,21 @@ flowchart LR
 |---|---|---|
 | Marcar en el mapa: el marcador queda fijo al centro y se mueve el mapa; «Ir aquí» toma ese punto | Es más exacto que el dedo, que tapa lo que señala | Emulador, 2026-12-24 |
 | Un toque largo abre lo mismo, con el mapa centrado en ese punto. Pedaleando no hace nada | Es un atajo, y se puede corregir antes de confirmar | Emulador, 2026-12-24; pedaleando, sin verificar |
-| «Cancelar» vuelve al paso anterior sin cambiar la salida ni el destino | | El paso, prueba |
+| Volver no cambia la salida ni el destino | | El paso, prueba |
 | «Pegar coordenadas» acepta `-12.1211, -77.0301`, sin espacio o sin coma | Es lo que copia Google Maps | Prueba |
 | Un par invertido, `-77.0301, -12.1211`, se voltea solo | En Perú los rangos no se cruzan | Prueba |
 | Un punto fuera de Perú, la coma decimal y el texto suelto se rechazan con aviso | El grafo es solo de Perú | Prueba; el aviso, sin verificar |
+
+## La hoja
+
+| Regla | Por qué | Se comprueba |
+|---|---|---|
+| La hoja sigue al dedo mientras está apoyado. Soltarla antes de 60 px, o volver a subirla, la deja donde estaba | Uno se puede arrepentir | Emulador, 2026-12-25 |
+| Un tirón corto y rápido también la baja | | Emulador, 2026-12-25 |
+| Con scroll adentro, el dedo mueve primero el contenido; la hoja baja solo cuando ya está arriba, sin levantar el dedo | Leer hacia arriba no debe cerrarla | Emulador, 2026-12-25 |
+| Un impulso desde el fondo llega arriba y no la cierra | | Emulador, 2026-12-25 |
+| Con el teclado abierto se ven el campo, la ayuda y «Ir ahí» | | Emulador, 360×640 y letra a 1,3, 2026-12-25 |
+| Al volver, el teclado se cierra | Android lo deja abierto sin campo | Emulador, 2026-12-25 |
 
 ## El inicio
 

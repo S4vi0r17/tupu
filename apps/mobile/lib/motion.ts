@@ -8,7 +8,6 @@ import {
 
 // Los tiempos, en design.md (0053)
 export const LEAVE_MS = 150
-const APPEAR_MS = 200
 const RISE_MS = 500
 const RISE_FROM = 60
 const LEAVE_TO = 24
@@ -27,14 +26,6 @@ export function rise(delayMs: number): EntryExitAnimationFunction {
         ],
       },
     }
-  }
-}
-
-export const appear: EntryExitAnimationFunction = () => {
-  'worklet'
-  return {
-    initialValues: { opacity: 0 },
-    animations: { opacity: withDelay(LEAVE_MS, withTiming(1, { duration: APPEAR_MS })) },
   }
 }
 

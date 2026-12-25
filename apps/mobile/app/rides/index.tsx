@@ -1,7 +1,7 @@
 import { router, useFocusEffect } from 'expo-router'
 import { useCallback, useState } from 'react'
 import { FlatList, View } from 'react-native'
-import { Button } from '../../components/button.tsx'
+import { BackButton } from '../../components/back-button.tsx'
 import { Panel } from '../../components/panel.tsx'
 import { RideRow } from '../../components/ride-row.tsx'
 import { Text } from '../../components/text.tsx'
@@ -15,6 +15,10 @@ export default function RidesScreen() {
 
   return (
     <View className="flex-1 bg-background pt-safe pb-safe">
+      <View className="flex-row items-center pt-2">
+        <BackButton accessibilityLabel="Volver al mapa" onPress={() => router.back()} />
+        <Text variant="title">Mis rutas</Text>
+      </View>
       <FlatList
         data={rides}
         keyExtractor={(ride) => ride.id}
@@ -22,7 +26,6 @@ export default function RidesScreen() {
           <RideRow ride={item} onPress={() => router.push(`/rides/${item.id}`)} />
         )}
         contentContainerStyle={{ gap: 10, padding: 14 }}
-        ListHeaderComponent={<Text variant="title">Mis rutas</Text>}
         ListEmptyComponent={
           <Panel
             title="Todavía no hay rutas"
@@ -30,9 +33,6 @@ export default function RidesScreen() {
           />
         }
       />
-      <View className="m-3.5">
-        <Button label="Volver al mapa" onPress={() => router.back()} variant="primary" />
-      </View>
     </View>
   )
 }

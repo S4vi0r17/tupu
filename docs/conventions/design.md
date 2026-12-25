@@ -10,7 +10,8 @@ Cómo se ven y se mueven las pantallas (0047). Las páginas se abren en el naveg
 | [street-cases.html](../design/street-cases.html) | Óvalos, tramos entre autos y carriles poco comunes |
 
 Muestran la meta, no lo que ya hace la app. Lo que la app garantiza está en
-[`features/`](../features/README.md).
+[`features/`](../features/README.md). Son anteriores a la hoja: donde dicen «Cancelar» o «Quitar ruta»,
+manda 0055.
 
 ## Color
 
@@ -56,6 +57,17 @@ Pedaleando, el teléfono está en el manubrio, a unos 70 cm: nada menor a 20 y n
   `primary`, uno por pantalla; `secondary`, dentro de un panel; `map`, suelto sobre el mapa.
 - Sin soles, llamas ni símbolos con significado inventado. Cada bloque informa algo.
 
+## La hoja
+
+Lo de abajo, fuera del pedaleo, es una `Sheet` pegada al borde (0055). `Panel` es la tarjeta flotante:
+los avisos y el pedaleo.
+
+- La flecha en escalera de arriba es el agarre. Apunta a dónde va la hoja: abajo, o arriba si está
+  plegada. Tocarla hace lo mismo que deslizar.
+- Deslizar abajo es volver; en el inicio, plegar. Por eso no lleva ✕ ni «Cancelar».
+- Sigue al dedo. Si adentro hay scroll, primero termina el scroll.
+- Nunca pasa de la barra de estado ni queda bajo el teclado: lo que no entra se desliza adentro.
+
 ## Al pedalear
 
 - Un número manda: la distancia al giro. El avance del viaje va abajo.
@@ -74,12 +86,12 @@ Se ve funcionando en [motion.html](../design/motion.html) (0053).
 | Pieza | Cuándo | Duración |
 |---|---|---|
 | Tocar | Se apoya el dedo en un botón | 100 ms |
-| Salir | Un panel se va, sin rebote | 150 ms |
-| Aparecer | Vuelven los botones del inicio | 200 ms |
+| Salir | Una hoja o un panel se va, sin rebote | 150 ms |
 | Pasar | Se va a «Mis rutas» o a un recorrido | La de Android |
 | Tejer | Cambia el giro, o se llega | 450 ms |
 | Abrir | El mapa está listo: la flecha del arranque se desteje y el fondo sube en escalera | 830 ms |
-| Subir | Entra un panel, con resorte | 500 ms |
+| Subir | Entra una hoja o un panel, con resorte | 500 ms |
+| Seguir | La hoja va con el dedo; al soltarla vuelve con resorte | La del dedo, y 400 ms |
 | Trazar | Aparece la ruta en la vista previa, en 14 tramos | 500 ms |
 | Esperar | Se busca la ruta o el GPS. Es el único bucle | 1,4 s |
 

@@ -2,38 +2,53 @@ import { formatDistance, formatDuration } from '@tupu/geo'
 import { View } from 'react-native'
 import type { RoutePlan } from '../lib/route-plan.ts'
 import { Button } from './button.tsx'
-import { Panel } from './panel.tsx'
 import { Relief } from './relief.tsx'
-import { SearchPanel } from './search-panel.tsx'
+import { RouteEndpoints } from './route-endpoints.tsx'
+import { SearchSheet } from './search-sheet.tsx'
+import { Sheet } from './sheet.tsx'
 import { Text } from './text.tsx'
 import { WaitingSteps } from './waiting-steps.tsx'
 import { WayStrip } from './way-strip.tsx'
 
-type PreviewPanelProps = {
+type PreviewSheetProps = {
   plan: RoutePlan
   isLocationDenied: boolean
+  isStartOnMap: boolean
   onStart: () => void
   onOpenLegend: () => void
+  onChangeStart: () => void
+  onChangeDestination: () => void
   onPickStart: () => void
   onPickDestination: () => void
   onQuit: () => void
 }
 
-export function PreviewPanel({
+export function PreviewSheet({
   plan,
   isLocationDenied,
+  isStartOnMap,
   onStart,
   onOpenLegend,
+  onChangeStart,
+  onChangeDestination,
   onPickStart,
   onPickDestination,
   onQuit,
-}: PreviewPanelProps) {
-  const quit = <Button label="Quitar ruta" onPress={onQuit} />
+}: PreviewSheetProps) {
+  const quit = { slideLabel: 'Quitar ruta', onSlide: onQuit }
+  const endpoints = (
+    <RouteEndpoints
+      isStartOnMap={isStartOnMap}
+      onPressStart={onChangeStart}
+      onPressDestination={onChangeDestination}
+    />
+  )
 
   switch (plan.status) {
     case 'idle':
       return (
-        <Panel
+        <Sheet
+          {...quit}
           isAlert={isLocationDenied}
           title={isLocationDenied ? 'No sabemos dónde estás' : 'Buscando tu ubicación'}
           hint={
@@ -44,45 +59,46 @@ export function PreviewPanel({
         >
           {isLocationDenied ? null : <WaitingSteps />}
           <Button label="Marcar mi salida" onPress={onPickStart} variant="primary" />
-          {quit}
-        </Panel>
+        </Sheet>
       )
     case 'loading':
-      return <SearchPanel>{quit}</SearchPanel>
+      return <SearchSheet onQuit={onQuit} />
     case 'no-route':
       return (
-        <Panel
+        <Sheet
+          {...quit}
           isAlert
           title="No hay ruta en bici hasta ahí"
           hint="Prueba con un punto sobre una calle."
         >
+          {endpoints}
           <Button label="Mover el destino" onPress={onPickDestination} variant="primary" />
-          {quit}
-        </Panel>
+        </Sheet>
       )
     case 'unavailable':
       return (
-        <Panel
+        <Sheet
+          {...quit}
           isAlert
           title="No se pudo calcular la ruta"
           hint="Revisa tu señal o prueba en un rato."
         >
+          {endpoints}
           <Button label="Reintentar" onPress={plan.retry} variant="primary" />
-          {quit}
-        </Panel>
+        </Sheet>
       )
     case 'ready':
       return (
-        <Panel>
-          <View className="flex-row items-end justify-between">
+        <Sheet {...quit}>
+          <View className="flex-row flex-wrap items-baseline gap-x-3">
             <Text variant="total">{formatDuration(plan.durationS)}</Text>
             <Text variant="label">{formatDistance(plan.distanceM)}</Text>
           </View>
+          {endpoints}
           {plan.elevationM.length > 1 ? <Relief elevationM={plan.elevationM} /> : null}
           <WayStrip ways={plan.ways} onPress={onOpenLegend} />
           <Button label="Empezar" onPress={onStart} variant="primary" />
-          {quit}
-        </Panel>
+        </Sheet>
       )
   }
 }

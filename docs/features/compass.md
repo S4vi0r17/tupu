@@ -21,7 +21,8 @@ Un cono sobre el ciclista muestra hacia dónde apunta el teléfono (0025, 0027).
 
 | Regla | Por qué | Se comprueba |
 |---|---|---|
-| Pedaleando no salen los avisos de la brújula ni el de las ciclovías; sin permiso de ubicación o sin guardar, sí | No se resuelven en marcha, y tapan al ciclista (0052) | Prueba |
+| Los avisos de la brújula y el de las ciclovías salen solo en el inicio; sin permiso de ubicación o sin guardar, siempre | No impiden seguir, y taparían el mapa o al ciclista (0052) | Prueba |
+| En el inicio el aviso va arriba y se cierra con «Entendido»; no vuelve hasta abrir la app otra vez, salvo que cambie | Ya se leyó | Cerrarlo, emulador, 2026-12-25; que vuelva, sin verificar |
 | Sin magnetómetro no se dibuja el cono | Apuntaría a cualquier lado | Sin verificar: falta un teléfono sin magnetómetro |
 | Las once primeras lecturas no piden calibrar, aunque Android diga 0 | Android arranca siempre en 0 | Calle, 2026-09-10 |
 | Con precisión 2 o más no se pide calibrar | | Calle, 2026-09-10 |

@@ -5,8 +5,8 @@ it.each<[Screen, Screen | null]>([
   ['home', null],
   ['legend', 'home'],
   ['destination', 'home'],
-  ['pick-destination', 'destination'],
-  ['coordinates', 'destination'],
+  ['pick-destination', 'home'],
+  ['coordinates', 'home'],
   ['preview', 'home'],
   ['start', 'preview'],
   ['pick-start', 'start'],
@@ -17,6 +17,8 @@ it.each<[Screen, Screen | null]>([
 })
 
 it('cambiar el destino de una ruta y arrepentirse vuelve a la vista previa', () => {
+  expect(previousScreen('pick-destination', true)).toBe('destination')
+  expect(previousScreen('coordinates', true)).toBe('destination')
   expect(previousScreen('destination', true)).toBe('preview')
 })
 

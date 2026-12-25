@@ -3,15 +3,15 @@ import { useState } from 'react'
 import { Keyboard, TextInput } from 'react-native'
 import { parseCoordinates } from '../lib/coordinates.ts'
 import { Button } from './button.tsx'
-import { Panel } from './panel.tsx'
+import { Sheet } from './sheet.tsx'
 import { Text } from './text.tsx'
 
-type CoordinatesPanelProps = {
+type CoordinatesSheetProps = {
   onSubmit: (point: Point) => void
   onCancel: () => void
 }
 
-export function CoordinatesPanel({ onSubmit, onCancel }: CoordinatesPanelProps) {
+export function CoordinatesSheet({ onSubmit, onCancel }: CoordinatesSheetProps) {
   const [text, setText] = useState('')
   const [isInvalid, setIsInvalid] = useState(false)
 
@@ -32,7 +32,7 @@ export function CoordinatesPanel({ onSubmit, onCancel }: CoordinatesPanelProps) 
   }
 
   return (
-    <Panel title="Pega las coordenadas">
+    <Sheet title="Pega las coordenadas" slideLabel="Volver" onSlide={cancel}>
       <TextInput
         autoFocus
         value={text}
@@ -52,7 +52,6 @@ export function CoordinatesPanel({ onSubmit, onCancel }: CoordinatesPanelProps) 
           : 'Como las copia Google Maps.'}
       </Text>
       <Button label="Ir ahí" onPress={submit} variant="primary" />
-      <Button label="Cancelar" onPress={cancel} />
-    </Panel>
+    </Sheet>
   )
 }

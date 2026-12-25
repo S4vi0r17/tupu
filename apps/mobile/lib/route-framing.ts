@@ -2,8 +2,8 @@ import type { CameraRef, LngLatBounds } from '@maplibre/maplibre-react-native'
 import { type RefObject, useEffect } from 'react'
 import type { CameraMode } from './follow-camera.ts'
 
-// Deja libres los dos puntos arriba y el panel abajo
-const PADDING = { top: 190, right: 40, bottom: 385, left: 40 }
+// Deja libre la hoja de abajo, con aire: la salida puede estar a unos metros del trazado
+const PADDING = { top: 90, right: 40, bottom: 450, left: 40 }
 const EASE_MS = 600
 
 type RouteFramingOptions = {
