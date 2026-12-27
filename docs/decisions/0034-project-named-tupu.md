@@ -1,6 +1,6 @@
 # 0034 — El proyecto se llama `tupu`
 
-Aceptada · 2026-09-09
+Aceptada · 2026-09-09 · Reemplazada en parte por 0056
 
 ## Contexto
 

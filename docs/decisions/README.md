@@ -38,7 +38,7 @@ Una por archivo. El formato y cuándo escribir una, en
 | [0031](0031-biome-for-lint-and-format.md) | Biome para lint y formato |  |
 | [0032](0032-zod-for-contracts.md) | Zod para validar y definir los contratos | Ampliada por 0046 |
 | [0033](0033-drizzle-on-the-phone.md) | Drizzle también en el teléfono |  |
-| [0034](0034-project-named-tupu.md) | El proyecto se llama `tupu` |  |
+| [0034](0034-project-named-tupu.md) | El proyecto se llama `tupu` | Reemplazada en parte por 0056 |
 | [0035](0035-bun-hoisted-linker.md) | Bun instala con enlazador plano | Reemplazada por 0037 |
 | [0036](0036-nativewind-for-styles.md) | NativeWind para los estilos del móvil | Reemplazada en parte por 0048 |
 | [0037](0037-bun-isolated-linker.md) | Bun se queda con el enlazador aislado | Reemplaza a 0035 |
@@ -60,3 +60,4 @@ Una por archivo. El formato y cuándo escribir una, en
 | [0053](0053-motion-and-waiting.md) | Todo movimiento avisa algo, y la única espera es la greca | Amplía a 0047. Reemplazada en parte por 0054 y 0055 |
 | [0054](0054-splash-unweaves.md) | El arranque se desteje al irse | Reemplaza en parte a 0053 |
 | [0055](0055-sheet-that-follows-the-finger.md) | Lo de abajo es una hoja que sigue al dedo | Reemplaza en parte a 0053 |
+| [0056](0056-tupu-capitalized-for-people.md) | El nombre se escribe `Tupu`; los identificadores, en minúscula | Reemplaza en parte a 0034 |

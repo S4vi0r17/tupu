@@ -1,6 +1,6 @@
 ---
 name: cerrar-tarea
-description: Cierra una tarea de tupu - revisa el diff, verifica, deja los docs y el roadmap al día y hace los commits. Usar al terminar cualquier cambio, antes de reportar.
+description: Cierra una tarea de Tupu - revisa el diff, verifica, deja los docs y el roadmap al día y hace los commits. Usar al terminar cualquier cambio, antes de reportar.
 ---
 
 # Cerrar tarea

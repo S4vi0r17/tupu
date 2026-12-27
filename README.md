@@ -1,4 +1,4 @@
-# tupu
+# Tupu
 
 App para ciclistas en Lima: ciclovías en el mapa, rutas en bici con voz en cada giro y recorridos
 grabados en el teléfono.

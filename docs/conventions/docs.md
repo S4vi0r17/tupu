@@ -6,7 +6,7 @@ El contenido en español; los nombres de archivos y carpetas en inglés, en min�
 ## Dónde va cada cosa
 
 ```
-README.md                 qué es tupu, en una línea, y cómo levantarlo
+README.md                 qué es Tupu, en una línea, y cómo levantarlo
 AGENTS.md                 punto de partida para cualquier agente de IA
 infra/README.md           despliegue y tamaño del VPS
 docs/

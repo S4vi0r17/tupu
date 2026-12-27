@@ -1,4 +1,4 @@
-# tupu: instrucciones para agentes
+# Tupu: instrucciones para agentes
 
 Instrucciones para cualquier agente de IA en este repo. Claude Code, Codex, Copilot, Windsurf, Cline
 y Zed leen este archivo.
@@ -36,7 +36,7 @@ Una por tema. Leer la que aplique antes de tocar algo:
   se comparó; para cambiarla se escribe una nueva que la reemplace.
 - Separar lo que necesita el MVP ahora de lo que se agrega después.
 - Preferir lo que hoy cuesta poco y evita una migración, aunque no sea lo más barato hoy.
-- Explicar antes de pedir una decisión: qué es la herramienta y qué problema de tupu resuelve,
+- Explicar antes de pedir una decisión: qué es la herramienta y qué problema de Tupu resuelve,
   con el ejemplo real. Después las opciones, cada una con lo que se paga.
 
 Antes de escribir se usa su skill: `escribir-codigo`, `escribir-documentos` o `escribir-mensajes`. Al
