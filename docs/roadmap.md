@@ -48,7 +48,8 @@ ya se llama `Tupu` (0056).
 
 Producción sigue en la versión del 2026-10-16, sin `maneuvers` (comprobado el 2026-12-26): la app de
 hoy no funciona contra ella. Cuando desarrollo pase la prueba de la calle, PR de `develop` a `main`
-([workflow.md](conventions/workflow.md)).
+([workflow.md](conventions/workflow.md)). Después, un APK nuevo que apunte a producción
+([commands.md](commands.md#apk)).
 
 ## Pendientes sin decisión
 
