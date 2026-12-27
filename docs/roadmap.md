@@ -2,7 +2,7 @@
 
 Estado del proyecto y lo que queda. Las decisiones están en [`decisions/`](decisions/).
 
-Actualizado el 2026-12-25.
+Actualizado el 2026-12-26.
 
 ## Estado del MVP
 
@@ -25,7 +25,7 @@ Actualizado el 2026-12-25.
 
 Próximo paso, en este orden:
 
-1. **Probar la hoja en el teléfono**, con el APK del 2026-12-25 (0055): que siga al dedo sin saltos, que
+1. **Probar la hoja en el teléfono**, con el APK del 2026-12-26 (0055): que siga al dedo sin saltos, que
    no baje con un roce ni cueste bajarla (60 px, a ojo: `SLIDE_PX` en `lib/sheet-slide.ts`), y que el
    teclado no tape «Ir ahí».
 2. **Probar todo en la calle, en una sola salida.** Anotar el resultado en cada regla de
@@ -43,10 +43,11 @@ Próximo paso, en este orden:
 3. **Corregir lo que falle** en esas pruebas, si algo falla.
 4. **Voz y grabación con la pantalla apagada** (0015, 0050).
 
-El API de desarrollo ya tiene lo que la app pide. El APK del 2026-12-25 apunta a él.
+El API de desarrollo ya tiene lo que la app pide. El APK del 2026-12-26 apunta a él y
+ya se llama `Tupu` (0056).
 
-Producción sigue en la versión del 2026-10-16, sin `maneuvers`: la app de hoy no funciona contra ella.
-Cuando desarrollo pase la prueba de la calle, PR de `develop` a `main`
+Producción sigue en la versión del 2026-10-16, sin `maneuvers` (comprobado el 2026-12-26): la app de
+hoy no funciona contra ella. Cuando desarrollo pase la prueba de la calle, PR de `develop` a `main`
 ([workflow.md](conventions/workflow.md)).
 
 ## Pendientes sin decisión

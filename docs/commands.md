@@ -63,7 +63,16 @@ adb install -r apps/mobile/android/app/build/outputs/apk/release/app-release.apk
 Unos cinco minutos. No necesita Metro. Va firmado con la clave de depuración de Expo: sirve para
 probar, no para repartir (ver EAS en la [roadmap](roadmap.md)).
 
-`EXPO_PUBLIC_API_URL` queda dentro del APK. Para comprobar a qué API apunta y qué permisos trae:
+`EXPO_PUBLIC_API_URL` queda dentro del APK, y sale de `.env` si no se pasa. Mientras producción no tenga
+`maneuvers`, el APK va contra desarrollo; el paquete de JavaScript se rehace aparte, para que Gradle no
+reutilice uno con la dirección anterior:
+
+```sh
+export EXPO_PUBLIC_API_URL=https://tupu-api.dev.s4vi0r.dev
+apps/mobile/android/gradlew -p apps/mobile/android :app:createBundleReleaseJsAndAssets --rerun
+```
+
+Para comprobar a qué API apunta y qué permisos trae:
 
 ```sh
 APK=apps/mobile/android/app/build/outputs/apk/release/app-release.apk
@@ -87,6 +96,9 @@ adb shell dumpsys audio | grep tts    # cada vez que la voz habló
 
 - Un agente crea el suyo, con `-no-window -port 5584`, y no toca el que la persona tenga abierto.
 - Sin `-gpu host`, el mapa sale sin nombres de calles y sin líneas punteadas.
+- Se compila con el emulador cerrado. Los dos a la vez acabaron con los 32 GB y Linux cerró la sesión
+  (2026-12-26). Tope para la compilación: `systemd-run --user --scope -p MemoryMax=8G`, con
+  `--no-daemon --max-workers=4`.
 - Con 3 GB, Android cerró la app recién abierta por falta de memoria.
 - El emulador es x86_64 y el teléfono arm64: con `-PreactNativeArchitectures=arm64-v8a,x86_64`,
   `assembleRelease` hace un APK que sirve en los dos.
