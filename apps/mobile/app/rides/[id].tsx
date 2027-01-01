@@ -56,7 +56,7 @@ export default function RideScreen() {
     return (
       <View className="flex-1 justify-end bg-background">
         <Sheet title="Este recorrido no tiene trazo" slideLabel="Volver" onSlide={router.back}>
-          <Button label="Borrar" onPress={remove} />
+          <Button label="Borrar" icon="delete" onPress={remove} />
           <Button label="Volver" onPress={router.back} variant="primary" />
         </Sheet>
       </View>
@@ -87,7 +87,7 @@ export default function RideScreen() {
             onSlide={() => setIsDeleting(false)}
           >
             <Button label="Conservar" onPress={() => setIsDeleting(false)} variant="primary" />
-            <Button label="Borrar" onPress={remove} />
+            <Button label="Borrar" icon="delete" onPress={remove} />
           </Sheet>
         ) : (
           <Sheet key="ride" slideLabel="Volver" onSlide={router.back} title={formatDay(startedAt)}>
@@ -105,10 +105,10 @@ export default function RideScreen() {
                 <Button label="Volver" onPress={router.back} />
               </View>
               <View className="flex-1">
-                <Button label="Borrar" onPress={() => setIsDeleting(true)} />
+                <Button label="Borrar" icon="delete" onPress={() => setIsDeleting(true)} />
               </View>
             </View>
-            <Button label="Ir de nuevo" onPress={goAgain} variant="primary" />
+            <Button label="Ir de nuevo" icon="again" onPress={goAgain} variant="primary" />
           </Sheet>
         )}
       </View>

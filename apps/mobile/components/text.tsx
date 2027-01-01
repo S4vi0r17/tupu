@@ -16,6 +16,7 @@ const VARIANTS = {
   label: 'font-sans text-[20px] font-semibold',
   body: 'font-sans text-[20px] leading-[26px]',
   field: 'font-sans text-[17px] font-semibold',
+  tile: 'font-sans text-[15px] font-semibold',
   help: 'font-sans text-[15px]',
 } as const
 

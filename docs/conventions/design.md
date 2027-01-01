@@ -41,7 +41,7 @@ su teléfono.
 | Pendiente y lo que viene | 22 |
 | Botones, y el texto de un panel | 20 |
 | Campos | 17 |
-| Ayuda | 15 |
+| Ayuda, y el nombre en la ficha de un lugar | 15 |
 
 Cada uso es una variante de `Text`, y `tone` da el color. Un tamaño nuevo entra primero en esta tabla.
 
@@ -50,11 +50,13 @@ Pedaleando, el teléfono está en el manubrio, a unos 70 cm: nada menor a 20 y n
 
 ## Forma
 
-- Flechas, avance, relieve y botón principal salen de la misma cuadrícula de bloques.
+- Flechas, íconos, avance, relieve y botón principal salen de la misma cuadrícula de bloques.
 - Esquinas en escalón o de 4 px. Lo redondo es solo el ciclista, su punto y su
   cono, y las marcas de la ruta: vacía en la salida, llena en la llegada.
-- Controles de 48 px o más; el principal, 54. `Button` tiene tres variantes:
-  `primary`, uno por pantalla; `secondary`, dentro de un panel; `map`, suelto sobre el mapa.
+- Controles de 48 px o más; el principal, 54. `Button` tiene cuatro variantes:
+  `primary`, uno por pantalla; `secondary`, dentro de un panel; `row`, la entrada a otra pantalla;
+  `map`, suelto sobre el mapa.
+- Un ícono es un dibujo de 11 × 11 en `icon.tsx`, y siempre va con su palabra (0062).
 - Sin soles, llamas ni símbolos con significado inventado. Cada bloque informa algo.
 
 ## La hoja

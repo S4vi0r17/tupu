@@ -1,4 +1,4 @@
-import { View } from 'react-native'
+import { PixelRatio, View } from 'react-native'
 
 type BlocksProps = {
   // `#` es un bloque, lo demás queda vacío
@@ -8,17 +8,26 @@ type BlocksProps = {
 }
 
 export function Blocks({ rows, blockSize, color }: BlocksProps) {
-  const blocks = rows.flatMap((row, y) =>
-    [...row].flatMap((cell, x) => (cell === '#' ? [{ x, y }] : [])),
+  // En píxeles enteros: si no, entre filas se ve una raya
+  const size = PixelRatio.roundToNearestPixel(blockSize)
+
+  // Una vista por tramo y no por bloque: un ícono pasa de unas 70 a unas 20
+  const runs = rows.flatMap((row, y) =>
+    [...row.matchAll(/#+/g)].map(({ index, 0: run }) => ({ x: index, y, length: run.length })),
   )
 
   return (
-    <View style={{ width: (rows[0]?.length ?? 0) * blockSize, height: rows.length * blockSize }}>
-      {blocks.map(({ x, y }) => (
+    <View style={{ width: (rows[0]?.length ?? 0) * size, height: rows.length * size }}>
+      {runs.map(({ x, y, length }) => (
         <View
           key={`${x}-${y}`}
           className={`absolute ${color}`}
-          style={{ left: x * blockSize, top: y * blockSize, width: blockSize, height: blockSize }}
+          style={{
+            left: x * size,
+            top: y * size,
+            width: length * size,
+            height: size,
+          }}
         />
       ))}
     </View>

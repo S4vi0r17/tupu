@@ -11,7 +11,7 @@ export function StartSheet({ onUseLocation, onPickOnMap, onCancel }: StartSheetP
   return (
     <Sheet title="¿De dónde sales?" slideLabel="Volver" onSlide={onCancel}>
       <Button label="Mi ubicación" onPress={onUseLocation} variant="primary" />
-      <Button label="Marcar en el mapa" onPress={onPickOnMap} />
+      <Button label="Marcar en el mapa" icon="pin" onPress={onPickOnMap} />
     </Sheet>
   )
 }
