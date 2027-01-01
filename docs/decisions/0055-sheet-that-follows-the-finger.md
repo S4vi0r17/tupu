@@ -1,6 +1,6 @@
 # 0055 — Lo de abajo es una hoja que sigue al dedo
 
-Aceptada · 2026-12-25 · Reemplaza en parte a 0053
+Aceptada · 2026-12-25 · Reemplaza en parte a 0053 · Reemplazada en parte por 0059
 
 ## Contexto
 

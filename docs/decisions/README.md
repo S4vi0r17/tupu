@@ -59,7 +59,8 @@ Una por archivo. El formato y cuándo escribir una, en
 | [0052](0052-readable-from-the-handlebar.md) | Al pedalear, todo se lee desde el manubrio |  |
 | [0053](0053-motion-and-waiting.md) | Todo movimiento avisa algo, y la única espera es la greca | Amplía a 0047. Reemplazada en parte por 0054 y 0055 |
 | [0054](0054-splash-unweaves.md) | El arranque se desteje al irse | Reemplaza en parte a 0053 |
-| [0055](0055-sheet-that-follows-the-finger.md) | Lo de abajo es una hoja que sigue al dedo | Reemplaza en parte a 0053 |
+| [0055](0055-sheet-that-follows-the-finger.md) | Lo de abajo es una hoja que sigue al dedo | Reemplaza en parte a 0053 · Reemplazada en parte por 0059 |
 | [0056](0056-tupu-capitalized-for-people.md) | El nombre se escribe `Tupu`; los identificadores, en minúscula | Reemplaza en parte a 0034 |
 | [0057](0057-riding-direction-from-gps.md) | Al pedalear, la dirección sale del GPS | Reemplaza en parte a 0025 y 0027 |
 | [0058](0058-no-speedometer.md) | Sin velocímetro | Reemplaza en parte a 0040 |
+| [0059](0059-back-button-on-a-saved-ride.md) | Un recorrido guardado lleva el botón «Volver» | Reemplaza en parte a 0055 |

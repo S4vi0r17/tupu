@@ -23,6 +23,7 @@ tablas, en [data-model.md](../data-model.md#teléfono).
 | «Mis rutas» está en el inicio y lista del más nuevo al más viejo, con fecha, distancia y tiempo | | El orden, prueba; la pantalla, emulador, 2026-12-25 |
 | Cada uno lleva su trazo en bloques, con el norte arriba y sin estirarse | Se reconoce sin leer, y sin cargar un mapa por fila | El trazo, prueba; la fila, emulador, 2026-12-25 |
 | Al tocar uno se ve su trazo en el mapa, con el norte arriba | | Emulador, 2026-12-25 |
+| En un recorrido, «Volver» es el botón principal y «Borrar» va encima. Al preguntar, «Conservar» cae donde estaba «Borrar» | Dos toques seguidos no borran (0059) | Sin verificar |
 | «Borrar» pregunta antes, y borra también sus puntos | | Los puntos, prueba; la pregunta, emulador, 2026-12-25 |
 | Sin recorridos: «Todavía no hay rutas» | | Emulador, 2026-12-25 |
 | Desinstalar la app los borra | No hay cuentas (0010) | |

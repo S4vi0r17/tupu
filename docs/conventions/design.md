@@ -63,7 +63,8 @@ los avisos y el pedaleo.
 
 - La flecha en escalera de arriba es el agarre. Apunta a dónde va la hoja: abajo, o arriba si está
   plegada. Tocarla hace lo mismo que deslizar.
-- Deslizar abajo es volver; en el inicio, plegar. Por eso no lleva ✕ ni «Cancelar».
+- Deslizar abajo es volver; en el inicio, plegar. Por eso no lleva ✕ ni «Cancelar». Un
+  recorrido guardado sí lleva «Volver», para que «Borrar» no sea el único botón (0059).
 - Sigue al dedo. Si adentro hay scroll, primero termina el scroll.
 - Nunca pasa de la barra de estado ni queda bajo el teclado: lo que no entra se desliza adentro.
 

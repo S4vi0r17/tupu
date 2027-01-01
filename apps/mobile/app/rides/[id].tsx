@@ -13,7 +13,7 @@ import { formatDay } from '../../lib/ride-date.ts'
 import { deleteRide, findRide, ridePath } from '../../lib/rides.ts'
 import { boundsOf, lineOf } from '../../lib/route-line.ts'
 
-const PADDING = { top: 80, right: 40, bottom: 260, left: 40 }
+const PADDING = { top: 80, right: 40, bottom: 330, left: 40 }
 
 function loadRide(id: string) {
   const ride = findRide(db, id)
@@ -40,6 +40,7 @@ export default function RideScreen() {
       <View className="flex-1 justify-end bg-background">
         <Sheet title="Este recorrido no tiene trazo" slideLabel="Volver" onSlide={router.back}>
           <Button label="Borrar" onPress={remove} />
+          <Button label="Volver" onPress={router.back} variant="primary" />
         </Sheet>
       </View>
     )
@@ -75,7 +76,9 @@ export default function RideScreen() {
             hint={`Salida ${formatClock(new Date(startedAt))}`}
           >
             <RideFigures ride={ride} />
+            {/* Encima de «Volver»: ahí cae después «Conservar», y un doble toque no borra (0059) */}
             <Button label="Borrar" onPress={() => setIsDeleting(true)} />
+            <Button label="Volver" onPress={router.back} variant="primary" />
           </Sheet>
         )}
       </View>
