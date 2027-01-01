@@ -104,9 +104,11 @@ icon-rotate del cono
 
 | Situación | Cómo se detecta | Qué ve el usuario |
 |---|---|---|
-| Sin magnetómetro | Ninguna lectura en 6 s | Aviso, y no se dibuja el cono |
+| Sin magnetómetro | Ninguna lectura en 6 s | Aviso, y cono solo al pedalear en movimiento |
 | Descalibrada | Nivel de Android menor a 2, tras 12 lecturas | Pedido de mover el teléfono en ocho |
 | Sin permiso de ubicación | Respuesta del diálogo | Aviso |
+
+Al pedalear, `lib/course.ts` da el rumbo del GPS y reemplaza al de la brújula antes del filtro (0057).
 
 El cono se alinea al mapa y no a la pantalla, así gira con él en `follow-heading`.
 
@@ -127,7 +129,7 @@ voz y la grabación necesitan la pantalla apagada. Por eso la app requiere Googl
 |---|---|---|
 | `free` | Quieto | Solo con dos dedos |
 | `follow` | El ciclista | Norte arriba |
-| `follow-heading` | El ciclista | El de la brújula |
+| `follow-heading` | El ciclista | El del cono |
 
 El botón que los cicla está solo en el inicio; al pedalear se usa `follow-heading` y, si un dedo mueve
 el mapa, `free` (0049).

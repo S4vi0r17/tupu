@@ -33,6 +33,7 @@ import { SplashCurtain } from '../components/splash-curtain.tsx'
 import { StartSheet } from '../components/start-sheet.tsx'
 import { useArrival } from '../lib/arrival.ts'
 import { useBaseMap } from '../lib/base-map.ts'
+import { useCourse } from '../lib/course.ts'
 import { useCycleways } from '../lib/cycleways.ts'
 import { useFollowCamera } from '../lib/follow-camera.ts'
 import { useFollowZoom } from '../lib/follow-zoom.ts'
@@ -59,7 +60,6 @@ export default function MapScreen() {
   const { permission, fix } = useCurrentLocation()
   const point = fix?.point ?? null
   const kmh = useSpeed(fix)
-  const { degrees, hasCompass, needsCalibration } = useHeading(permission === 'granted')
 
   const [isMapReady, setIsMapReady] = useState(false)
   const mapRef = useRef<MapRef>(null)
@@ -69,6 +69,8 @@ export default function MapScreen() {
 
   const [screen, setScreen] = useState<Screen>('home')
   const isRiding = isRideActive(screen)
+  const course = useCourse(fix, isRiding)
+  const { degrees, hasCompass, needsCalibration } = useHeading(permission === 'granted', course)
   const isPicking = screen === 'pick-destination' || screen === 'pick-start'
   const { route, step, doneLine, isRerouting } = useRide({
     // También al llegar: apagarla cortaría «Ha llegado a su destino»

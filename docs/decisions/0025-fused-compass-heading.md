@@ -1,6 +1,6 @@
 # 0025 — La brújula usa el rumbo fusionado del sistema, suavizado en el círculo
 
-Aceptada · 2026-09-08
+Aceptada · 2026-09-08 · Reemplazada en parte por 0057
 
 ## Contexto
 

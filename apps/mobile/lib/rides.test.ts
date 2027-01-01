@@ -27,6 +27,7 @@ const fix = (meters: number, atS: number, accuracyM = 5) => ({
   accuracyM,
   altitudeM: null,
   speedMps: null,
+  courseDegrees: null,
   atMs: atS * 1000,
 })
 

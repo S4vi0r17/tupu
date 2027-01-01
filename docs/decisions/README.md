@@ -29,9 +29,9 @@ Una por archivo. El formato y cuándo escribir una, en
 | [0022](0022-commit-messages-in-english.md) | Mensajes de commit en inglés, con Conventional Commits | Reemplaza en parte a 0003 |
 | [0023](0023-no-ci-dokploy-deploys.md) | Sin CI: Dokploy despliega al mergear |  |
 | [0024](0024-no-tests-during-mvp.md) | Sin tests durante el MVP | Reemplazada por 0044 |
-| [0025](0025-fused-compass-heading.md) | La brújula usa el rumbo fusionado del sistema, suavizado en el círculo |  |
+| [0025](0025-fused-compass-heading.md) | La brújula usa el rumbo fusionado del sistema, suavizado en el círculo | Reemplazada en parte por 0057 |
 | [0026](0026-cycleways-drawn-from-tiles.md) | Las ciclovías se dibujan desde el tile | Reemplazada por 0038 |
-| [0027](0027-compass-shows-facing-direction.md) | La brújula muestra hacia dónde mira el teléfono, no el destino | Reemplaza en parte a 0010 · Reemplazada en parte por 0039 |
+| [0027](0027-compass-shows-facing-direction.md) | La brújula muestra hacia dónde mira el teléfono, no el destino | Reemplaza en parte a 0010 · Reemplazada en parte por 0039 y 0057 |
 | [0028](0028-destination-by-map-or-coordinates.md) | El destino se elige tocando el mapa o pegando coordenadas |  |
 | [0029](0029-valhalla-cycling-profile.md) | Perfil ciclista: prioriza ciclovía y evita subidas |  |
 | [0030](0030-no-api-rate-limit.md) | Sin límite de uso en el API, con disparador |  |
@@ -61,3 +61,4 @@ Una por archivo. El formato y cuándo escribir una, en
 | [0054](0054-splash-unweaves.md) | El arranque se desteje al irse | Reemplaza en parte a 0053 |
 | [0055](0055-sheet-that-follows-the-finger.md) | Lo de abajo es una hoja que sigue al dedo | Reemplaza en parte a 0053 |
 | [0056](0056-tupu-capitalized-for-people.md) | El nombre se escribe `Tupu`; los identificadores, en minúscula | Reemplaza en parte a 0034 |
+| [0057](0057-riding-direction-from-gps.md) | Al pedalear, la dirección sale del GPS | Reemplaza en parte a 0025 y 0027 |

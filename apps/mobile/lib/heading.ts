@@ -22,14 +22,20 @@ export type Heading = {
 }
 
 // Sin permiso de ubicación Android no arranca el sensor: por eso `enabled` (0025)
-export function useHeading(enabled: boolean): Heading {
+// Con `courseDegrees`, la brújula no cuenta (0057)
+export function useHeading(enabled: boolean, courseDegrees: number | null): Heading {
   const [degrees, setDegrees] = useState<number | null>(null)
   const [hasCompass, setHasCompass] = useState(true)
   const [needsCalibration, setNeedsCalibration] = useState(false)
 
-  const target = useRef<number | null>(null)
+  const compass = useRef<number | null>(null)
+  const course = useRef<number | null>(null)
   const smoothed = useRef<number | null>(null)
   const readings = useRef(0)
+
+  useEffect(() => {
+    course.current = courseDegrees
+  }, [courseDegrees])
 
   useEffect(() => {
     if (!enabled) return
@@ -40,9 +46,10 @@ export function useHeading(enabled: boolean): Heading {
     const timeout = setTimeout(() => setHasCompass(false), SENSOR_TIMEOUT_MS)
 
     const tick = setInterval(() => {
-      if (target.current === null) return
+      const target = course.current ?? compass.current
+      if (target === null) return
 
-      smoothed.current = smoothHeadingDegrees(smoothed.current, target.current)
+      smoothed.current = smoothHeadingDegrees(smoothed.current, target)
       setDegrees(Math.round(smoothed.current) % 360)
     }, TICK_MS)
 
@@ -53,7 +60,7 @@ export function useHeading(enabled: boolean): Heading {
         readings.current += 1
 
         // trueHeading es -1 hasta el primer fix; en Lima la declinación es de un par de grados
-        target.current = reading.trueHeading >= 0 ? reading.trueHeading : reading.magHeading
+        compass.current = reading.trueHeading >= 0 ? reading.trueHeading : reading.magHeading
 
         setNeedsCalibration(
           readings.current >= CALIBRATION_GRACE_READINGS && reading.accuracy < MIN_TRUSTED_ACCURACY,

@@ -12,6 +12,8 @@ export type Fix = {
   accuracyM: number
   altitudeM: number | null
   speedMps: number | null
+  // Hacia dónde avanza, desde el norte
+  courseDegrees: number | null
   atMs: number
 }
 
@@ -45,6 +47,8 @@ export function useCurrentLocation(): CurrentLocation {
             accuracyM: coords.accuracy ?? Number.MAX_SAFE_INTEGER,
             altitudeM: coords.altitude,
             speedMps: coords.speed,
+            // Android da 0 cuando no sabe el rumbo
+            courseDegrees: coords.heading || null,
             atMs: timestamp,
           }),
       )
