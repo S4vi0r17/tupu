@@ -1,6 +1,6 @@
 # 0060 — Los lugares se guardan en el teléfono, hasta cuatro
 
-Aceptada · 2026-12-31 · Amplía a 0028
+Aceptada · 2026-12-31 · Amplía a 0028 · Reemplazada en parte por 0061
 
 ## Contexto
 

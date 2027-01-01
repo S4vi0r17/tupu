@@ -5,7 +5,9 @@ import type { Place } from '../lib/places.ts'
 import { Button } from './button.tsx'
 import { CameraModeButton } from './camera-mode-button.tsx'
 import { LegendButton } from './legend-button.tsx'
+import { PlaceTiles } from './place-tiles.tsx'
 import { Sheet } from './sheet.tsx'
+import { Text } from './text.tsx'
 
 type HomeSheetProps = {
   mode: CameraMode
@@ -14,7 +16,7 @@ type HomeSheetProps = {
   onCycleMode: () => void
   onOpenLegend: () => void
   onPickOnMap: () => void
-  onPasteCoordinates: () => void
+  onAddPlace: () => void
   onOpenRides: () => void
 }
 
@@ -25,7 +27,7 @@ export function HomeSheet({
   onCycleMode,
   onOpenLegend,
   onPickOnMap,
-  onPasteCoordinates,
+  onAddPlace,
   onOpenRides,
 }: HomeSheetProps) {
   const [isFolded, setIsFolded] = useState(false)
@@ -44,24 +46,12 @@ export function HomeSheet({
       >
         {isFolded ? null : (
           <>
-            {places.length > 0 ? (
-              <View className="flex-row flex-wrap gap-2.5">
-                {places.map((place) => (
-                  <View key={place.id} className="grow basis-[45%]">
-                    <Button label={place.name} onPress={() => onGoTo(place)} />
-                  </View>
-                ))}
-              </View>
-            ) : null}
-            <Button label="Marcar en el mapa" onPress={onPickOnMap} variant="primary" />
-            <View className="flex-row flex-wrap gap-2.5">
-              <View className="grow">
-                <Button label="Pegar coordenadas" onPress={onPasteCoordinates} />
-              </View>
-              <View className="grow">
-                <Button label="Mis rutas" onPress={onOpenRides} />
-              </View>
-            </View>
+            <Button label="Marcar en el mapa" icon="pin" onPress={onPickOnMap} variant="primary" />
+            <View className="h-px bg-border" />
+            <Text variant="label">Mis lugares</Text>
+            <PlaceTiles places={places} onGoTo={onGoTo} onAdd={onAddPlace} />
+            <View className="h-px bg-border" />
+            <Button label="Mis rutas" icon="rides" onPress={onOpenRides} variant="row" />
           </>
         )}
       </Sheet>

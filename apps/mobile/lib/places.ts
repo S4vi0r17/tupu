@@ -35,6 +35,12 @@ export function placeNear(known: readonly Place[], point: Point): Place | null {
   return nearest?.place ?? null
 }
 
+export function placeIcon(name: string): 'home' | 'work' | 'pin' {
+  const known = name.toLowerCase()
+  if (known === 'casa') return 'home'
+  return known === 'trabajo' ? 'work' : 'pin'
+}
+
 export function rideTitle(from: Place | null, to: Place | null): string | null {
   if (from && to) return `De ${from.name} a ${to.name}`
   if (to) return `A ${to.name}`

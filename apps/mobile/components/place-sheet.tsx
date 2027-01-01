@@ -4,14 +4,14 @@ import { Button } from './button.tsx'
 import { Sheet } from './sheet.tsx'
 import { TextField } from './text-field.tsx'
 
-// Lo que entra en medio ancho del inicio
+// Más largo, en su ficha del inicio no se reconocería
 const MAX_NAME_LENGTH = 14
 
 type PlaceSheetProps = {
   // `null` si todavía no está guardado
   savedName: string | null
   onSave: (name: string) => void
-  onDelete: () => void
+  onDelete?: () => void
   onCancel: () => void
 }
 
@@ -48,7 +48,7 @@ export function PlaceSheet({ savedName, onSave, onDelete, onCancel }: PlaceSheet
       />
       <Button label="Guardar" onPress={save} variant="primary" />
       {/* Abajo: «Guardar» cae donde estaba «Editar lugar», y un doble toque no borra (0059) */}
-      {savedName ? <Button label="Borrar" onPress={() => leave(onDelete)} /> : null}
+      {onDelete ? <Button label="Borrar" icon="delete" onPress={() => leave(onDelete)} /> : null}
     </Sheet>
   )
 }

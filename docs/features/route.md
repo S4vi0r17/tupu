@@ -1,7 +1,7 @@
 # Ruta en bici entre dos puntos
 
 Se elige un destino en el mapa o pegando coordenadas, se mira la ruta entera y se toca «Empezar»
-(0028, 0029, 0040, 0047).
+(0028, 0029, 0040, 0047, 0061).
 
 ## Los pasos
 
@@ -30,6 +30,8 @@ flowchart LR
 |---|---|---|
 | Marcar en el mapa: el marcador queda fijo al centro y se mueve el mapa; «Ir aquí» toma ese punto | Es más exacto que el dedo, que tapa lo que señala | Emulador, 2026-12-24 |
 | Un toque largo abre lo mismo, con el mapa centrado en ese punto. Pedaleando no hace nada | Es un atajo, y se puede corregir antes de confirmar | Emulador, 2026-12-24; pedaleando, sin verificar |
+| «Pegar coordenadas» está en la pantalla de marcar el destino | El inicio queda más corto (0061) | Emulador, 2026-12-31 |
+| Tocar el destino en la vista previa abre esa misma pantalla | | Emulador, 2026-12-31 |
 | Volver no cambia la salida ni el destino | | El paso, prueba |
 | «Pegar coordenadas» acepta `-12.1211, -77.0301`, sin espacio o sin coma | Es lo que copia Google Maps | Prueba |
 | Un par invertido, `-77.0301, -12.1211`, se voltea solo | En Perú los rangos no se cruzan | Prueba |
@@ -39,11 +41,14 @@ flowchart LR
 
 | Regla | Por qué | Se comprueba |
 |---|---|---|
-| Los lugares guardados salen en el inicio, en el orden en que se guardaron. Tocar uno abre su vista previa | | El orden, prueba; la pantalla, emulador, 2026-12-31 |
-| En la vista previa, «Guardar lugar» pide un nombre de 14 letras como máximo. Vacío no guarda | Entra en medio ancho del inicio | Guardar, emulador, 2026-12-31; lo demás, sin verificar |
-| Con cuatro guardados, «Guardar lugar» no sale | Más taparían el mapa (0060) | Sin verificar |
-| Si el destino ya es un lugar, el botón dice «Editar lugar»: cambia el nombre o lo borra | | Borrar, emulador, 2026-12-31; el nombre, sin verificar |
-| Guardar o borrar vuelve a la vista previa | La ruta sigue lista para empezar | Emulador, 2026-12-31 |
+| Los lugares salen en «Mis lugares», en el inicio, en el orden en que se guardaron. Tocar uno abre su vista previa | | El orden, prueba; la pantalla, emulador, 2026-12-31 |
+| «Casa» y «Trabajo» llevan su ícono; los demás, el marcador | No hay que elegirlo | El ícono, prueba |
+| «Agregar» pide mover el mapa hasta el lugar y después un nombre de 14 letras como máximo. Vacío no guarda. Al guardar vuelve al inicio | En la vista previa se confundía con guardar la ruta (0061) | Emulador, 2026-12-31 |
+| Se guarda el punto bajo el marcador, aunque el mapa se mueva con el nombre abierto | Lo que se ve es lo que se guarda | Sin verificar |
+| Un nombre que no entra en su ficha se corta con «…» | | Emulador, 2026-12-31 |
+| Con cuatro guardados, «Agregar» no sale | Más taparían el mapa (0060) | Emulador, 2026-12-31 |
+| Si el destino es un lugar, la vista previa lleva «Editar lugar»: cambia el nombre o lo borra | | Emulador, 2026-12-31 |
+| Cambiar el nombre o borrar vuelve a la vista previa | La ruta sigue lista para empezar | Emulador, 2026-12-31 |
 | «Guardar» cae donde estaba «Editar lugar» | Dos toques seguidos no borran | Emulador, 2026-12-31 |
 
 ## La hoja

@@ -4,12 +4,13 @@ import { previousScreen, type Screen } from './screen.ts'
 it.each<[Screen, Screen | null]>([
   ['home', null],
   ['legend', 'home'],
-  ['destination', 'home'],
   ['pick-destination', 'home'],
-  ['coordinates', 'home'],
+  ['coordinates', 'pick-destination'],
   ['preview', 'home'],
   ['start', 'preview'],
-  ['place', 'preview'],
+  ['edit-place', 'preview'],
+  ['pick-place', 'home'],
+  ['name-place', 'pick-place'],
   ['pick-start', 'start'],
   ['overview', 'riding'],
   ['arrived', 'home'],
@@ -18,9 +19,7 @@ it.each<[Screen, Screen | null]>([
 })
 
 it('cambiar el destino de una ruta y arrepentirse vuelve a la vista previa', () => {
-  expect(previousScreen('pick-destination', true)).toBe('destination')
-  expect(previousScreen('coordinates', true)).toBe('destination')
-  expect(previousScreen('destination', true)).toBe('preview')
+  expect(previousScreen('pick-destination', true)).toBe('preview')
 })
 
 it('la leyenda abierta desde la vista previa vuelve a ella', () => {

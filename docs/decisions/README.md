@@ -64,5 +64,6 @@ Una por archivo. El formato y cuándo escribir una, en
 | [0057](0057-riding-direction-from-gps.md) | Al pedalear, la dirección sale del GPS | Reemplaza en parte a 0025 y 0027 |
 | [0058](0058-no-speedometer.md) | Sin velocímetro | Reemplaza en parte a 0040 |
 | [0059](0059-back-button-on-a-saved-ride.md) | Un recorrido guardado lleva el botón «Volver» | Reemplaza en parte a 0055 |
-| [0060](0060-places-on-the-phone.md) | Los lugares se guardan en el teléfono, hasta cuatro | Amplía a 0028 |
+| [0060](0060-places-on-the-phone.md) | Los lugares se guardan en el teléfono, hasta cuatro | Amplía a 0028. Reemplazada en parte por 0061 |
+| [0061](0061-save-places-from-home.md) | Los lugares se guardan desde el inicio | Reemplaza en parte a 0060 |
 | [0062](0062-block-icons.md) | Los íconos se dibujan en bloques | |

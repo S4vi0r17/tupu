@@ -3,7 +3,15 @@ import { beforeEach, expect, it } from 'bun:test'
 import { resolve } from 'node:path'
 import { drizzle } from 'drizzle-orm/bun-sqlite'
 import { migrate } from 'drizzle-orm/bun-sqlite/migrator'
-import { addPlace, deletePlace, listPlaces, placeNear, renamePlace, rideTitle } from './places.ts'
+import {
+  addPlace,
+  deletePlace,
+  listPlaces,
+  placeIcon,
+  placeNear,
+  renamePlace,
+  rideTitle,
+} from './places.ts'
 
 const north = (meters: number) => ({ lat: -12 + meters / 111_195, lng: -77 })
 const home = { id: 'a', name: 'Casa', ...north(0), createdAt: 1 }
@@ -51,4 +59,10 @@ it('el recorrido se llama por los lugares que conoce', () => {
   expect(rideTitle(null, home)).toBe('A Casa')
   expect(rideTitle(home, null)).toBe('Desde Casa')
   expect(rideTitle(null, null)).toBeNull()
+})
+
+it('solo Casa y Trabajo tienen su ícono, como sea que se escriban', () => {
+  expect(placeIcon('casa')).toBe('home')
+  expect(placeIcon('TRABAJO')).toBe('work')
+  expect(placeIcon('Casa de Ana')).toBe('pin')
 })

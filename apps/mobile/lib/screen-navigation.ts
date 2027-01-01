@@ -10,11 +10,13 @@ type ScreenNavigationOptions = {
   changeMode: (next: CameraMode) => void
 }
 
+type PickScreen = 'pick-start' | 'pick-destination' | 'pick-place'
+
 type ScreenNavigation = {
   goHome: () => void
   goBack: () => boolean
   returnToRider: () => void
-  pickOnMap: (next: 'pick-start' | 'pick-destination') => void
+  pickOnMap: (next: PickScreen) => void
 }
 
 export function useScreenNavigation({
@@ -37,7 +39,7 @@ export function useScreenNavigation({
   }, [changeMode, setScreen])
 
   const pickOnMap = useCallback(
-    (next: 'pick-start' | 'pick-destination') => {
+    (next: PickScreen) => {
       changeMode('free')
       setScreen(next)
     },

@@ -14,7 +14,6 @@ import { ArrivalPanel } from '../components/arrival-panel.tsx'
 import { CenterMarker } from '../components/center-marker.tsx'
 import { CoordinatesSheet } from '../components/coordinates-sheet.tsx'
 import { CyclewayLayers } from '../components/cycleway-layers.tsx'
-import { DestinationSheet } from '../components/destination-sheet.tsx'
 import { Dock } from '../components/dock.tsx'
 import { DockCards } from '../components/dock-cards.tsx'
 import { DrawnRoute } from '../components/drawn-route.tsx'
@@ -51,6 +50,12 @@ import { useSavedPlaces } from '../lib/saved-places.ts'
 import { isRideActive, isRidePanelShown, type Screen } from '../lib/screen.ts'
 import { useScreenNavigation } from '../lib/screen-navigation.ts'
 
+const PICK_TARGETS = {
+  'pick-start': 'start',
+  'pick-destination': 'destination',
+  'pick-place': 'place',
+} as const
+
 export default function MapScreen() {
   const baseMap = useBaseMap()
   const { collection, isError } = useCycleways()
@@ -74,7 +79,8 @@ export default function MapScreen() {
   const isRiding = isRideActive(screen)
   const course = useCourse(fix, isRiding)
   const { degrees, hasCompass, needsCalibration } = useHeading(permission === 'granted', course)
-  const isPicking = screen === 'pick-destination' || screen === 'pick-start'
+  const isPicking =
+    screen === 'pick-destination' || screen === 'pick-start' || screen === 'pick-place'
   const { route, step, doneLine, isRerouting } = useRide({
     // También al llegar: apagarla cortaría «Ha llegado a su destino»
     isActive: isRiding || screen === 'arrived',
@@ -114,6 +120,10 @@ export default function MapScreen() {
   }
 
   const confirmPick = async () => {
+    if (screen === 'pick-place') {
+      setScreen('name-place')
+      return
+    }
     const center = await mapRef.current?.getCenter()
     if (!center) return
 
@@ -138,14 +148,19 @@ export default function MapScreen() {
 
   const onLongPress = (event: NativeSyntheticEvent<PressEvent>) => {
     if (isRiding || screen === 'arrived') return
-    pickOnMap(screen === 'pick-start' ? 'pick-start' : 'pick-destination')
+    if (screen === 'name-place') pickOnMap('pick-place')
+    else pickOnMap(isPicking ? screen : 'pick-destination')
     cameraRef.current?.easeTo({ center: event.nativeEvent.lngLat, duration: 300 })
   }
 
-  const savePlace = (name: string) => {
-    if (place) saved.rename(place.id, name)
-    else if (destination) saved.add(name, destination)
-    setScreen('preview')
+  // Recién al guardar: con el nombre abierto, el mapa todavía se puede mover
+  const addPlace = async (name: string) => {
+    const center = await mapRef.current?.getCenter()
+    if (!center) return
+
+    const [lng, lat] = center
+    saved.add(name, { lat, lng })
+    goHome()
   }
 
   const isHome = screen === 'home'
@@ -191,7 +206,7 @@ export default function MapScreen() {
         </MapView>
       ) : null}
 
-      {isPicking ? <CenterMarker /> : null}
+      {isPicking || screen === 'name-place' ? <CenterMarker /> : null}
       {isRiding ? <KeepAwake /> : null}
 
       {screen === 'riding' ? <RideHeader onEnd={goBack} /> : null}
@@ -210,20 +225,12 @@ export default function MapScreen() {
             onOpenRides={() => router.push('/rides')}
             onOpenLegend={() => setScreen('legend')}
             onPickOnMap={() => pickOnMap('pick-destination')}
-            onPasteCoordinates={() => setScreen('coordinates')}
+            onAddPlace={() => pickOnMap('pick-place')}
           />
         ) : null}
 
         {screen === 'legend' ? (
           <MapLegend hasRoute={destination !== null} onClose={goBack} />
-        ) : null}
-
-        {screen === 'destination' ? (
-          <DestinationSheet
-            onPickOnMap={() => pickOnMap('pick-destination')}
-            onPasteCoordinates={() => setScreen('coordinates')}
-            onCancel={goBack}
-          />
         ) : null}
 
         {screen === 'coordinates' ? <CoordinatesSheet onSubmit={goTo} onCancel={goBack} /> : null}
@@ -241,8 +248,9 @@ export default function MapScreen() {
 
         {isPicking ? (
           <PickSheet
-            endpoint={screen === 'pick-start' ? 'start' : 'destination'}
+            target={PICK_TARGETS[screen]}
             onConfirm={confirmPick}
+            onPasteCoordinates={() => setScreen('coordinates')}
             onCancel={goBack}
           />
         ) : null}
@@ -253,24 +261,30 @@ export default function MapScreen() {
             isLocationDenied={permission === 'denied'}
             isStartOnMap={start !== null && !start.fromGps}
             placeName={place?.name ?? null}
-            placeCount={saved.places.length}
-            onEditPlace={() => setScreen('place')}
+            onEditPlace={() => setScreen('edit-place')}
             onStart={startRide}
             onOpenLegend={() => setScreen('legend')}
             onChangeStart={() => setScreen('start')}
-            onChangeDestination={() => setScreen('destination')}
+            onChangeDestination={() => pickOnMap('pick-destination')}
             onPickStart={() => pickOnMap('pick-start')}
             onPickDestination={() => pickOnMap('pick-destination')}
             onQuit={goHome}
           />
         ) : null}
 
-        {screen === 'place' ? (
+        {screen === 'name-place' ? (
+          <PlaceSheet savedName={null} onSave={addPlace} onCancel={goBack} />
+        ) : null}
+
+        {screen === 'edit-place' && place ? (
           <PlaceSheet
-            savedName={place?.name ?? null}
-            onSave={savePlace}
+            savedName={place.name}
+            onSave={(name) => {
+              saved.rename(place.id, name)
+              setScreen('preview')
+            }}
             onDelete={() => {
-              if (place) saved.remove(place.id)
+              saved.remove(place.id)
               setScreen('preview')
             }}
             onCancel={goBack}

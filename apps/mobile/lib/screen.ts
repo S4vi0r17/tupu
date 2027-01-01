@@ -1,11 +1,12 @@
 export type Screen =
   | 'home'
   | 'legend'
-  | 'destination'
   | 'pick-destination'
   | 'coordinates'
   | 'preview'
-  | 'place'
+  | 'pick-place'
+  | 'name-place'
+  | 'edit-place'
   | 'start'
   | 'pick-start'
   | 'riding'
@@ -29,17 +30,18 @@ export function previousScreen(screen: Screen, hasDestination: boolean): Screen 
       return null
     case 'preview':
     case 'arrived':
+    case 'pick-place':
       return 'home'
     case 'legend':
-    case 'destination':
-      return hasDestination ? 'preview' : 'home'
-    // Del inicio se va directo; al cambiar un destino se pasa antes por «¿A dónde vas?»
     case 'pick-destination':
+      return hasDestination ? 'preview' : 'home'
     case 'coordinates':
-      return hasDestination ? 'destination' : 'home'
+      return 'pick-destination'
     case 'start':
-    case 'place':
+    case 'edit-place':
       return 'preview'
+    case 'name-place':
+      return 'pick-place'
     case 'pick-start':
       return 'start'
     case 'riding':
