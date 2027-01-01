@@ -32,7 +32,7 @@ function accuracyRadius(accuracyM: number): CircleRadius {
 type RiderPuckProps = {
   point: Point
   headingDegrees: number | null
-  accuracyM: number | null
+  accuracyM: number
 }
 
 export function RiderPuck({ point, headingDegrees, accuracyM }: RiderPuckProps) {
@@ -54,36 +54,34 @@ export function RiderPuck({ point, headingDegrees, accuracyM }: RiderPuckProps) 
       <Images images={{ [CONE_IMAGE]: coneIcon, [DARK_CONE_IMAGE]: darkConeIcon }} />
 
       <GeoJSONSource id={RIDER_SOURCE} data={data}>
-        {accuracyM === null ? null : (
-          <Layer
-            id="tupu-rider-accuracy"
-            type="circle"
-            source={RIDER_SOURCE}
-            paint={{
-              'circle-color': rider,
-              'circle-opacity': 0.12,
-              'circle-pitch-alignment': 'map',
-              'circle-radius': accuracyRadius(accuracyM),
-            }}
-          />
-        )}
+        <Layer
+          id="tupu-rider-accuracy"
+          type="circle"
+          source={RIDER_SOURCE}
+          paint={{
+            'circle-color': rider,
+            'circle-opacity': 0.12,
+            'circle-pitch-alignment': 'map',
+            'circle-radius': accuracyRadius(accuracyM),
+          }}
+        />
 
-        {headingDegrees === null ? null : (
-          <Layer
-            id="tupu-rider-cone"
-            type="symbol"
-            source={RIDER_SOURCE}
-            layout={{
-              'icon-image': isDark ? DARK_CONE_IMAGE : CONE_IMAGE,
-              'icon-allow-overlap': true,
-              'icon-ignore-placement': true,
-              'icon-pitch-alignment': 'map',
-              // Al mapa y no a la pantalla, para que gire con él en follow-heading
-              'icon-rotation-alignment': 'map',
-              'icon-rotate': headingDegrees,
-            }}
-          />
-        )}
+        {/* Siempre montada: si apareciera después, MapLibre confundiría las capas y la app se cierra */}
+        <Layer
+          id="tupu-rider-cone"
+          type="symbol"
+          source={RIDER_SOURCE}
+          layout={{
+            'icon-image': isDark ? DARK_CONE_IMAGE : CONE_IMAGE,
+            'icon-allow-overlap': true,
+            'icon-ignore-placement': true,
+            'icon-pitch-alignment': 'map',
+            // Al mapa y no a la pantalla, para que gire con él en follow-heading
+            'icon-rotation-alignment': 'map',
+            'icon-rotate': headingDegrees ?? 0,
+          }}
+          paint={{ 'icon-opacity': headingDegrees === null ? 0 : 1 }}
+        />
 
         <Layer
           id="tupu-rider-halo"

@@ -16,10 +16,11 @@ En el inicio muestra hacia dónde apunta el teléfono (0025, 0027). Al pedalear,
 
 | Regla | Por qué | Se comprueba |
 |---|---|---|
-| A 1 m/s o más, la dirección es la del GPS | En los baches y cerca de metal la brújula apunta mal | Prueba; la calle, sin verificar |
+| A 1 m/s o más, la dirección es la del GPS | En los baches y cerca de metal la brújula apunta mal | Prueba; emulador, 2026-12-31; la calle, sin verificar |
 | Más lento, parado o sin rumbo del GPS, se queda la última por 30 segundos | Parado, el rumbo del GPS salta; y el mapa no gira en el semáforo | Prueba; la calle, sin verificar |
 | Después de 30 segundos vuelve la brújula, hasta avanzar otra vez | Quien paró a comprar algo sale mirando a otro lado | Prueba; la calle, sin verificar |
 | Desde «Empezar» hasta avanzar, manda la brújula | El GPS todavía no sabe hacia dónde se va | Prueba; la calle, sin verificar |
+| El cono puede aparecer a medio paseo sin cerrar la app | Sin magnetómetro sale recién al avanzar | Emulador, 2026-12-31 |
 | Un rumbo de 0 se ignora | Android da 0 cuando no lo sabe | Sin verificar |
 
 ## Cuando la brújula no sirve
