@@ -1,7 +1,7 @@
 # Ruta en bici entre dos puntos
 
-Se elige un destino en el mapa o pegando coordenadas, se mira la ruta entera y se toca «Empezar»
-(0028, 0029, 0040, 0047, 0061).
+Se elige un destino en el mapa, pegando coordenadas o de los lugares guardados, se mira la ruta entera
+y se toca «Empezar» (0028, 0029, 0040, 0047, 0061).
 
 ## Los pasos
 
@@ -9,6 +9,8 @@ Se elige un destino en el mapa o pegando coordenadas, se mira la ruta entera y s
 flowchart LR
   inicio["¿A dónde vas?"] --> destino["Marcar en el mapa o pegar coordenadas"]
   destino --> previa["Vista previa"]
+  inicio --> lugar["Un lugar guardado"]
+  lugar --> previa
   previa --> paseo["Pedalear"]
   paseo --> fin["¿Terminar el paseo?"]
   fin --> inicio
@@ -69,7 +71,7 @@ flowchart LR
 | Sin inicio fijado, elegir el destino toma la posición de ese momento | Lo normal es salir de donde uno está | Sin verificar |
 | Moverse después no recalcula la ruta; elegir otro destino vuelve a tomar la posición | Sería una ruta nueva cada segundo | Sin verificar |
 | Un inicio fijado a mano se conserva al cambiar el destino | | Sin verificar |
-| En la vista previa se tocan la salida y el destino para cambiarlos | Para planear desde otro lugar | La salida, emulador, 2026-12-24; el destino, sin verificar |
+| En la vista previa se tocan la salida y el destino para cambiarlos | Para planear desde otro lugar | La salida, emulador, 2026-12-24; el destino, emulador, 2026-12-31 |
 | «Mi ubicación» vuelve a tomar la posición de ese momento | | Sin verificar |
 | Sin permiso de ubicación ni inicio, la vista previa ofrece «Marcar mi salida» | | Sin verificar |
 

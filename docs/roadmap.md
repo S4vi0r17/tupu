@@ -10,6 +10,7 @@ Actualizado el 2026-12-31.
 |---|---|
 | Ciclovías en el mapa | Hecho. La red entera en una petición (0041) |
 | Ruta en bici entre dos puntos | Hecho: elegir destino y salida, vista previa y «Empezar» ([route.md](features/route.md)). Probado en la calle |
+| Lugares guardados, hasta cuatro | Hecho y probado en el emulador ([route.md](features/route.md#los-lugares), 0060, 0061): falta el teléfono |
 | Tipo de vía de cada tramo | Hecho y probado en la calle ([ways.md](features/ways.md)) |
 | Voz en cada giro | Hecho en código con la app abierta ([voice.md](features/voice.md)). Probado en la calle; falta la pantalla apagada (0050) |
 | Pantalla de pedaleo y llegada | Hecho y probado en la calle ([riding.md](features/riding.md)). Sin velocímetro (0058) |
@@ -17,7 +18,7 @@ Actualizado el 2026-12-31.
 | Grabación del recorrido | Hecho con la pantalla encendida ([rides.md](features/rides.md)) y probado en la calle |
 | Pantalla que no se apaga sola | Hecho y probado en la calle |
 | Brújula y cámara que te sigue | Hecho y probado en la calle el 2026-09-10 (0025, 0039). Al pedalear, la dirección sale ahora del GPS (0057): falta la calle |
-| Icono, arranque y animaciones | Hecho y probado en el emulador ([design.md](conventions/design.md), 0053, 0054). Probado en el teléfono |
+| Icono, arranque y animaciones | Hecho y probado en el emulador ([design.md](conventions/design.md), 0053, 0054), y en el teléfono. La greca en el arranque y los íconos de los botones (0062), solo en el emulador |
 | Hoja que sigue al dedo | Hecho y probado en el emulador ([route.md](features/route.md), 0055), y en el teléfono |
 | Servidor | Desarrollo y producción desplegados en Dokploy (0042, [infra](../infra/README.md)) |
 
@@ -31,7 +32,7 @@ Próximo paso, en este orden:
 
 1. **Una salida corta con el APK del 2026-12-31** para probar la dirección del GPS (0057): que el cono aguante los
    baches, que el mapa no gire en el semáforo, que al doblar no llegue tarde y que tras 30 segundos
-   parado vuelva la brújula.
+   parado vuelva la brújula. De paso, guardar la casa y el trabajo y ver cómo los nombra «Mis rutas».
 2. **PR de `develop` a `main`** si eso anda ([workflow.md](conventions/workflow.md)), y un APK que apunte
    a producción ([commands.md](commands.md#apk)).
 3. **Voz y grabación con la pantalla apagada** (0015, 0050).
@@ -42,7 +43,8 @@ hoy no funciona contra ella.
 ## Pendientes sin decisión
 
 - Licencia del repositorio.
-- Los prototipos de `docs/design/` muestran los paneles de antes de la hoja (0055): rehacerlos o quitarlos.
+- Los prototipos de `docs/design/` muestran los paneles de antes de la hoja (0055) y el inicio sin
+  secciones (0061): rehacerlos o quitarlos.
 - La build de desarrollo se cierra a veces al abrir, dentro de React Native
   (`MountingCoordinator::pullTransaction`): 6 de 14 arranques forzados en el emulador (2026-12-25). El
   APK de `assembleRelease`, ninguno de 14.
@@ -75,7 +77,7 @@ hoy no funciona contra ella.
 | Turborepo | Cuando los tests dejen de correr en segundos | 0001 |
 
 El keystore va junto al límite de uso: un APK firmado con otra clave no se instala encima del
-anterior, y desinstalar borra los recorridos guardados en el teléfono.
+anterior, y desinstalar borra los recorridos y los lugares guardados en el teléfono.
 
 ## Fuera del MVP
 

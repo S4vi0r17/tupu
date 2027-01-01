@@ -159,7 +159,9 @@ Inicio y destino viven en un store de Zustand, `useRouteEndpoints`, fuera de la
 pantalla. La ruta es una consulta de TanStack Query: la polilínea se decodifica dentro, así una
 mal formada es un error de la consulta y no tumba la pantalla. «No hay ruta» no se reintenta.
 
-La vista previa pasa la cámara a `free` y encuadra el trazado. Va en granate, debajo del ciclista.
+La vista previa pasa la cámara a `free` y encuadra el trazado. `boundsOf` nunca da menos de unos 200 m:
+con un área de cero, MapLibre se acerca sin fin y agota la memoria. El trazado va en granate, debajo
+del ciclista.
 Qué ve el usuario en cada respuesta, en [`features/route.md`](features/route.md).
 
 El API hace dos peticiones a Valhalla: `/route` da el trazado y `/trace_attributes` el tipo de vía de cada

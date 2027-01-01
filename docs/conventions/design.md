@@ -108,8 +108,9 @@ Se ve funcionando en [motion.html](../design/motion.html) (0053).
 
 La flecha con tres esquinas de maíz, sobre `grana-600` en los dos temas. Al abrir, el mismo dibujo queda
 quieto hasta que se sabe dónde abrir ([camera.md](../features/camera.md)) y el mapa está listo, para lo
-que espera 3 segundos como máximo. Android solo sabe desvanecerlo: la app pone
-encima el mismo dibujo, `splash-curtain.tsx`, y lo desteje (0054).
+que espera 3 segundos como máximo. Si la ubicación tarda más de un segundo, debajo sale la greca.
+Android solo sabe desvanecerlo: la app pone encima el mismo dibujo, `splash-curtain.tsx`, y lo
+desteje (0054).
 
 Los dibujos son los `.svg` de `apps/mobile/assets/`. Al cambiar uno se exporta su `.png`, con
 `rsvg-convert icon.svg -o icon.png`, y se recompila. Si cambia `splash.svg`, también `splash-curtain.tsx`.
