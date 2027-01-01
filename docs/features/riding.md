@@ -17,8 +17,6 @@ posición sobre la ruta que la [voz](voice.md). Cómo se mueve el mapa, en [came
 | En un óvalo, el número de salida va dentro del anillo, al entrar y al salir. No baja con cada salida que pasa | Valhalla no dice dónde está cada una | Prueba; emulador, 2026-12-25 |
 | Al cambiar de giro, la flecha se teje en 450 ms. Con «reducir movimiento», no | | Sin verificar |
 | La pendiente de los 90 m alrededor va siempre en el mismo lugar: «Sube 2 %», «Baja 1 %» o «Plano». Sin altitud, no sale | | Prueba; emulador, 2026-12-25 |
-| La velocidad va arriba, en km/h, suavizada; por debajo de 2 marca 0 | Parado, el GPS nunca da cero | Prueba; emulador, 2026-12-25 |
-| Si el GPS calla cinco segundos, la velocidad pasa a «–» | Una velocidad vieja engaña | Sin verificar |
 | La pantalla no se apaga sola entre «Empezar» y «Terminar» o la llegada; con el botón, sí | | La marca de Android, emulador, 2026-12-25 |
 | Antes de la primera posición: «Buscando tu ubicación» | | Sin verificar |
 
@@ -28,7 +26,7 @@ posición sobre la ruta que la [voz](voice.md). Cómo se mueve el mapa, en [came
 |---|---|---|
 | Muestra el porcentaje, lo que falta y la hora de llegada: `42 %`, `5,4 km`, `18:42` | | El avance, prueba; la pantalla, emulador, 2026-12-25 |
 | Lo ya recorrido se apaga en el mapa | | El corte, prueba; emulador, 2026-12-25 |
-| La hora sale del tiempo estimado de la ruta, no de la velocidad del ciclista | La velocidad de un momento no dice cuánto falta | Emulador, 2026-12-25 |
+| La hora es la de ahora más el tiempo estimado de lo que falta. Ir lento o parar la atrasa; ir rápido la adelanta | La velocidad de un momento no dice cuánto falta (0058) | Emulador, 2026-12-25 |
 | «Ver toda la ruta» encuadra el trazado con el norte arriba y deja el próximo giro a la vista. La voz sigue | Alejarse sin pellizcar | Emulador, 2026-12-25; la voz y el norte, sin verificar |
 | «Volver a mí», o «Atrás» de Android, regresa al mapa que gira | | El paso, prueba; emulador, 2026-12-25; el giro, sin verificar |
 

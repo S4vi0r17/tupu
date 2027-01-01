@@ -1,6 +1,6 @@
 # 0040 — El MVP suma voz, velocímetro y pantalla encendida, y requiere Google Play Services
 
-Aceptada · 2026-10-10 · Reemplaza en parte a 0010 · Reemplazada en parte por 0050
+Aceptada · 2026-10-10 · Reemplaza en parte a 0010 · Reemplazada en parte por 0050 y 0058
 
 ## Contexto
 

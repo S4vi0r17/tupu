@@ -44,7 +44,7 @@ Una por archivo. El formato y cuándo escribir una, en
 | [0037](0037-bun-isolated-linker.md) | Bun se queda con el enlazador aislado | Reemplaza a 0035 |
 | [0038](0038-cycleways-drawn-from-api.md) | Las ciclovías se dibujan desde el API | Reemplaza a 0026 · Reemplazada en parte por 0041 |
 | [0039](0039-three-camera-modes.md) | La cámara del mapa tiene tres modos, y un botón los cicla | Reemplaza en parte a 0027 · Reemplazada en parte por 0049 |
-| [0040](0040-voice-scope-requires-google.md) | El MVP suma voz, velocímetro y pantalla encendida, y requiere Google Play Services | Reemplaza en parte a 0010 · Reemplazada en parte por 0050 |
+| [0040](0040-voice-scope-requires-google.md) | El MVP suma voz, velocímetro y pantalla encendida, y requiere Google Play Services | Reemplaza en parte a 0010 · Reemplazada en parte por 0050 y 0058 |
 | [0041](0041-cycleways-in-one-request.md) | La red ciclista se pide entera, una vez | Reemplaza en parte a 0038 |
 | [0042](0042-two-branches-two-environments.md) | Dos ramas, dos entornos: `develop` despliega desarrollo, `main` producción | Reemplaza a 0018 y en parte a 0021 |
 | [0043](0043-specs-before-code.md) | Las reglas se escriben antes que el código, y se verifican a mano hasta que haya tests | Reemplazada por 0045 |
@@ -62,3 +62,4 @@ Una por archivo. El formato y cuándo escribir una, en
 | [0055](0055-sheet-that-follows-the-finger.md) | Lo de abajo es una hoja que sigue al dedo | Reemplaza en parte a 0053 |
 | [0056](0056-tupu-capitalized-for-people.md) | El nombre se escribe `Tupu`; los identificadores, en minúscula | Reemplaza en parte a 0034 |
 | [0057](0057-riding-direction-from-gps.md) | Al pedalear, la dirección sale del GPS | Reemplaza en parte a 0025 y 0027 |
+| [0058](0058-no-speedometer.md) | Sin velocímetro | Reemplaza en parte a 0040 |

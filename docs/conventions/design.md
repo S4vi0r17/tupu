@@ -34,7 +34,6 @@ su teléfono.
 | Uso | Tamaño |
 |---|---|
 | Distancia al giro | 64 |
-| Velocidad | 52 |
 | Tiempo total y «Llegaste» | 46 |
 | Distancia de un recorrido | 36 |
 | La calle, el tipo de vía y el avance | 26 |

@@ -2,7 +2,7 @@ import type { Point } from '@tupu/geo'
 import * as Location from 'expo-location'
 import { useEffect, useState } from 'react'
 
-// Por tiempo y no por distancia: parado, el velocímetro tiene que bajar a 0
+// Por tiempo y no por distancia: parado, la hora de llegada tiene que seguir corriendo
 const INTERVAL_MS = 1000
 
 export type LocationPermission = 'pending' | 'granted' | 'denied'

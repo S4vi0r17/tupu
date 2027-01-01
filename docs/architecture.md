@@ -114,8 +114,8 @@ El cono se alinea al mapa y no a la pantalla, así gira con él en `follow-headi
 
 ## La posición
 
-`watchPositionAsync` de `expo-location`, cada segundo: por distancia, parado no llegaría nada y el
-velocímetro se quedaría clavado. En Android pide la posición solo a
+`watchPositionAsync` de `expo-location`, cada segundo: por distancia, parado no llegaría nada y la
+hora de llegada se quedaría clavada. En Android pide la posición solo a
 Google Play Services: sin ellos no hay error, solo silencio. La brújula sí funciona, porque no
 pasa por Google. `hasServicesEnabledAsync()` no lo detecta.
 

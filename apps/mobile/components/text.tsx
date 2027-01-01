@@ -3,7 +3,6 @@ import { Text as NativeText, type TextProps as NativeTextProps } from 'react-nat
 // La tabla de letra de design.md
 const VARIANTS = {
   turnDistance: 'font-number text-[64px] leading-[66px] font-bold',
-  speed: 'font-number text-[52px] leading-[54px] font-bold',
   total: 'font-number text-[46px] leading-[50px] font-bold',
   roundaboutExit: 'font-number text-[44px] leading-[48px] font-bold',
   distance: 'font-number text-[36px] leading-[40px] font-bold',
@@ -15,7 +14,6 @@ const VARIANTS = {
   title: 'font-sans text-[24px] leading-[28px] font-bold',
   upcoming: 'font-sans text-[22px] leading-[26px] font-semibold',
   label: 'font-sans text-[20px] font-semibold',
-  unit: 'font-sans text-[20px] leading-6 font-semibold',
   body: 'font-sans text-[20px] leading-[26px]',
   field: 'font-sans text-[17px] font-semibold',
   help: 'font-sans text-[15px]',

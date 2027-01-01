@@ -47,7 +47,6 @@ import { useRouteFraming } from '../lib/route-framing.ts'
 import { useRoutePlan } from '../lib/route-plan.ts'
 import { isRideActive, isRidePanelShown, type Screen } from '../lib/screen.ts'
 import { useScreenNavigation } from '../lib/screen-navigation.ts'
-import { useSpeed } from '../lib/speed.ts'
 
 // Parque Kennedy, hasta que llegue la ubicación
 const INITIAL_CENTER: [number, number] = [-77.0297, -12.1219]
@@ -59,7 +58,6 @@ export default function MapScreen() {
 
   const { permission, fix } = useCurrentLocation()
   const point = fix?.point ?? null
-  const kmh = useSpeed(fix)
 
   const [isMapReady, setIsMapReady] = useState(false)
   const mapRef = useRef<MapRef>(null)
@@ -183,7 +181,7 @@ export default function MapScreen() {
       {isPicking ? <CenterMarker /> : null}
       {isRiding ? <KeepAwake /> : null}
 
-      {screen === 'riding' ? <RideHeader kmh={kmh} onEnd={goBack} /> : null}
+      {screen === 'riding' ? <RideHeader onEnd={goBack} /> : null}
 
       {isHome && notice && notice.title !== closedNotice ? (
         <HomeNotice notice={notice} onClose={() => setClosedNotice(notice.title)} />
