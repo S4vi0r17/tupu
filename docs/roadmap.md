@@ -30,7 +30,8 @@ coincidía con el de la bici.
 Próximo paso, en este orden:
 
 1. **Un APK nuevo y una salida corta** para probar la dirección del GPS (0057): que el cono aguante los
-   baches, que el mapa no gire en el semáforo y que al doblar no llegue tarde.
+   baches, que el mapa no gire en el semáforo, que al doblar no llegue tarde y que tras 30 segundos
+   parado vuelva la brújula.
 2. **PR de `develop` a `main`** si eso anda ([workflow.md](conventions/workflow.md)), y un APK que apunte
    a producción ([commands.md](commands.md#apk)).
 3. **Voz y grabación con la pantalla apagada** (0015, 0050).

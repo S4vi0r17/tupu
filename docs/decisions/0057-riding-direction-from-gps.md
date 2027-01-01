@@ -15,17 +15,22 @@ Pedaleando, lo que importa es hacia dónde se avanza.
 | Situación | Dirección del cono y del mapa |
 |---|---|
 | Pedaleando, a 1 m/s o más | La del GPS |
-| Parado, después de haber avanzado | La última del GPS |
-| En el inicio, o antes de arrancar | La brújula |
+| Parado menos de 30 segundos | La última del GPS |
+| Parado más tiempo, antes de arrancar o en el inicio | La brújula |
 
-El filtro es el mismo de 0025. El mapa ya no gira en el semáforo si se mueve el manubrio, que era lo que
-se pagaba en 0049.
+Quien para a comprar algo puede salir mirando a otro lado: ahí hace falta la brújula para saber por
+dónde seguir, y parado no hay baches.
+
+El filtro es el mismo de 0025. En un semáforo corto el mapa ya no gira si se mueve el manubrio, que era
+lo que se pagaba en 0049.
 
 ## Se paga
 
 - El GPS da una posición por segundo: al doblar, el giro llega cerca de un segundo tarde.
-- Si uno se da vuelta parado, el cono no se entera hasta avanzar.
-- El límite de 1 m/s está puesto a ojo.
+- Si uno se da vuelta parado, el cono tarda hasta 30 segundos en enterarse.
+- En un semáforo largo el mapa vuelve a girar con el manubrio.
+- Una brújula descalibrada sigue apuntando mal al parar.
+- 1 m/s y 30 segundos están puestos a ojo.
 
 ## Descartado
 
