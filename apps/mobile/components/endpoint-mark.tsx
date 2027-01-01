@@ -1,10 +1,11 @@
 import { View } from 'react-native'
 
+// Como en el mapa: vacío donde se sale, lleno donde se llega
 const SHAPES = {
-  start: 'rounded-full bg-map-rider',
-  destination: 'bg-primary',
+  start: 'border-[3px] border-map-route',
+  destination: 'bg-map-route',
 } as const
 
 export function EndpointMark({ endpoint }: { endpoint: keyof typeof SHAPES }) {
-  return <View className={`h-3.5 w-3.5 ${SHAPES[endpoint]}`} />
+  return <View className={`h-3.5 w-3.5 rounded-full ${SHAPES[endpoint]}`} />
 }

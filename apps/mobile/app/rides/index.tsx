@@ -7,12 +7,19 @@ import { Panel } from '../../components/panel.tsx'
 import { RideRow } from '../../components/ride-row.tsx'
 import { Text } from '../../components/text.tsx'
 import { db } from '../../lib/db.ts'
+import { listPlaces, type Place } from '../../lib/places.ts'
 import { listRides, type SavedRide, weekDistanceM } from '../../lib/rides.ts'
 
 export default function RidesScreen() {
   const [rides, setRides] = useState<SavedRide[]>([])
+  const [places, setPlaces] = useState<Place[]>([])
   // Al volver de borrar uno, la lista sigue montada
-  useFocusEffect(useCallback(() => setRides(listRides(db)), []))
+  useFocusEffect(
+    useCallback(() => {
+      setRides(listRides(db))
+      setPlaces(listPlaces(db))
+    }, []),
+  )
 
   const weekM = weekDistanceM(rides, Date.now())
 
@@ -26,7 +33,7 @@ export default function RidesScreen() {
         data={rides}
         keyExtractor={(ride) => ride.id}
         renderItem={({ item }) => (
-          <RideRow ride={item} onPress={() => router.push(`/rides/${item.id}`)} />
+          <RideRow ride={item} places={places} onPress={() => router.push(`/rides/${item.id}`)} />
         )}
         contentContainerStyle={{ gap: 10, padding: 14 }}
         ListHeaderComponent={

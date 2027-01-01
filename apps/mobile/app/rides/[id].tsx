@@ -1,21 +1,23 @@
 import { Camera, Map as MapView } from '@maplibre/maplibre-react-native'
-import { formatClock, formatDuration } from '@tupu/geo'
+import { formatDuration } from '@tupu/geo'
 import { router, useLocalSearchParams } from 'expo-router'
 import { useState } from 'react'
 import { StyleSheet, View } from 'react-native'
 import { Button } from '../../components/button.tsx'
+import { RideEnds } from '../../components/ride-ends.tsx'
 import { RideFigures } from '../../components/ride-figures.tsx'
 import { RouteLayers } from '../../components/route-layers.tsx'
 import { Sheet } from '../../components/sheet.tsx'
 import { Text } from '../../components/text.tsx'
 import { useBaseMap } from '../../lib/base-map.ts'
 import { db } from '../../lib/db.ts'
+import { listPlaces, placeNear } from '../../lib/places.ts'
 import { formatDay } from '../../lib/ride-date.ts'
 import { deleteRide, findRide, rideMovingS, ridePath } from '../../lib/rides.ts'
 import { useRouteEndpoints } from '../../lib/route-endpoints.ts'
 import { boundsOf, lineOf } from '../../lib/route-line.ts'
 
-const PADDING = { top: 80, right: 40, bottom: 370, left: 40 }
+const PADDING = { top: 80, right: 40, bottom: 415, left: 40 }
 
 function loadRide(id: string) {
   const ride = findRide(db, id)
@@ -23,11 +25,14 @@ function loadRide(id: string) {
   const [start, end] = [path[0], path.at(-1)]
   if (!ride || !start || !end) return null
 
+  const places = listPlaces(db)
   const { destinationLat: lat, destinationLng: lng } = ride
   return {
     ...ride,
     start,
     end,
+    startName: placeNear(places, start)?.name ?? null,
+    endName: placeNear(places, end)?.name ?? null,
     destination: lat !== null && lng !== null ? { lat, lng } : end,
     movingS: rideMovingS(db, id),
     line: lineOf(path),
@@ -58,7 +63,7 @@ export default function RideScreen() {
     )
   }
 
-  const { startedAt, start, end, destination, movingS, line, bounds } = ride
+  const { startedAt, endedAt, start, end, destination, movingS, line, bounds } = ride
 
   const goAgain = () => {
     setDestination(destination)
@@ -85,13 +90,11 @@ export default function RideScreen() {
             <Button label="Borrar" onPress={remove} />
           </Sheet>
         ) : (
-          <Sheet
-            key="ride"
-            slideLabel="Volver"
-            onSlide={router.back}
-            title={formatDay(startedAt)}
-            hint={`Salida ${formatClock(new Date(startedAt))}`}
-          >
+          <Sheet key="ride" slideLabel="Volver" onSlide={router.back} title={formatDay(startedAt)}>
+            <RideEnds
+              start={{ placeName: ride.startName, atMs: startedAt }}
+              end={{ placeName: ride.endName, atMs: endedAt ?? startedAt }}
+            />
             <RideFigures ride={ride} />
             {movingS > 0 ? (
               <Text variant="body">{formatDuration(movingS)} en movimiento</Text>

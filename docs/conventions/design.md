@@ -51,7 +51,8 @@ Pedaleando, el teléfono está en el manubrio, a unos 70 cm: nada menor a 20 y n
 ## Forma
 
 - Flechas, avance, relieve y botón principal salen de la misma cuadrícula de bloques.
-- Esquinas en escalón o de 4 px. Lo redondo es solo el ciclista: su punto y su cono.
+- Esquinas en escalón o de 4 px. Lo redondo es solo el ciclista, su punto y su
+  cono, y las marcas de la ruta: vacía en la salida, llena en la llegada.
 - Controles de 48 px o más; el principal, 54. `Button` tiene tres variantes:
   `primary`, uno por pantalla; `secondary`, dentro de un panel; `map`, suelto sobre el mapa.
 - Sin soles, llamas ni símbolos con significado inventado. Cada bloque informa algo.

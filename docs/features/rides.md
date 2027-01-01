@@ -22,6 +22,8 @@ tablas, en [data-model.md](../data-model.md#teléfono).
 |---|---|---|
 | «Mis rutas» está en el inicio y lista del más nuevo al más viejo, con fecha, distancia y tiempo | | El orden, prueba; la pantalla, emulador, 2026-12-25 |
 | Cada uno lleva su trazo en bloques, con el norte arriba y sin estirarse | Se reconoce sin leer, y sin cargar un mapa por fila | El trazo, prueba; la fila, emulador, 2026-12-25 |
+| Si la salida o la llegada está a 100 m o menos de un lugar guardado, lo dice: «De Casa a Trabajo», «A Casa» o «Desde Casa» | Se reconoce sin abrirlo (0060) | El nombre, prueba; la pantalla, emulador, 2026-12-31 |
+| Al abrir uno, la salida y la llegada van con la marca del mapa, su lugar y su hora. Sin lugar, «Salida» y «Llegada» | La leyenda se explica sola | Emulador, 2026-12-31 |
 | Al tocar uno se ve su trazo en el mapa, con el norte arriba | | Emulador, 2026-12-25 |
 | «Esta semana: 42,0 km» va arriba de la lista y cuenta desde el lunes. Sin recorridos en la semana, no sale | | La cuenta, prueba; la pantalla, emulador, 2026-12-31 |
 | En un recorrido se ve el tiempo en movimiento: lo que se fue a 1 m/s o más. Sin velocidad del GPS, no sale | Separa pedalear de las paradas | La cuenta, prueba; la pantalla, emulador, 2026-12-31 |
