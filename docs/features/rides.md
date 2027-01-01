@@ -24,6 +24,7 @@ tablas, en [data-model.md](../data-model.md#teléfono).
 | Cada uno lleva su trazo en bloques, con el norte arriba y sin estirarse | Se reconoce sin leer, y sin cargar un mapa por fila | El trazo, prueba; la fila, emulador, 2026-12-25 |
 | Al tocar uno se ve su trazo en el mapa, con el norte arriba | | Emulador, 2026-12-25 |
 | «Esta semana: 42,0 km» va arriba de la lista y cuenta desde el lunes. Sin recorridos en la semana, no sale | | La cuenta, prueba; la pantalla, emulador, 2026-12-31 |
+| En un recorrido se ve el tiempo en movimiento: lo que se fue a 1 m/s o más. Sin velocidad del GPS, no sale | Separa pedalear de las paradas | La cuenta, prueba; la pantalla, emulador, 2026-12-31 |
 | En un recorrido, «Volver» es el botón principal y «Borrar» va encima. Al preguntar, «Conservar» cae donde estaba «Borrar» | Dos toques seguidos no borran (0059) | Sin verificar |
 | «Borrar» pregunta antes, y borra también sus puntos | | Los puntos, prueba; la pregunta, emulador, 2026-12-25 |
 | Sin recorridos: «Todavía no hay rutas» | | Emulador, 2026-12-25 |

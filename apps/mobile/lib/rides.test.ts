@@ -4,7 +4,14 @@ import { resolve } from 'node:path'
 import { drizzle } from 'drizzle-orm/bun-sqlite'
 import { migrate } from 'drizzle-orm/bun-sqlite/migrator'
 import { startRide } from './ride-recorder.ts'
-import { closeInterruptedRides, deleteRide, listRides, ridePath, weekDistanceM } from './rides.ts'
+import {
+  closeInterruptedRides,
+  deleteRide,
+  listRides,
+  rideMovingS,
+  ridePath,
+  weekDistanceM,
+} from './rides.ts'
 import { ridePoints, rides } from './rides-schema.ts'
 
 const DESTINATION = { lat: -12.05, lng: -77.04 }
@@ -73,6 +80,24 @@ it('al abrir, cierra el que quedó a medias y borra el que no tiene puntos', () 
   closeInterruptedRides(db)
   expect(listRides(db).map(({ endedAt }) => endedAt)).toEqual([7000])
   expect(db.select().from(rides).all()).toHaveLength(1)
+})
+
+it('el tiempo en movimiento no cuenta el semáforo', () => {
+  const recorder = startRide(db, DESTINATION, 0)
+  for (const [atS, speedMps] of [
+    [0, 0],
+    [10, 4],
+    [20, 4],
+    [50, 0.3],
+    [60, 5],
+  ] as const) {
+    recorder.add({ ...fix(0, atS), speedMps })
+  }
+  recorder.finish(60_000)
+  const [ride] = listRides(db)
+  if (!ride) throw new Error('Falta el recorrido')
+
+  expect(rideMovingS(db, ride.id)).toBe(30)
 })
 
 it('la semana empieza el lunes a medianoche', () => {

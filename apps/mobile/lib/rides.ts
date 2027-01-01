@@ -1,6 +1,7 @@
 import type { Point } from '@tupu/geo'
 import { desc, eq, isNotNull, isNull, max } from 'drizzle-orm'
 import type { BaseSQLiteDatabase } from 'drizzle-orm/sqlite-core'
+import { isMoving } from './moving.ts'
 import { weekStartMs } from './ride-date.ts'
 import { ridePoints, rides } from './rides-schema.ts'
 
@@ -52,6 +53,20 @@ export function deleteRide(db: Db, id: string): void {
 
 export function rideDurationS({ startedAt, endedAt }: SavedRide): number {
   return ((endedAt ?? startedAt) - startedAt) / 1000
+}
+
+export function rideMovingS(db: Db, id: string): number {
+  const points = db
+    .select({ atMs: ridePoints.recordedAt, speedMps: ridePoints.speedMps })
+    .from(ridePoints)
+    .where(eq(ridePoints.rideId, id))
+    .orderBy(ridePoints.seq)
+    .all()
+
+  return points.reduce((totalS, { atMs, speedMps }, index) => {
+    const previous = points[index - 1]
+    return previous && isMoving(speedMps) ? totalS + (atMs - previous.atMs) / 1000 : totalS
+  }, 0)
 }
 
 export function weekDistanceM(

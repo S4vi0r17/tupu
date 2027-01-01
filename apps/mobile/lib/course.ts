@@ -1,8 +1,7 @@
 import { useEffect, useState } from 'react'
 import type { Fix } from './location.ts'
+import { isMoving } from './moving.ts'
 
-// A ojo: más lento que esto, el rumbo del GPS salta
-const MOVING_MPS = 1
 // A ojo: más que un semáforo corto, menos que una compra
 const STOPPED_MS = 30_000
 
@@ -13,8 +12,7 @@ export function nextCourse(
   previous: Course | null,
   { speedMps, courseDegrees, atMs }: Pick<Fix, 'speedMps' | 'courseDegrees' | 'atMs'>,
 ): Course | null {
-  const isMoving = speedMps !== null && speedMps >= MOVING_MPS
-  if (isMoving && courseDegrees !== null) return { degrees: courseDegrees, atMs }
+  if (isMoving(speedMps) && courseDegrees !== null) return { degrees: courseDegrees, atMs }
 
   return previous && atMs - previous.atMs < STOPPED_MS ? previous : null
 }
