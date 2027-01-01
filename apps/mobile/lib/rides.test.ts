@@ -4,7 +4,7 @@ import { resolve } from 'node:path'
 import { drizzle } from 'drizzle-orm/bun-sqlite'
 import { migrate } from 'drizzle-orm/bun-sqlite/migrator'
 import { startRide } from './ride-recorder.ts'
-import { closeInterruptedRides, deleteRide, listRides, ridePath } from './rides.ts'
+import { closeInterruptedRides, deleteRide, listRides, ridePath, weekDistanceM } from './rides.ts'
 import { ridePoints, rides } from './rides-schema.ts'
 
 const DESTINATION = { lat: -12.05, lng: -77.04 }
@@ -73,6 +73,19 @@ it('al abrir, cierra el que quedó a medias y borra el que no tiene puntos', () 
   closeInterruptedRides(db)
   expect(listRides(db).map(({ endedAt }) => endedAt)).toEqual([7000])
   expect(db.select().from(rides).all()).toHaveLength(1)
+})
+
+it('la semana empieza el lunes a medianoche', () => {
+  const sunday = new Date(2026, 11, 27, 23, 59).getTime()
+  const monday = new Date(2026, 11, 28, 0, 0).getTime()
+  const rides = [
+    { startedAt: monday, distanceM: 5000 },
+    { startedAt: sunday, distanceM: 900 },
+  ]
+
+  expect(weekDistanceM(rides, monday)).toBe(5000)
+  expect(weekDistanceM(rides, new Date(2027, 0, 3, 23, 59).getTime())).toBe(5000)
+  expect(weekDistanceM(rides, new Date(2027, 0, 4).getTime())).toBe(0)
 })
 
 it('borrar un recorrido borra sus puntos', () => {

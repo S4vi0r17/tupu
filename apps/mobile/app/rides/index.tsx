@@ -1,3 +1,4 @@
+import { formatDistance } from '@tupu/geo'
 import { router, useFocusEffect } from 'expo-router'
 import { useCallback, useState } from 'react'
 import { FlatList, View } from 'react-native'
@@ -6,12 +7,14 @@ import { Panel } from '../../components/panel.tsx'
 import { RideRow } from '../../components/ride-row.tsx'
 import { Text } from '../../components/text.tsx'
 import { db } from '../../lib/db.ts'
-import { listRides, type SavedRide } from '../../lib/rides.ts'
+import { listRides, type SavedRide, weekDistanceM } from '../../lib/rides.ts'
 
 export default function RidesScreen() {
   const [rides, setRides] = useState<SavedRide[]>([])
   // Al volver de borrar uno, la lista sigue montada
   useFocusEffect(useCallback(() => setRides(listRides(db)), []))
+
+  const weekM = weekDistanceM(rides, Date.now())
 
   return (
     <View className="flex-1 bg-background pt-safe pb-safe">
@@ -26,6 +29,9 @@ export default function RidesScreen() {
           <RideRow ride={item} onPress={() => router.push(`/rides/${item.id}`)} />
         )}
         contentContainerStyle={{ gap: 10, padding: 14 }}
+        ListHeaderComponent={
+          weekM > 0 ? <Text variant="label">Esta semana: {formatDistance(weekM)}</Text> : null
+        }
         ListEmptyComponent={
           <Panel
             title="Todavía no hay rutas"
