@@ -4,7 +4,7 @@ import { type RefObject, useCallback, useEffect, useRef, useState } from 'react'
 import { HEADING_ZOOM } from './follow-zoom.ts'
 
 // Entra la cuadra y la esquina siguiente
-const FOLLOW_ZOOM = 16
+export const FOLLOW_ZOOM = 16
 
 const EASE_MS = 300
 const ZOOM_EASE_MS = 900

@@ -123,6 +123,9 @@ El `LocationManager` de MapLibre no depende de Google, pero solo funciona en pri
 voz y la grabación necesitan la pantalla apagada. Por eso la app requiere Google Play Services
 (0040).
 
+Al abrir, `useOpeningView` espera la última ubicación que recuerda Android o la primera del GPS, y recién
+ahí se crea el mapa. El arranque lo tapa mientras tanto, 8 segundos como máximo.
+
 ## La cámara
 
 | Modo | Centro | Rumbo del mapa |

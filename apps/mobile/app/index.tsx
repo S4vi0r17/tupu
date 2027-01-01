@@ -40,6 +40,7 @@ import { useFollowZoom } from '../lib/follow-zoom.ts'
 import { useHeading } from '../lib/heading.ts'
 import { useCurrentLocation } from '../lib/location.ts'
 import { noticeFor } from '../lib/notice.ts'
+import { useOpeningView } from '../lib/opening-view.ts'
 import { useRecording } from '../lib/recording.ts'
 import { useRide } from '../lib/ride.ts'
 import { useRouteEndpoints } from '../lib/route-endpoints.ts'
@@ -48,16 +49,14 @@ import { useRoutePlan } from '../lib/route-plan.ts'
 import { isRideActive, isRidePanelShown, type Screen } from '../lib/screen.ts'
 import { useScreenNavigation } from '../lib/screen-navigation.ts'
 
-// Parque Kennedy, hasta que llegue la ubicación
-const INITIAL_CENTER: [number, number] = [-77.0297, -12.1219]
-const INITIAL_ZOOM = 14
-
 export default function MapScreen() {
   const baseMap = useBaseMap()
   const { collection, isError } = useCycleways()
 
-  const { permission, fix } = useCurrentLocation()
+  const location = useCurrentLocation()
+  const { permission, fix } = location
   const point = fix?.point ?? null
+  const openingView = useOpeningView(location)
 
   const [isMapReady, setIsMapReady] = useState(false)
   const mapRef = useRef<MapRef>(null)
@@ -149,34 +148,36 @@ export default function MapScreen() {
 
   return (
     <View className="flex-1">
-      <MapView
-        ref={mapRef}
-        style={StyleSheet.absoluteFill}
-        mapStyle={baseMap}
-        attribution
-        logo={false}
-        onRegionWillChange={onRegionWillChange}
-        onLongPress={onLongPress}
-        onDidFinishLoadingStyle={() => setIsMapReady(true)}
-      >
-        <Camera ref={cameraRef} initialViewState={{ center: INITIAL_CENTER, zoom: INITIAL_ZOOM }} />
+      {openingView ? (
+        <MapView
+          ref={mapRef}
+          style={StyleSheet.absoluteFill}
+          mapStyle={baseMap}
+          attribution
+          logo={false}
+          onRegionWillChange={onRegionWillChange}
+          onLongPress={onLongPress}
+          onDidFinishLoadingStyle={() => setIsMapReady(true)}
+        >
+          <Camera ref={cameraRef} initialViewState={openingView} />
 
-        <CyclewayLayers collection={collection} />
+          <CyclewayLayers collection={collection} />
 
-        <DrawnRoute
-          path={route?.path ?? null}
-          isDrawnAtOnce={isRiding}
-          line={route?.line ?? null}
-          wayMarks={route?.wayMarks}
-          doneLine={doneLine}
-          start={start?.point ?? null}
-          destination={destination}
-        />
+          <DrawnRoute
+            path={route?.path ?? null}
+            isDrawnAtOnce={isRiding}
+            line={route?.line ?? null}
+            wayMarks={route?.wayMarks}
+            doneLine={doneLine}
+            start={start?.point ?? null}
+            destination={destination}
+          />
 
-        {fix ? (
-          <RiderPuck point={fix.point} headingDegrees={degrees} accuracyM={fix.accuracyM} />
-        ) : null}
-      </MapView>
+          {fix ? (
+            <RiderPuck point={fix.point} headingDegrees={degrees} accuracyM={fix.accuracyM} />
+          ) : null}
+        </MapView>
+      ) : null}
 
       {isPicking ? <CenterMarker /> : null}
       {isRiding ? <KeepAwake /> : null}
@@ -293,7 +294,7 @@ export default function MapScreen() {
         ) : null}
       </Dock>
 
-      <SplashCurtain isMapReady={isMapReady} />
+      <SplashCurtain isLocating={!openingView} isMapReady={isMapReady} />
     </View>
   )
 }

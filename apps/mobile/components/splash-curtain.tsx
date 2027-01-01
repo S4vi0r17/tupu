@@ -22,10 +22,16 @@ const COLUMN_DELAY_MS = 15
 const COLUMN_MS = 260
 const TOTAL_MS = OPEN_MS + COLUMN_DELAY_MS * COLUMNS.length + COLUMN_MS
 
-export function SplashCurtain({ isMapReady }: { isMapReady: boolean }) {
+type SplashCurtainProps = {
+  // Mientras no se sabe dónde abrir, el mapa todavía no existe
+  isLocating: boolean
+  isMapReady: boolean
+}
+
+export function SplashCurtain({ isLocating, isMapReady }: SplashCurtainProps) {
   const { width, height } = useWindowDimensions()
   const isMotionReduced = useReducedMotion()
-  const isLate = useHasWaited(SPLASH_LIMIT_MS)
+  const isLate = useHasWaited(SPLASH_LIMIT_MS, !isLocating)
   const isLeaving = isMapReady || isLate
   const [isGone, setIsGone] = useState(false)
 

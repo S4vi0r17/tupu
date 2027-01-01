@@ -19,12 +19,15 @@ export type Fix = {
 
 export type CurrentLocation = {
   permission: LocationPermission
+  // La última que recordaba Android, casi inmediata
+  lastPoint: Point | null
   fix: Fix | null
 }
 
 // Abre el diálogo de permisos en el primer render
 export function useCurrentLocation(): CurrentLocation {
   const [permission, setPermission] = useState<LocationPermission>('pending')
+  const [lastPoint, setLastPoint] = useState<Point | null>(null)
   const [fix, setFix] = useState<Fix | null>(null)
 
   useEffect(() => {
@@ -37,6 +40,13 @@ export function useCurrentLocation(): CurrentLocation {
 
       setPermission(granted ? 'granted' : 'denied')
       if (!granted) return
+
+      // Sin ella se espera al GPS, así que un fallo no cambia nada
+      Location.getLastKnownPositionAsync()
+        .then((last) => {
+          if (last) setLastPoint({ lat: last.coords.latitude, lng: last.coords.longitude })
+        })
+        .catch(() => {})
 
       subscription = await Location.watchPositionAsync(
         { accuracy: Location.Accuracy.High, timeInterval: INTERVAL_MS, distanceInterval: 0 },
@@ -65,5 +75,5 @@ export function useCurrentLocation(): CurrentLocation {
     }
   }, [])
 
-  return { permission, fix }
+  return { permission, lastPoint, fix }
 }
