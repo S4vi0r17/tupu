@@ -24,6 +24,7 @@ const TONES = {
   muted: 'text-muted-foreground',
   onPrimary: 'text-primary-foreground',
   onAccent: 'text-accent-foreground',
+  onSplash: 'text-[#fbf8f1]',
 } as const
 
 type TextProps = Omit<NativeTextProps, 'className' | 'style'> & {

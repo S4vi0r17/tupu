@@ -4,6 +4,8 @@ import { StyleSheet, useWindowDimensions, View } from 'react-native'
 import Animated, { useReducedMotion } from 'react-native-reanimated'
 import { useHasWaited } from '../lib/has-waited.ts'
 import { SPLASH_LIMIT_MS } from '../lib/splash-limit.ts'
+import { Text } from './text.tsx'
+import { WaitingSteps } from './waiting-steps.tsx'
 
 // El mismo dibujo, tamaño y color que splash.svg y app.json: si difieren, se ve el salto
 const ROWS = ['m.....m', '..#....', '.##....', '#######', '.##...#', '..#...#', 'm.....#']
@@ -12,6 +14,9 @@ const GROUND = '#921238'
 const BLOCK_COLORS: Record<string, string> = { '#': '#fbf8f1', m: '#e6ac3d' }
 
 const COLUMNS = Array.from({ length: 14 }, (_, i) => i)
+
+// Antes, un parpadeo parecería un error
+const SLOW_MS = 1_000
 
 // El primer cuadro sin el splash de Android es el más lento
 const START_MS = 80
@@ -33,11 +38,16 @@ export function SplashCurtain({ isLocating, isMapReady }: SplashCurtainProps) {
   const isMotionReduced = useReducedMotion()
   const isLate = useHasWaited(SPLASH_LIMIT_MS, !isLocating)
   const isLeaving = isMapReady || isLate
+  const isSlow = useHasWaited(SLOW_MS, isLocating) && isLocating
   const [isGone, setIsGone] = useState(false)
+
+  // El de Android es una imagen fija y taparía la greca
+  useEffect(() => {
+    if (isLeaving || isSlow) SplashScreen.hide()
+  }, [isLeaving, isSlow])
 
   useEffect(() => {
     if (!isLeaving) return
-    SplashScreen.hide()
     const timer = setTimeout(() => setIsGone(true), TOTAL_MS + 100)
     return () => clearTimeout(timer)
   }, [isLeaving])
@@ -91,6 +101,17 @@ export function SplashCurtain({ isLocating, isMapReady }: SplashCurtainProps) {
           </Animated.View>
         ))}
       </View>
+
+      {isSlow ? (
+        <View style={styles.waiting}>
+          <WaitingSteps variant="splash" />
+          <View style={styles.caption}>
+            <Text variant="label" tone="onSplash">
+              Buscando tu ubicación
+            </Text>
+          </View>
+        </View>
+      ) : null}
     </View>
   )
 }
@@ -98,6 +119,8 @@ export function SplashCurtain({ isLocating, isMapReady }: SplashCurtainProps) {
 const styles = StyleSheet.create({
   column: { position: 'absolute', top: 0, bottom: 0, backgroundColor: GROUND },
   center: { ...StyleSheet.absoluteFill, alignItems: 'center', justifyContent: 'center' },
+  waiting: { position: 'absolute', top: '50%', left: 48, right: 48, marginTop: 126, gap: 16 },
+  caption: { alignItems: 'center' },
   row: { flexDirection: 'row' },
   block: { width: BLOCK_SIZE, height: BLOCK_SIZE },
 })

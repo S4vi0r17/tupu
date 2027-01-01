@@ -14,6 +14,7 @@ En el inicio, un botón cicla tres modos (0039). Al pedalear, el mapa siempre gi
 | Regla | Por qué | Se comprueba |
 |---|---|---|
 | El mapa abre en la última ubicación que recuerda Android, o en la primera del GPS si llega antes. Hasta entonces sigue el arranque | Abrir en otro lugar y saltar confunde | Emulador, 2026-12-31 |
+| Si pasa un segundo sin ubicación, el arranque muestra la greca y «Buscando tu ubicación» | Quieto parecería colgado | Emulador, 2026-12-31 |
 | Sin permiso, o a los 8 segundos sin ubicación, abre con Lima entera | Sin GPS también se puede planear una ruta | Emulador, 2026-12-31 |
 | La app arranca en `follow` | El primer fix del GPS centra el mapa | Calle, 2026-09-10 |
 | El botón pasa de `free` a `follow`, a `follow-heading` y vuelve a `free` | | Calle, 2026-09-10 |

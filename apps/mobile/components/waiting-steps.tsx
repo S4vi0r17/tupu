@@ -1,21 +1,28 @@
 import { StyleSheet, View } from 'react-native'
 import Animated, { useReducedMotion } from 'react-native-reanimated'
-import { ProgressSteps, STEPS, Step } from './progress-steps.tsx'
+import { STEPS, Step } from './progress-steps.tsx'
 
 const WAVE_DELAY_MS = 90
 
-export function WaitingSteps() {
-  const isMotionReduced = useReducedMotion()
-  if (isMotionReduced) return <ProgressSteps fraction={0} />
+const VARIANTS = {
+  panel: { resting: 'bg-border', wave: 'bg-primary' },
+  // Sobre el granate del arranque, igual en los dos temas
+  splash: { resting: 'bg-[#fbf8f140]', wave: 'bg-[#fbf8f1]' },
+} as const
 
+export function WaitingSteps({ variant = 'panel' }: { variant?: keyof typeof VARIANTS }) {
+  const { resting, wave } = VARIANTS[variant]
+  const isMotionReduced = useReducedMotion()
   return (
     <View className="h-[21px] flex-row">
       {STEPS.map((step) => (
         <View key={step} className="flex-1 flex-row">
-          <Step color="bg-border" />
-          <Animated.View style={[styles.wave, { animationDelay: step * WAVE_DELAY_MS }]}>
-            <Step color="bg-primary" />
-          </Animated.View>
+          <Step color={resting} />
+          {isMotionReduced ? null : (
+            <Animated.View style={[styles.wave, { animationDelay: step * WAVE_DELAY_MS }]}>
+              <Step color={wave} />
+            </Animated.View>
+          )}
         </View>
       ))}
     </View>

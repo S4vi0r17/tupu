@@ -94,7 +94,7 @@ Se ve funcionando en [motion.html](../design/motion.html) (0053).
 | Subir | Entra una hoja o un panel, con resorte | 500 ms |
 | Seguir | La hoja va con el dedo; al soltarla vuelve con resorte | La del dedo, y 400 ms |
 | Trazar | Aparece la ruta en la vista previa, en 14 tramos | 500 ms |
-| Esperar | Se busca la ruta o el GPS. Es el único bucle | 1,4 s |
+| Esperar | Se busca la ruta o el GPS, también en el arranque. Es el único bucle | 1,4 s |
 
 - El panel nuevo entra cuando el viejo ya salió: nunca se cruzan.
 - La única espera es la greca. Nada de círculos que giran.
