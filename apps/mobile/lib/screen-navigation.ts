@@ -53,6 +53,11 @@ export function useScreenNavigation({
     return true
   }, [goHome, hasDestination, returnToRider, screen, setScreen])
 
+  // En el inicio no hay destino, salvo que lo acabe de fijar «Ir de nuevo»
+  useEffect(() => {
+    if (screen === 'home' && hasDestination) setScreen('preview')
+  }, [hasDestination, screen, setScreen])
+
   useEffect(() => {
     const subscription = BackHandler.addEventListener('hardwareBackPress', goBack)
     return () => subscription.remove()

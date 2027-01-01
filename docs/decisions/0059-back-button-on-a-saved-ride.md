@@ -10,8 +10,8 @@ Así se perdieron varios recorridos en el teléfono.
 
 ## Decisión
 
-«Volver» es el botón principal, abajo, y «Borrar» va encima. Al preguntar, «Conservar» aparece donde
-estaba «Borrar».
+«Volver» y «Borrar» van en una fila, encima del botón principal, «Ir de nuevo». Al preguntar,
+«Conservar» aparece donde estaba «Borrar».
 
 Las demás hojas siguen como en 0055: ninguna tiene solo un botón que borra.
 

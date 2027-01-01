@@ -183,6 +183,9 @@ Si el ciclista se sale, `lib/ride.ts` pide otra ruta y crea otra guía. `lib/off
 `lib/ride-recorder.ts` graba en SQLite con Drizzle; `lib/rides.ts` lista, lee y borra. Ninguno conoce
 React ni Expo: las pruebas corren las mismas consultas sobre `bun:sqlite`. Las tablas, en [`data-model.md`](data-model.md#teléfono).
 
+«Ir de nuevo» solo fija el destino en `useRouteEndpoints` y vuelve al mapa. `useScreenNavigation` ve un
+destino en el inicio y abre la vista previa.
+
 Las migraciones van dentro del APK y se aplican al abrir la app. Sus `.sql` se importan como texto: de
 ahí el `babel.config.js` y el `sql` en `metro.config.js`.
 

@@ -12,9 +12,10 @@ import { useBaseMap } from '../../lib/base-map.ts'
 import { db } from '../../lib/db.ts'
 import { formatDay } from '../../lib/ride-date.ts'
 import { deleteRide, findRide, rideMovingS, ridePath } from '../../lib/rides.ts'
+import { useRouteEndpoints } from '../../lib/route-endpoints.ts'
 import { boundsOf, lineOf } from '../../lib/route-line.ts'
 
-const PADDING = { top: 80, right: 40, bottom: 330, left: 40 }
+const PADDING = { top: 80, right: 40, bottom: 370, left: 40 }
 
 function loadRide(id: string) {
   const ride = findRide(db, id)
@@ -22,10 +23,12 @@ function loadRide(id: string) {
   const [start, end] = [path[0], path.at(-1)]
   if (!ride || !start || !end) return null
 
+  const { destinationLat: lat, destinationLng: lng } = ride
   return {
     ...ride,
     start,
     end,
+    destination: lat !== null && lng !== null ? { lat, lng } : end,
     movingS: rideMovingS(db, id),
     line: lineOf(path),
     bounds: boundsOf(path),
@@ -36,6 +39,7 @@ export default function RideScreen() {
   const { id } = useLocalSearchParams<{ id: string }>()
   const baseMap = useBaseMap()
   const [ride] = useState(() => loadRide(id))
+  const setDestination = useRouteEndpoints((endpoints) => endpoints.setDestination)
   const [isDeleting, setIsDeleting] = useState(false)
 
   const remove = () => {
@@ -54,7 +58,12 @@ export default function RideScreen() {
     )
   }
 
-  const { startedAt, start, end, movingS, line, bounds } = ride
+  const { startedAt, start, end, destination, movingS, line, bounds } = ride
+
+  const goAgain = () => {
+    setDestination(destination)
+    router.dismissTo('/')
+  }
 
   return (
     <View className="flex-1">
@@ -87,9 +96,16 @@ export default function RideScreen() {
             {movingS > 0 ? (
               <Text variant="body">{formatDuration(movingS)} en movimiento</Text>
             ) : null}
-            {/* Encima de «Volver»: ahí cae después «Conservar», y un doble toque no borra (0059) */}
-            <Button label="Borrar" onPress={() => setIsDeleting(true)} />
-            <Button label="Volver" onPress={router.back} variant="primary" />
+            {/* Nunca abajo: ahí cae después el otro «Borrar», y un doble toque borraría (0059) */}
+            <View className="flex-row gap-2.5">
+              <View className="flex-1">
+                <Button label="Volver" onPress={router.back} />
+              </View>
+              <View className="flex-1">
+                <Button label="Borrar" onPress={() => setIsDeleting(true)} />
+              </View>
+            </View>
+            <Button label="Ir de nuevo" onPress={goAgain} variant="primary" />
           </Sheet>
         )}
       </View>
