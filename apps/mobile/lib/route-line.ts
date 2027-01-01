@@ -16,6 +16,9 @@ export function lineOf(path: readonly Point[]): RouteLine {
   }
 }
 
+// Unos 200 m. Con un área de cero, MapLibre se acerca sin fin y agota la memoria
+const MIN_SPAN_DEGREES = 0.002
+
 export function boundsOf(path: readonly Point[]): LngLatBounds {
   let [west, south, east, north] = [180, 90, -180, -90]
   for (const { lat, lng } of path) {
@@ -24,7 +27,9 @@ export function boundsOf(path: readonly Point[]): LngLatBounds {
     south = Math.min(south, lat)
     north = Math.max(north, lat)
   }
-  return [west, south, east, north]
+  const padLng = Math.max(0, MIN_SPAN_DEGREES - (east - west)) / 2
+  const padLat = Math.max(0, MIN_SPAN_DEGREES - (north - south)) / 2
+  return [west - padLng, south - padLat, east + padLng, north + padLat]
 }
 
 export function wayMarksOf(path: readonly Point[], ways: readonly RouteWay[]) {
