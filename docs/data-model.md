@@ -4,7 +4,7 @@ Dos bases que no guardan lo mismo:
 
 | | PostGIS, en el servidor | SQLite, en el teléfono |
 |---|---|---|
-| Guarda | La red ciclista | Los recorridos |
+| Guarda | La red ciclista | Los recorridos y los lugares |
 | Viene de | OSM (0012) | El GPS, mientras se pedalea |
 | Escribe | `osm:update` | La app, con la pantalla encendida (0050) |
 | Si se pierde | Se regenera (0017) | Se pierde: desinstalar la app la borra (0010) |
@@ -15,6 +15,7 @@ Dos bases que no guardan lo mismo:
 | `osm_imports` | Servidor | MVP |
 | `rides` | Teléfono | MVP |
 | `ride_points` | Teléfono | MVP |
+| `places` | Teléfono | MVP |
 | `users`, `sessions`, `rides` | Servidor | Con las cuentas |
 
 PostGIS no es una tabla: es una extensión de PostgreSQL que agrega tipos y funciones geográficas.
@@ -78,6 +79,14 @@ export const ridePoints = sqliteTable('ride_points', {
   altitudeM:  real('altitude_m'),
   speedMps:   real('speed_mps'),
 }, (t) => [primaryKey({ columns: [t.rideId, t.seq] })])
+
+export const places = sqliteTable('places', {
+  id:        text('id').primaryKey().default(sql`(lower(hex(randomblob(16))))`),
+  name:      text('name').notNull(),
+  lat:       real('lat').notNull(),
+  lng:       real('lng').notNull(),
+  createdAt: integer('created_at').notNull(),
+})
 ```
 
 ### `rides`
