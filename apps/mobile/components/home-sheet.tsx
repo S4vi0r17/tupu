@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { View } from 'react-native'
 import type { CameraMode } from '../lib/follow-camera.ts'
+import type { Place } from '../lib/places.ts'
 import { Button } from './button.tsx'
 import { CameraModeButton } from './camera-mode-button.tsx'
 import { LegendButton } from './legend-button.tsx'
@@ -8,6 +9,8 @@ import { Sheet } from './sheet.tsx'
 
 type HomeSheetProps = {
   mode: CameraMode
+  places: Place[]
+  onGoTo: (place: Place) => void
   onCycleMode: () => void
   onOpenLegend: () => void
   onPickOnMap: () => void
@@ -17,6 +20,8 @@ type HomeSheetProps = {
 
 export function HomeSheet({
   mode,
+  places,
+  onGoTo,
   onCycleMode,
   onOpenLegend,
   onPickOnMap,
@@ -39,6 +44,15 @@ export function HomeSheet({
       >
         {isFolded ? null : (
           <>
+            {places.length > 0 ? (
+              <View className="flex-row flex-wrap gap-2.5">
+                {places.map((place) => (
+                  <View key={place.id} className="grow basis-[45%]">
+                    <Button label={place.name} onPress={() => onGoTo(place)} />
+                  </View>
+                ))}
+              </View>
+            ) : null}
             <Button label="Marcar en el mapa" onPress={onPickOnMap} variant="primary" />
             <View className="flex-row flex-wrap gap-2.5">
               <View className="grow">

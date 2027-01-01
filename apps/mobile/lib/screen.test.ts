@@ -9,6 +9,7 @@ it.each<[Screen, Screen | null]>([
   ['coordinates', 'home'],
   ['preview', 'home'],
   ['start', 'preview'],
+  ['place', 'preview'],
   ['pick-start', 'start'],
   ['overview', 'riding'],
   ['arrived', 'home'],

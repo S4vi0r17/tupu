@@ -32,7 +32,7 @@ Una por archivo. El formato y cuándo escribir una, en
 | [0025](0025-fused-compass-heading.md) | La brújula usa el rumbo fusionado del sistema, suavizado en el círculo | Reemplazada en parte por 0057 |
 | [0026](0026-cycleways-drawn-from-tiles.md) | Las ciclovías se dibujan desde el tile | Reemplazada por 0038 |
 | [0027](0027-compass-shows-facing-direction.md) | La brújula muestra hacia dónde mira el teléfono, no el destino | Reemplaza en parte a 0010 · Reemplazada en parte por 0039 y 0057 |
-| [0028](0028-destination-by-map-or-coordinates.md) | El destino se elige tocando el mapa o pegando coordenadas |  |
+| [0028](0028-destination-by-map-or-coordinates.md) | El destino se elige tocando el mapa o pegando coordenadas | Ampliada por 0060 |
 | [0029](0029-valhalla-cycling-profile.md) | Perfil ciclista: prioriza ciclovía y evita subidas |  |
 | [0030](0030-no-api-rate-limit.md) | Sin límite de uso en el API, con disparador |  |
 | [0031](0031-biome-for-lint-and-format.md) | Biome para lint y formato |  |
@@ -64,3 +64,4 @@ Una por archivo. El formato y cuándo escribir una, en
 | [0057](0057-riding-direction-from-gps.md) | Al pedalear, la dirección sale del GPS | Reemplaza en parte a 0025 y 0027 |
 | [0058](0058-no-speedometer.md) | Sin velocímetro | Reemplaza en parte a 0040 |
 | [0059](0059-back-button-on-a-saved-ride.md) | Un recorrido guardado lleva el botón «Volver» | Reemplaza en parte a 0055 |
+| [0060](0060-places-on-the-phone.md) | Los lugares se guardan en el teléfono, hasta cuatro | Amplía a 0028 |

@@ -1,6 +1,6 @@
 # 0028 — El destino se elige tocando el mapa o pegando coordenadas
 
-Aceptada · 2026-09-08
+Aceptada · 2026-09-08 · Ampliada por 0060
 
 ## Contexto
 

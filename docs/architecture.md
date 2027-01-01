@@ -189,6 +189,8 @@ React ni Expo: las pruebas corren las mismas consultas sobre `bun:sqlite`. Las t
 «Ir de nuevo» solo fija el destino en `useRouteEndpoints` y vuelve al mapa. `useScreenNavigation` ve un
 destino en el inicio y abre la vista previa.
 
+`lib/places.ts` guarda los lugares y nombra los recorridos por ellos (0060).
+
 Las migraciones van dentro del APK y se aplican al abrir la app. Sus `.sql` se importan como texto: de
 ahí el `babel.config.js` y el `sql` en `metro.config.js`.
 

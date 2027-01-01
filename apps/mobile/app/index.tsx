@@ -24,6 +24,7 @@ import { HomeSheet } from '../components/home-sheet.tsx'
 import { KeepAwake } from '../components/keep-awake.tsx'
 import { MapLegend } from '../components/map-legend.tsx'
 import { PickSheet } from '../components/pick-sheet.tsx'
+import { PlaceSheet } from '../components/place-sheet.tsx'
 import { PreviewSheet } from '../components/preview-sheet.tsx'
 import { RideHeader } from '../components/ride-header.tsx'
 import { RidePanel } from '../components/ride-panel.tsx'
@@ -46,6 +47,7 @@ import { useRide } from '../lib/ride.ts'
 import { useRouteEndpoints } from '../lib/route-endpoints.ts'
 import { useRouteFraming } from '../lib/route-framing.ts'
 import { useRoutePlan } from '../lib/route-plan.ts'
+import { useSavedPlaces } from '../lib/saved-places.ts'
 import { isRideActive, isRidePanelShown, type Screen } from '../lib/screen.ts'
 import { useScreenNavigation } from '../lib/screen-navigation.ts'
 
@@ -63,6 +65,10 @@ export default function MapScreen() {
   const cameraRef = useRef<CameraRef>(null)
   const { start, destination, setStart, startFromGps, setDestination } = useRouteEndpoints()
   const plan = useRoutePlan(point)
+  const saved = useSavedPlaces()
+  const place = saved.places.find(
+    ({ lat, lng }) => lat === destination?.lat && lng === destination.lng,
+  )
 
   const [screen, setScreen] = useState<Screen>('home')
   const isRiding = isRideActive(screen)
@@ -136,6 +142,12 @@ export default function MapScreen() {
     cameraRef.current?.easeTo({ center: event.nativeEvent.lngLat, duration: 300 })
   }
 
+  const savePlace = (name: string) => {
+    if (place) saved.rename(place.id, name)
+    else if (destination) saved.add(name, destination)
+    setScreen('preview')
+  }
+
   const isHome = screen === 'home'
   const notice = noticeFor({
     isHome,
@@ -192,6 +204,8 @@ export default function MapScreen() {
         {screen === 'home' ? (
           <HomeSheet
             mode={mode}
+            places={saved.places}
+            onGoTo={({ lat, lng }) => goTo({ lat, lng })}
             onCycleMode={cycleMode}
             onOpenRides={() => router.push('/rides')}
             onOpenLegend={() => setScreen('legend')}
@@ -238,6 +252,9 @@ export default function MapScreen() {
             plan={plan}
             isLocationDenied={permission === 'denied'}
             isStartOnMap={start !== null && !start.fromGps}
+            placeName={place?.name ?? null}
+            placeCount={saved.places.length}
+            onEditPlace={() => setScreen('place')}
             onStart={startRide}
             onOpenLegend={() => setScreen('legend')}
             onChangeStart={() => setScreen('start')}
@@ -245,6 +262,18 @@ export default function MapScreen() {
             onPickStart={() => pickOnMap('pick-start')}
             onPickDestination={() => pickOnMap('pick-destination')}
             onQuit={goHome}
+          />
+        ) : null}
+
+        {screen === 'place' ? (
+          <PlaceSheet
+            savedName={place?.name ?? null}
+            onSave={savePlace}
+            onDelete={() => {
+              if (place) saved.remove(place.id)
+              setScreen('preview')
+            }}
+            onCancel={goBack}
           />
         ) : null}
 

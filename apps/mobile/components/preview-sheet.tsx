@@ -1,5 +1,6 @@
 import { formatDistance, formatDuration } from '@tupu/geo'
 import { View } from 'react-native'
+import { MAX_PLACES } from '../lib/places.ts'
 import type { RoutePlan } from '../lib/route-plan.ts'
 import { Button } from './button.tsx'
 import { Relief } from './relief.tsx'
@@ -14,6 +15,10 @@ type PreviewSheetProps = {
   plan: RoutePlan
   isLocationDenied: boolean
   isStartOnMap: boolean
+  // El lugar guardado al que se va
+  placeName: string | null
+  placeCount: number
+  onEditPlace: () => void
   onStart: () => void
   onOpenLegend: () => void
   onChangeStart: () => void
@@ -27,6 +32,9 @@ export function PreviewSheet({
   plan,
   isLocationDenied,
   isStartOnMap,
+  placeName,
+  placeCount,
+  onEditPlace,
   onStart,
   onOpenLegend,
   onChangeStart,
@@ -39,6 +47,7 @@ export function PreviewSheet({
   const endpoints = (
     <RouteEndpoints
       isStartOnMap={isStartOnMap}
+      destinationName={placeName}
       onPressStart={onChangeStart}
       onPressDestination={onChangeDestination}
     />
@@ -97,6 +106,10 @@ export function PreviewSheet({
           {endpoints}
           {plan.elevationM.length > 1 ? <Relief elevationM={plan.elevationM} /> : null}
           <WayStrip ways={plan.ways} onPress={onOpenLegend} />
+          {placeName ? <Button label="Editar lugar" onPress={onEditPlace} /> : null}
+          {!placeName && placeCount < MAX_PLACES ? (
+            <Button label="Guardar lugar" onPress={onEditPlace} />
+          ) : null}
           <Button label="Empezar" onPress={onStart} variant="primary" />
         </Sheet>
       )

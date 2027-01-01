@@ -35,6 +35,17 @@ flowchart LR
 | Un par invertido, `-77.0301, -12.1211`, se voltea solo | En Perú los rangos no se cruzan | Prueba |
 | Un punto fuera de Perú, la coma decimal y el texto suelto se rechazan con aviso | El grafo es solo de Perú | Prueba; el aviso, sin verificar |
 
+## Los lugares
+
+| Regla | Por qué | Se comprueba |
+|---|---|---|
+| Los lugares guardados salen en el inicio, en el orden en que se guardaron. Tocar uno abre su vista previa | | El orden, prueba; la pantalla, emulador, 2026-12-31 |
+| En la vista previa, «Guardar lugar» pide un nombre de 14 letras como máximo. Vacío no guarda | Entra en medio ancho del inicio | Guardar, emulador, 2026-12-31; lo demás, sin verificar |
+| Con cuatro guardados, «Guardar lugar» no sale | Más taparían el mapa (0060) | Sin verificar |
+| Si el destino ya es un lugar, el botón dice «Editar lugar»: cambia el nombre o lo borra | | Borrar, emulador, 2026-12-31; el nombre, sin verificar |
+| Guardar o borrar vuelve a la vista previa | La ruta sigue lista para empezar | Emulador, 2026-12-31 |
+| «Guardar» cae donde estaba «Editar lugar» | Dos toques seguidos no borran | Emulador, 2026-12-31 |
+
 ## La hoja
 
 | Regla | Por qué | Se comprueba |

@@ -1,10 +1,11 @@
 import type { Point } from '@tupu/geo'
 import { useState } from 'react'
-import { Keyboard, TextInput } from 'react-native'
+import { Keyboard } from 'react-native'
 import { parseCoordinates } from '../lib/coordinates.ts'
 import { Button } from './button.tsx'
 import { Sheet } from './sheet.tsx'
 import { Text } from './text.tsx'
+import { TextField } from './text-field.tsx'
 
 type CoordinatesSheetProps = {
   onSubmit: (point: Point) => void
@@ -33,7 +34,7 @@ export function CoordinatesSheet({ onSubmit, onCancel }: CoordinatesSheetProps) 
 
   return (
     <Sheet title="Pega las coordenadas" slideLabel="Volver" onSlide={cancel}>
-      <TextInput
+      <TextField
         autoFocus
         value={text}
         onChangeText={(next) => {
@@ -44,7 +45,6 @@ export function CoordinatesSheet({ onSubmit, onCancel }: CoordinatesSheetProps) 
         placeholder="-12.1211, -77.0301"
         keyboardType="numbers-and-punctuation"
         returnKeyType="go"
-        className="min-h-12 rounded-md border border-input bg-background pr-3 pl-3 font-sans text-[17px] text-foreground placeholder:text-muted-foreground"
       />
       <Text variant="help" tone={isInvalid ? 'default' : 'muted'}>
         {isInvalid

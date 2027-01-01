@@ -7,12 +7,14 @@ const ROW = 'min-h-12 flex-row items-center gap-3'
 
 type RouteEndpointsProps = {
   isStartOnMap: boolean
+  destinationName: string | null
   onPressStart: () => void
   onPressDestination: () => void
 }
 
 export function RouteEndpoints({
   isStartOnMap,
+  destinationName,
   onPressStart,
   onPressDestination,
 }: RouteEndpointsProps) {
@@ -24,7 +26,7 @@ export function RouteEndpoints({
       </Tap>
       <Tap onPress={onPressDestination} accessibilityHint="Cambia el destino" className={ROW}>
         <EndpointMark endpoint="destination" />
-        <Text variant="field">Destino marcado</Text>
+        <Text variant="field">{destinationName ?? 'Destino marcado'}</Text>
       </Tap>
       <View className="absolute inset-y-0 left-[5px] justify-center gap-1" pointerEvents="none">
         <View className="h-1 w-1 bg-input" />

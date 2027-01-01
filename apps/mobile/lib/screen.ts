@@ -5,6 +5,7 @@ export type Screen =
   | 'pick-destination'
   | 'coordinates'
   | 'preview'
+  | 'place'
   | 'start'
   | 'pick-start'
   | 'riding'
@@ -37,6 +38,7 @@ export function previousScreen(screen: Screen, hasDestination: boolean): Screen 
     case 'coordinates':
       return hasDestination ? 'destination' : 'home'
     case 'start':
+    case 'place':
       return 'preview'
     case 'pick-start':
       return 'start'
