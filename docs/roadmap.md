@@ -2,54 +2,41 @@
 
 Estado del proyecto y lo que queda. Las decisiones están en [`decisions/`](decisions/).
 
-Actualizado el 2026-12-26.
+Actualizado el 2026-12-31.
 
 ## Estado del MVP
 
 | Pieza | Estado |
 |---|---|
 | Ciclovías en el mapa | Hecho. La red entera en una petición (0041) |
-| Ruta en bici entre dos puntos | Hecho: elegir destino y salida, vista previa y «Empezar» ([route.md](features/route.md)). Probado en el emulador; falta la calle |
-| Tipo de vía de cada tramo | Hecho y probado en el emulador ([ways.md](features/ways.md)); falta la calle |
-| Voz en cada giro | Hecho en código con la app abierta ([voice.md](features/voice.md)). Falta la calle, y la pantalla apagada (0050) |
-| Pantalla de pedaleo, velocímetro y llegada | Hecho y probado en el emulador ([riding.md](features/riding.md)); falta la calle |
-| Recalcular al salirse de la ruta | Hecho y probado en el emulador; falta la calle |
-| Grabación del recorrido | Hecho con la pantalla encendida ([rides.md](features/rides.md)); falta la calle |
-| Pantalla que no se apaga sola | Hecho; falta la calle |
-| Brújula y cámara que te sigue | Hecho y probado en la calle el 2026-09-10 (0025, 0039). El giro al pedalear cambió (0049) |
-| Icono, arranque y animaciones | Hecho y probado en el emulador ([design.md](conventions/design.md), 0053, 0054). El arranque, probado en el teléfono; falta lo demás |
-| Hoja que sigue al dedo | Hecho y probado en el emulador ([route.md](features/route.md), 0055); falta el teléfono |
+| Ruta en bici entre dos puntos | Hecho: elegir destino y salida, vista previa y «Empezar» ([route.md](features/route.md)). Probado en la calle |
+| Tipo de vía de cada tramo | Hecho y probado en la calle ([ways.md](features/ways.md)) |
+| Voz en cada giro | Hecho en código con la app abierta ([voice.md](features/voice.md)). Probado en la calle; falta la pantalla apagada (0050) |
+| Pantalla de pedaleo y llegada | Hecho y probado en la calle ([riding.md](features/riding.md)). Sin velocímetro (0058) |
+| Recalcular al salirse de la ruta | Hecho y probado en la calle |
+| Grabación del recorrido | Hecho con la pantalla encendida ([rides.md](features/rides.md)) y probado en la calle |
+| Pantalla que no se apaga sola | Hecho y probado en la calle |
+| Brújula y cámara que te sigue | Hecho y probado en la calle el 2026-09-10 (0025, 0039). Al pedalear, la dirección sale ahora del GPS (0057): falta la calle |
+| Icono, arranque y animaciones | Hecho y probado en el emulador ([design.md](conventions/design.md), 0053, 0054). Probado en el teléfono |
+| Hoja que sigue al dedo | Hecho y probado en el emulador ([route.md](features/route.md), 0055), y en el teléfono |
 | Servidor | Desarrollo y producción desplegados en Dokploy (0042, [infra](../infra/README.md)) |
 
 ## En curso
 
+La salida con el APK del 2026-12-26 anduvo bien, contado el 2026-12-31 sin detalle por regla: las filas
+«sin verificar» de [`features/`](features/README.md) siguen así. Falló la brújula, y el velocímetro no
+coincidía con el de la bici.
+
 Próximo paso, en este orden:
 
-1. **Probar la hoja en el teléfono**, con el APK del 2026-12-26 (0055): que siga al dedo sin saltos, que
-   no baje con un roce ni cueste bajarla (60 px, a ojo: `SLIDE_PX` en `lib/sheet-slide.ts`), y que el
-   teclado no tape «Ir ahí».
-2. **Probar todo en la calle, en una sola salida.** Anotar el resultado en cada regla de
-   [`features/`](features/README.md):
-   - la voz se oye, avisa a tiempo (80 y 25 m) y dice completo «Ha llegado a su destino»;
-   - el mapa y la flecha vacía se leen al sol, y el mapa que gira no marea;
-   - con el teléfono en el manubrio se leen la calle, la pendiente y el tipo de vía (0052);
-   - en un cruce con muchos caminos, el mapa se acerca a tiempo (100 m, a ojo) y se ve por cuál entrar;
-   - las rayas y los puntos coinciden con la calle de verdad;
-   - la velocidad y la pendiente se parecen a la realidad;
-   - salirse una cuadra a propósito: otra ruta en unos 8 segundos (40 m y 8 s, a ojo);
-   - el recorrido queda en «Mis rutas» con una distancia creíble, y al tocarlo sale su mapa (con el APK,
-     sin verificar);
-   - las animaciones van fluidas en el teléfono, sobre todo la ruta que se traza (0053).
-3. **Corregir lo que falle** en esas pruebas, si algo falla.
-4. **Voz y grabación con la pantalla apagada** (0015, 0050).
-
-El API de desarrollo ya tiene lo que la app pide. El APK del 2026-12-26 apunta a él y
-ya se llama `Tupu` (0056).
+1. **Un APK nuevo y una salida corta** para probar la dirección del GPS (0057): que el cono aguante los
+   baches, que el mapa no gire en el semáforo y que al doblar no llegue tarde.
+2. **PR de `develop` a `main`** si eso anda ([workflow.md](conventions/workflow.md)), y un APK que apunte
+   a producción ([commands.md](commands.md#apk)).
+3. **Voz y grabación con la pantalla apagada** (0015, 0050).
 
 Producción sigue en la versión del 2026-10-16, sin `maneuvers` (comprobado el 2026-12-26): la app de
-hoy no funciona contra ella. Cuando desarrollo pase la prueba de la calle, PR de `develop` a `main`
-([workflow.md](conventions/workflow.md)). Después, un APK nuevo que apunte a producción
-([commands.md](commands.md#apk)).
+hoy no funciona contra ella.
 
 ## Pendientes sin decisión
 
